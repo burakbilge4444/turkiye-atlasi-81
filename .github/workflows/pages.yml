@@ -1,7 +1,9 @@
-# GitHub Pages yedeği: asıl yayın AWS Amplify'da. Gerekirse Actions sekmesinden elle çalıştırılır
-# (önce Settings → Pages → Source: GitHub Actions seçilmeli).
+# GitHub Pages yayını: main'e her gönderimde siteyi /turkiye-atlasi-81/ alt yolunda yayınlar.
+# Asıl barındırma AWS Amplify (amplify.yml); bu, aynı kodun yedek canlı adresidir.
 name: GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
