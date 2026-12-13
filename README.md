@@ -1,7 +1,8 @@
 # 81 · Türkiye'nin 81 İli
 
-**Canlı site (AWS Amplify):** _yayına alınınca buraya eklenecek_
-**Yedek (GitHub Pages):** _yayına alınınca buraya eklenecek_
+**Canlı site:** https://burakbilge4444.github.io/turkiye-atlasi-81/
+**AWS Amplify:** _hesap girişi yapılınca eklenecek (derleme ayarı hazır: `amplify.yml`)_  
+**Kaynak kod:** https://github.com/burakbilge4444/turkiye-atlasi-81
 
 Uzaydan Türkiye'ye inip 81 ilin her birini meşhur lezzeti ve simge yapısıyla keşfettiren interaktif bir harita.
 Fırat Üniversitesi AWS Student Builder Group · Front-End Hackathon projesi.
