@@ -15,7 +15,7 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   </svg>
 ) : (
   <div class="harita-kap">
-    <svg class="harita" viewBox={viewBox} aria-label={dil === "en" ? "The 81 provinces of Türkiye. Go to a province." : "Türkiye'nin 81 ili. Bir ile git."} role="group">
+    <svg class="harita" viewBox={viewBox} aria-label={dil === "en" ? "The 81 provinces of Türkiye. Go to a province." : "Türkiye'nin 81 ili. Bir il seçip sayfasını aç."} role="group">
       <defs>
         <!-- Pasaporta damgalanmış iller: kobalt tarama -->
         <pattern id="tarama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -28,6 +28,15 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
           <image width="1" height="1" preserveAspectRatio="xMidYMid slice" />
         </pattern>
       </defs>
+      <!-- Deniz adları: atlas tipografisi -->
+      <g class="denizler" aria-hidden="true">
+        <text x="215" y="42" class="deniz">{dil === "en" ? "B L A C K   S E A" : "K A R A D E N İ Z"}</text>
+        <text x="300" y="500" class="deniz">{dil === "en" ? "M E D I T E R R A N E A N" : "A K D E N İ Z"}</text>
+        <text x="-22" y="300" class="deniz" transform="rotate(-90 -22 300)">{dil === "en" ? "A E G E A N" : "E G E"}</text>
+      </g>
+      <!-- Kâğıt maket kalınlığı: tüm iller aynı yolla bir kez koyu, bir kez gölge olarak alttan basılır -->
+      <g class="golge" aria-hidden="true">{iller.map(il => il.d.map(d => <path d={d} />))}</g>
+      <g class="taban" aria-hidden="true">{iller.map(il => il.d.map(d => <path d={d} />))}</g>
       {iller.map(il => {
         const y = yerel(il, dil);
         return (
@@ -70,22 +79,43 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   .harita-kap { position: relative; }
   /* --cizgi ve --dolgu açılış sahnesinde kaydırmayla 0→1 olur */
   .harita { --cizgi: 1; --dolgu: 1; }
+  /* Bölge renkleri: atlas kâğıdında toprak tonları */
+  .il { --b: var(--kagit); }
+  .il[data-bolge="Marmara"] { --b: #eadcbd; }
+  .il[data-bolge="Ege"] { --b: #dfe2c2; }
+  .il[data-bolge="Akdeniz"] { --b: #f1d3ae; }
+  .il[data-bolge="İç Anadolu"] { --b: #eedc9f; }
+  .il[data-bolge="Karadeniz"] { --b: #cbdbbf; }
+  .il[data-bolge="Doğu Anadolu"] { --b: #e2d4c6; }
+  .il[data-bolge="Güneydoğu Anadolu"] { --b: #ebc6a2; }
+
+  /* Maket kalınlığı ve gölge (açılış sahnesinde dolguyla birlikte belirir) */
+  .taban path, .golge path { vector-effect: non-scaling-stroke; pointer-events: none; }
+  .taban { transform: translateY(5px); opacity: var(--dolgu); }
+  .taban path { fill: #5a4b33; stroke: #5a4b33; stroke-width: 1.5px; }
+  .golge { transform: translate(4px, 16px); opacity: calc(var(--dolgu) * 0.45); }
+  .golge path { fill: #000; stroke: #000; stroke-width: 10px; stroke-linejoin: round; }
+  .deniz { font: italic 400 15px var(--f-metin); fill: #8ea2c4; letter-spacing: 0.08em; text-anchor: middle; opacity: calc(0.75 * var(--dolgu)); }
+
   .il path {
-    fill: var(--kagit); fill-opacity: var(--dolgu);
+    fill: var(--b); fill-opacity: var(--dolgu);
     stroke: color-mix(in srgb, var(--gece) calc(var(--dolgu) * 100%), #fff4dc);
     stroke-opacity: var(--cizgi);
     stroke-width: calc(0.7px + (1 - var(--dolgu)) * 0.7px);
     transition: fill 0.2s;
   }
-  .il { outline: none; cursor: pointer; }
+  .il { outline: none; cursor: pointer; transform-box: fill-box; transition: transform 0.28s cubic-bezier(.2,.8,.2,1); }
+  /* Üzerine gelinen il haritadan hafifçe kalkar (harita.ts onu öne alır) */
+  .il:hover, .il.aktif { transform: translateY(-4px); }
+  .il:hover path, .il.aktif path { stroke: #2b2116; stroke-width: 1.3px; filter: drop-shadow(0 4px 0 #5a4b33); }
   .il.gezildi path { fill: url(#tarama); }
   .il:hover path, .il:focus-visible path, .il.aktif path { fill: var(--damga); }
   .il:focus-visible path { stroke: #fff; stroke-width: 2; }
   .harita.filtreli .il:not(.bolgede) path { fill: #2a3043; }
-  .harita.filtreli .il.bolgede path { fill: #f3ead6; }
+  .harita.filtreli .il.bolgede path { fill: var(--b); }
   .harita.filtreli .il.bolgede:hover path { fill: var(--damga); }
   .il.son path { animation: nabiz 1.4s ease-in-out 3; }
-  @keyframes nabiz { 50% { fill: var(--kobalt); } }
+  @keyframes nabiz { 50% { fill: var(--damga); } }
 
   .harita :global(.isimler text) {
     font: 600 6.6px var(--f-baslik); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.02em;
@@ -99,7 +129,7 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   /* İle yakınlaşma geçişi */
   .harita.yakinlas .il:not(.hedef) path { fill-opacity: 0.16; stroke-opacity: 0.35; transition: fill-opacity 0.7s, stroke-opacity 0.7s; }
   .harita.yakinlas .il { pointer-events: none; }
-  .harita.yakinlas :global(.isimler) { opacity: 0; transition: opacity 0.3s; }
+  .harita.yakinlas :global(.isimler), .harita.yakinlas .denizler, .harita.yakinlas .taban, .harita.yakinlas .golge { opacity: 0; transition: opacity 0.3s; }
   .harita .il.hedef path { fill: url(#il-foto); stroke: #fff4dc; }
   :global(body.yakinlasiyor) :global(.harita-ust), :global(body.yakinlasiyor) :global(.ipucu),
   :global(body.yakinlasiyor) :global(.ust), :global(body.yakinlasiyor) :global(.kedi) { opacity: 0 !important; transition: opacity 0.4s; pointer-events: none; }

@@ -11,7 +11,7 @@ export const metin = {
     baslik: ["Seksen", "bir kapı"],
     alt: "Kaydır. Dünyadan Anadolu'ya in, her ilin kapısını arala.",
     irtifa: "İrtifa", gorus: "Görüş", kaydir: "↓ Kaydır",
-    levha: "Levha 1 — Mülki idare haritası", dokun: "Bir ile dokun", bolgeFiltre: "Bölgeye göre vurgula",
+    levha: "Levha 1 — Mülki idare haritası", dokun: "Bir il seç", bolgeFiltre: "Bölgeye göre vurgula",
     gezilmedi: "Gezilmedi", pasaportunda: "Pasaportunda",
     ipucu: "İlin üzerine gel: simgesi ve sofrası. Tıkla: kapıyı aç.",
     ek: "Ek — Bölgelere göre, plaka sırasıyla", dizin: "Dizin",

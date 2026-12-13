@@ -40,6 +40,8 @@ export function haritayiBaslat() {
   let aktif: SVGAElement | null = null;
   function goster(il: SVGAElement, x?: number, y?: number) {
     if (aktif && aktif !== il) { aktif.classList.remove("aktif"); etiketler.get(aktif.dataset.slug!)?.classList.remove("vurgulu"); }
+    const isimGrubu = svg.querySelector(".isimler");
+    if (isimGrubu && il.nextElementSibling !== isimGrubu) svg.insertBefore(il, isimGrubu);   // kalkan il komşularının üstünde görünsün
     aktif = il;
     il.classList.add("aktif");
     etiketler.get(il.dataset.slug!)?.classList.add("vurgulu");
