@@ -77,7 +77,7 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
     position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center;
     padding: 14px 3.2vw; color: var(--kagit); pointer-events: none; gap: 16px;
   }
-  .ust > * { pointer-events: auto; }
+  .ust > :global(*) { pointer-events: auto; }   /* Sekmeler ayrı bileşen: kapsamlı seçici ona ulaşmıyordu */
   .logo { font: 600 0.8rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
   .logo b { font: 800 1.5rem/1 var(--f-baslik); font-stretch: 70%; }
   .ust-sag { display: flex; align-items: center; gap: 10px; }
