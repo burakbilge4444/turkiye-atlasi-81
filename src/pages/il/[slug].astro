@@ -1,0 +1,185 @@
+---
+import Base from "../../layouts/Base.astro";
+import Harita from "../../components/Harita.astro";
+import { iller, u, gorsel, type Il } from "../../data/iller";
+
+export function getStaticPaths() {
+  return iller.map((il, i) => ({
+    params: { slug: il.slug },
+    props: { il, onceki: iller[(i + 80) % 81], sonraki: iller[(i + 1) % 81] },
+  }));
+}
+
+interface Props { il: Il; onceki: Il; sonraki: Il }
+const { il, onceki, sonraki } = Astro.props;
+const komsular = iller.filter(i => i.bolge === il.bolge && i.slug !== il.slug);
+const ky = il.kaynak.yapi, kl = il.kaynak.lezzet;
+---
+<Base baslik={`${il.ad} · ${il.yapi} ve ${il.lezzet} | 81`} aciklama={il.tanitim}>
+  <nav class="ust-nav">
+    <a href={u("/?harita")} class="geri" data-astro-history="push">← Haritaya dön</a>
+    <span class="sira">{il.plaka} / 81</span>
+  </nav>
+
+  <main id="icerik">
+    <header class="kahraman">
+      <img class="kahraman-img" src={gorsel(il, "yapi")} srcset={`${gorsel(il, "yapi", true)} 640w, ${gorsel(il, "yapi")} 1280w`}
+           sizes="100vw" alt={`${il.yapi}, ${il.ad}`} transition:name="il-hero" fetchpriority="high" />
+      <div class="kahraman-metin kap">
+        <span class="plaka"><b>TR</b>{il.plaka}</span>
+        <h1>{il.ad}</h1>
+        <p>{il.yapi} · {il.bolge} Bölgesi</p>
+      </div>
+      {ky && <a class="kredi" href={ky.sayfa} target="_blank" rel="noopener">Fotoğraf: {ky.yazar} · {ky.lisans}</a>}
+    </header>
+
+    <section class="tanitim kap">
+      <div class="belir">
+        <p class="etiket">{il.ad} hakkında</p>
+        <p class="giris">{il.tanitim}</p>
+        <ul class="bilgiler">
+          <li><span>Plaka</span><b>{il.plaka}</b></li>
+          <li><span>Bölge</span><b>{il.bolge}</b></li>
+          <li><span>Simge</span><b>{il.yapi}</b></li>
+        </ul>
+      </div>
+      <figure class="konum belir">
+        <Harita mini vurgu={il.slug} />
+        <figcaption>{il.ad}, {il.bolge} Bölgesi'nde</figcaption>
+      </figure>
+    </section>
+
+    <section class="lezzet kap belir" aria-labelledby="lezzet-baslik">
+      <div class="lezzet-gorsel">
+        <img src={gorsel(il, "lezzet")} srcset={`${gorsel(il, "lezzet", true)} 640w, ${gorsel(il, "lezzet")} 1280w`}
+             sizes="(max-width: 760px) 100vw, 55vw" alt={il.lezzet} loading="lazy" />
+      </div>
+      <div class="lezzet-metin">
+        <p class="etiket">Meşhur lezzeti</p>
+        <h2 id="lezzet-baslik">{il.lezzet}</h2>
+        <p>{il.ad} denince akla ilk gelen tatlardan biri. Sofraların vazgeçilmezi {il.lezzet}, şehrin kültürünü ve bereketini tabağa taşır.</p>
+        {kl && <a class="kredi-kucuk" href={kl.sayfa} target="_blank" rel="noopener">Fotoğraf: {kl.yazar} · {kl.lisans}</a>}
+      </div>
+    </section>
+
+    <section class="komsular kap belir" aria-labelledby="komsu-baslik">
+      <h2 id="komsu-baslik">{il.bolge} Bölgesi'nin diğer illeri</h2>
+      <ul>
+        {komsular.map(k => <li><a href={u(`/il/${k.slug}/`)}><span>{k.plaka}</span>{k.ad}</a></li>)}
+      </ul>
+    </section>
+
+    <nav class="gezinti kap" aria-label="Önceki ve sonraki il">
+      <a href={u(`/il/${onceki.slug}/`)} class="gez onceki">
+        <img src={gorsel(onceki, "yapi", true)} alt="" loading="lazy" />
+        <span><small>← Önceki il</small>{onceki.plaka} · {onceki.ad}</span>
+      </a>
+      <a href={u(`/il/${sonraki.slug}/`)} class="gez sonraki">
+        <img src={gorsel(sonraki, "yapi", true)} alt="" loading="lazy" />
+        <span><small>Sonraki il →</small>{sonraki.plaka} · {sonraki.ad}</span>
+      </a>
+    </nav>
+
+    <footer class="kap alt">
+      <a href={u("/?harita")}>81 · Haritaya dön</a>
+      <a href={u("/kaynakca/")}>Görsel kaynakları</a>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .ust-nav {
+    position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 4vw; pointer-events: none;
+  }
+  .ust-nav > * { pointer-events: auto; }
+  .geri, .sira {
+    padding: 9px 16px; border-radius: 999px; background: rgb(10 15 30 / 0.55); color: #fff;
+    backdrop-filter: blur(10px); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  }
+  .geri { transition: background 0.2s; }
+  .geri:hover { background: rgb(10 15 30 / 0.8); }
+
+  .kahraman { position: relative; height: 82vh; height: 82svh; min-height: 460px; overflow: hidden; background: var(--gece); }
+  .kahraman-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Ken Burns: geçiş bittikten sonra fotoğraf yavaşça yaklaşır, sayfaya belgesel hissi verir */
+  .kahraman-img { animation: yaklas 14s 0.7s ease-out both; }
+  @keyframes yaklas { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .kahraman::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(10 15 30 / 0.35) 0%, transparent 30%, transparent 45%, rgb(10 15 30 / 0.85) 100%);
+  }
+  .kahraman-metin { position: absolute; left: 0; right: 0; bottom: 56px; z-index: 2; color: #fff; }
+  .kahraman-metin > * { animation: yuksel 0.8s 0.45s var(--ease-cikis) both; }
+  .kahraman-metin h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); font-weight: 800; margin: 14px 0 6px; animation-delay: 0.52s; }
+  .kahraman-metin p { margin: 0; font-size: 1.15rem; opacity: 0.88; animation-delay: 0.6s; }
+  @keyframes yuksel { from { opacity: 0; transform: translateY(24px); } }
+  .plaka {
+    display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--murekkep);
+    border-radius: 7px; padding: 5px 14px 5px 0; font: 700 1.1rem var(--font-metin); overflow: hidden;
+  }
+  .plaka b { background: #1f4fa8; color: #fff; padding: 5px 8px; margin: -5px 0; font-size: 0.75rem; }
+  .kredi { position: absolute; right: 12px; bottom: 10px; z-index: 2; font-size: 0.72rem; color: rgb(255 255 255 / 0.7); text-decoration: none; max-width: 60vw; text-align: right; }
+  .kredi:hover { color: #fff; }
+
+  .tanitim { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; padding: 90px 0 70px; align-items: center; }
+  .giris { font-family: var(--font-baslik); font-size: clamp(1.4rem, 2.4vw, 1.95rem); line-height: 1.4; margin: 14px 0 30px; font-weight: 500; }
+  .bilgiler { list-style: none; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; }
+  .bilgiler li { background: var(--krem-2); border-radius: 14px; padding: 12px 18px; }
+  .bilgiler span { display: block; font-size: 0.75rem; color: var(--soluk); text-transform: uppercase; letter-spacing: 0.1em; }
+  .bilgiler b { font-size: 1.05rem; }
+  .konum { margin: 0; background: var(--gece); border-radius: var(--yaricap); padding: 24px; }
+  .konum figcaption { color: #b9c0d4; font-size: 0.9rem; margin-top: 12px; text-align: center; }
+
+  .lezzet { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; background: var(--gece); color: var(--krem); border-radius: 28px; overflow: hidden; margin-bottom: 80px; }
+  .lezzet-gorsel { overflow: hidden; min-height: 380px; }
+  .lezzet-gorsel img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-cikis); }
+  .lezzet:hover .lezzet-gorsel img { transform: scale(1.04); }
+  .lezzet-metin { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .lezzet-metin h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 12px 0 16px; color: var(--altin); }
+  .lezzet-metin p { color: #c9cfdd; margin: 0 0 18px; }
+  .kredi-kucuk { font-size: 0.75rem; color: #8b93ab; }
+
+  .komsular { padding-bottom: 70px; }
+  .komsular h2 { font-size: 1.6rem; margin-bottom: 18px; }
+  .komsular ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .komsular a { display: inline-flex; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--krem-2); text-decoration: none; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .komsular a:hover { background: var(--kiremit); color: #fff; }
+  .komsular a span { color: var(--kiremit); font-weight: 700; }
+  .komsular a:hover span { color: #fff; }
+
+  .gezinti { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 60px; }
+  .gez { position: relative; display: block; height: 180px; border-radius: var(--yaricap); overflow: hidden; text-decoration: none; color: #fff; background: var(--gece); }
+  .gez img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: opacity 0.3s, transform 0.6s var(--ease-cikis); }
+  .gez:hover img { opacity: 0.8; transform: scale(1.05); }
+  .gez span { position: absolute; left: 22px; bottom: 18px; font: 650 1.5rem var(--font-baslik); }
+  .gez.sonraki span { left: auto; right: 22px; text-align: right; }
+  .gez small { display: block; font: 600 0.78rem var(--font-metin); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .alt { display: flex; justify-content: space-between; padding: 26px 0 40px; border-top: 1px solid var(--krem-2); color: var(--soluk); font-size: 0.9rem; }
+
+  /* Kaydırınca belirme: içeriği okuma sırasına göre sunar */
+  .belir { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-cikis), transform 0.7s var(--ease-cikis); }
+  .belir.gorundu { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .tanitim, .lezzet { grid-template-columns: 1fr; gap: 30px; }
+    .tanitim { padding: 60px 0 50px; }
+    .lezzet-gorsel { min-height: 240px; }
+    .lezzet-metin { padding: 28px; }
+    .gezinti { grid-template-columns: 1fr; }
+    .gez { height: 130px; }
+    .kahraman-metin { bottom: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .belir { opacity: 1; transform: none; } .kahraman-img { animation: none; } }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const ogeler = document.querySelectorAll(".belir");
+    if (!ogeler.length) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("gorundu"); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    ogeler.forEach(o => io.observe(o));
+  });
+</script>

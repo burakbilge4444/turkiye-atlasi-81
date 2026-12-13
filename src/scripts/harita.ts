@@ -1,0 +1,103 @@
+// Ana harita etkileşimi: il isimleri, hover/dokunma kartı, büyüyerek geçiş için hazırlık
+const KUCUK = new Set(["Kilis", "Yalova", "Bartın", "Düzce", "Karabük", "Kırıkkale", "Osmaniye", "Bayburt", "Batman", "Iğdır", "Ardahan", "Bilecik", "Kocaeli", "Sakarya", "Rize", "Gümüşhane", "Tunceli", "Bingöl", "Amasya", "Kırşehir", "Aksaray", "Niğde", "Nevşehir", "Uşak", "Burdur", "Hatay", "Siirt", "Şırnak", "Giresun", "Ordu", "Zonguldak", "Çankırı", "Kırklareli", "Tekirdağ", "İstanbul", "Elazığ", "Bitlis", "Muş"]);
+const dokunmatik = () => matchMedia("(hover: none), (max-width: 760px)").matches;
+
+export function haritayiBaslat() {
+  const svg = document.querySelector<SVGSVGElement>(".harita-kap .harita");
+  if (!svg || svg.dataset.hazir) return;
+  svg.dataset.hazir = "1";
+  const kap = svg.parentElement!;
+  const kart = kap.querySelector<HTMLElement>(".kart")!;
+  const img = kart.querySelector<HTMLImageElement>(".kart-img")!;
+  const limg = kart.querySelector<HTMLImageElement>(".kart-lezzet img")!;
+  const git = kart.querySelector<HTMLAnchorElement>(".kart-git")!;
+  const iller = [...svg.querySelectorAll<SVGAElement>(".il")];
+  const isimler = svg.querySelector(".isimler")!;
+  const etiketler = new Map<string, SVGTextElement>();
+
+  // İl isimlerini her ilin ortasına yerleştir (getBBox çalışma anında hesaplanır)
+  for (const il of iller) {
+    const b = il.getBBox();
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", String(b.x + b.width / 2));
+    t.setAttribute("y", String(b.y + b.height / 2));
+    const ad = il.dataset.ad!;
+    if (KUCUK.has(ad)) t.classList.add("kucuk");
+    t.textContent = ad;
+    isimler.appendChild(t);
+    etiketler.set(il.dataset.slug!, t);
+  }
+
+  // Görselleri önceden ısıt: hover anında boş kart görünmesin
+  const isit = (il: SVGAElement) => { new Image().src = il.dataset.img!; new Image().src = il.dataset.limg!; };
+
+  let aktif: SVGAElement | null = null;
+  function goster(il: SVGAElement, x?: number, y?: number) {
+    if (aktif && aktif !== il) { aktif.classList.remove("aktif"); etiketler.get(aktif.dataset.slug!)?.classList.remove("vurgulu"); }
+    aktif = il;
+    il.classList.add("aktif");
+    etiketler.get(il.dataset.slug!)?.classList.add("vurgulu");
+    const d = il.dataset;
+    img.src = d.img!; img.alt = d.yapi!;
+    limg.src = d.limg!; limg.alt = d.lezzet!;
+    kart.querySelector(".kart-plaka")!.textContent = d.plaka!;
+    kart.querySelector(".kart-bolge")!.textContent = d.bolge + " Bölgesi";
+    kart.querySelector(".kart-ad")!.textContent = d.ad!;
+    kart.querySelector(".kart-yapi")!.textContent = d.yapi!;
+    kart.querySelector(".kart-lezzet span")!.textContent = "Meşhur: " + d.lezzet;
+    git.href = il.getAttribute("href")!;
+    git.setAttribute("aria-label", d.ad + " sayfasına git");
+    if (x !== undefined && y !== undefined && !dokunmatik()) konumla(x, y);
+    kart.classList.add("acik");
+    kart.setAttribute("aria-hidden", "false");
+  }
+  function gizle() {
+    if (aktif) { aktif.classList.remove("aktif"); etiketler.get(aktif.dataset.slug!)?.classList.remove("vurgulu"); }
+    aktif = null;
+    kart.classList.remove("acik");
+    kart.setAttribute("aria-hidden", "true");
+  }
+  function konumla(cx: number, cy: number) {
+    const r = kap.getBoundingClientRect();
+    const w = kart.offsetWidth, h = kart.offsetHeight;
+    let x = cx - r.left + 22, y = cy - r.top + 22;
+    if (x + w > r.width) x = cx - r.left - w - 22;   // sağa taşarsa sola al
+    if (y + h > r.height) y = Math.max(0, cy - r.top - h - 22);
+    kart.style.left = x + "px"; kart.style.top = y + "px";
+  }
+
+  for (const il of iller) {
+    il.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { isit(il); goster(il, e.clientX, e.clientY); } });
+    il.addEventListener("pointermove", e => { if (e.pointerType === "mouse" && aktif === il) konumla(e.clientX, e.clientY); });
+    il.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") gizle(); });
+    il.addEventListener("focus", () => { isit(il); const b = il.getBoundingClientRect(); goster(il, b.right, b.top); });
+    il.addEventListener("blur", gizle);
+    il.addEventListener("click", e => {
+      // Dokunmatikte ilk dokunuş kartı açar, ikinci dokunuş/buton sayfaya götürür
+      if (dokunmatik() && aktif !== il) { e.preventDefault(); isit(il); goster(il); return; }
+      hazirla(il);
+    });
+  }
+  git.addEventListener("click", () => aktif && hazirla(aktif));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") gizle(); });
+
+  // Büyüyerek geçiş: karttaki fotoğraf, il sayfasının kahraman görseline dönüşür
+  function hazirla(il: SVGAElement) {
+    img.style.viewTransitionName = "il-hero";
+    sessionStorage.setItem("son-il", il.dataset.slug!);
+  }
+
+  // Haritaya geri dönülünce son bakılan il kısa süre nabız gibi atar: kullanıcı nerede kaldığını görür
+  const son = sessionStorage.getItem("son-il");
+  if (son) svg.querySelector(`.il[data-slug="${son}"]`)?.classList.add("son");
+
+  // Bölge filtresi ve arama
+  document.querySelectorAll<HTMLButtonElement>("[data-bolge-filtre]").forEach(btn => btn.addEventListener("click", () => {
+    const bolge = btn.dataset.bolgeFiltre!;
+    const zatenSecili = btn.getAttribute("aria-pressed") === "true";
+    document.querySelectorAll("[data-bolge-filtre]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    svg.classList.toggle("filtreli", !zatenSecili);
+    iller.forEach(il => il.classList.toggle("bolgede", !zatenSecili && il.dataset.bolge === bolge));
+    if (!zatenSecili) btn.setAttribute("aria-pressed", "true");
+  }));
+}

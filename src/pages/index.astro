@@ -1,0 +1,177 @@
+---
+import Base from "../layouts/Base.astro";
+import Harita from "../components/Harita.astro";
+import { iller, bolgeler, u } from "../data/iller";
+---
+<Base baslik="81 · Türkiye'nin 81 ili" koyu>
+  <main id="icerik">
+    <section class="sahne" id="sahne">
+      <div class="sabit">
+        <canvas id="dunya" aria-hidden="true"></canvas>
+
+        <div class="giris-metin">
+          <p class="etiket">Seksen bir il · Seksen bir kapı</p>
+          <h1>Türkiye'yi<br /><em>uzaydan</em> keşfet</h1>
+          <p class="alt">Kaydır, dünyadan Anadolu'ya in.</p>
+        </div>
+        <div class="kaydir" aria-hidden="true"><span></span>Kaydır</div>
+
+        <div class="harita-katman" id="harita">
+          <header class="harita-ust">
+            <div>
+              <p class="etiket">Haritaya dokun</p>
+              <h2>81 il, 81 kapı</h2>
+            </div>
+            <div class="filtreler" role="group" aria-label="Bölgeye göre vurgula">
+              {bolgeler.map(b => <button type="button" data-bolge-filtre={b} aria-pressed="false">{b}</button>)}
+            </div>
+          </header>
+          <div class="harita-alan">
+            <Harita />
+          </div>
+          <p class="ipucu">Bir ilin üzerine gel, lezzetini ve simgesini gör. Tıkla, içine gir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="liste kap" aria-labelledby="liste-baslik">
+      <div class="liste-ust">
+        <div>
+          <p class="etiket">Tüm iller</p>
+          <h2 id="liste-baslik">Aradığın ili bul</h2>
+        </div>
+        <label class="ara">
+          <span class="gizli">İl ara</span>
+          <input id="ara" type="search" placeholder="İl, lezzet ya da yapı ara…" autocomplete="off" />
+        </label>
+      </div>
+      {bolgeler.map(b => (
+        <div class="bolge-grup" data-grup={b}>
+          <h3>{b}</h3>
+          <ul>
+            {iller.filter(i => i.bolge === b).map(il => (
+              <li data-ara={`${il.ad} ${il.lezzet} ${il.yapi} ${il.plaka}`.toLocaleLowerCase("tr")}>
+                <a href={u(`/il/${il.slug}/`)}><span class="plk">{il.plaka}</span>{il.ad}<small>{il.lezzet}</small></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="sonuc-yok" hidden>Bu aramayla eşleşen il yok.</p>
+    </section>
+
+    <footer class="kap alt-bilgi">
+      <p>81 · Fırat Üniversitesi AWS Front-End Hackathon için yapıldı.</p>
+      <p><a href={u("/kaynakca/")}>Görsel kaynakları ve lisanslar</a></p>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  /* ---------- Sahne: 3D dünya → harita ---------- */
+  .sahne { height: 320vh; position: relative; }
+  .sabit { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  #dunya { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .giris-metin {
+    position: absolute; left: 6vw; top: 50%; translate: 0 -50%; max-width: 560px; z-index: 2;
+  }
+  .giris-metin h1 { font-size: clamp(2.8rem, 7.5vw, 6rem); font-weight: 800; margin: 14px 0 18px; }
+  .giris-metin em { font-style: italic; font-weight: 500; color: var(--altin); }
+  .giris-metin .alt { color: #b9c0d4; font-size: 1.15rem; margin: 0; }
+  .kaydir {
+    position: absolute; left: 50%; bottom: 28px; translate: -50% 0; z-index: 2;
+    display: grid; justify-items: center; gap: 8px; color: #8b93ab; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .kaydir span { width: 22px; height: 34px; border-radius: 12px; box-shadow: inset 0 0 0 2px #8b93ab; position: relative; }
+  .kaydir span::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--altin); animation: tekerlek 1.6s var(--ease-cikis) infinite; }
+  @keyframes tekerlek { 60% { transform: translateY(9px); opacity: 0; } 61% { transform: none; opacity: 0; } }
+
+  .harita-katman {
+    position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center;
+    padding: 84px 4vw 28px;
+  }
+  /* JS dünya sahnesini çalıştırırsa harita başta gizli; JS yoksa doğrudan görünür */
+  :global(html.dunya-aktif) .harita-katman { opacity: 0; pointer-events: none; }
+  :global(html.dunya-aktif) .harita-katman.gorunur { pointer-events: auto; }
+
+  /* Hareket azaltma / WebGL yok: sahne yerine doğrudan harita */
+  :global(html.dunya-yok) .sahne { height: auto; }
+  :global(html.dunya-yok) .sabit { position: relative; height: auto; overflow: visible; }
+  :global(html.dunya-yok) #dunya, :global(html.dunya-yok) .giris-metin, :global(html.dunya-yok) .kaydir { display: none; }
+  :global(html.dunya-yok) .harita-katman { position: relative; min-height: 100svh; }
+
+  .harita-ust { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .harita-ust h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-top: 8px; }
+  .filtreler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtreler button {
+    font: 500 0.85rem var(--font-metin); color: var(--krem); background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.14); border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .filtreler button:hover { background: rgb(255 255 255 / 0.12); }
+  .filtreler button[aria-pressed="true"] { background: var(--altin); border-color: var(--altin); color: var(--gece); }
+  .harita-alan { flex: 1; min-height: 0; display: grid; place-items: center; }
+  .harita-alan :global(.harita-kap) { width: min(100%, calc((100svh - 230px) * 1.91)); }
+  .ipucu { text-align: center; color: #8b93ab; font-size: 0.9rem; margin: 14px 0 0; }
+
+  @media (max-width: 760px) {
+    .giris-metin { left: 6vw; right: 6vw; top: auto; bottom: 18vh; translate: none; }
+    .harita-katman { padding: 70px 0 20px; }
+    .harita-ust { padding: 0 5vw; }
+    .filtreler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -5vw; padding: 0 5vw; }
+    .filtreler button { flex: none; }
+    /* Telefonda harita yatay kaydırılır: isimler okunur kalır */
+    .harita-alan { place-items: center start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .harita-alan :global(.harita-kap) { width: 820px; padding: 0 4vw; }
+    .ipucu { padding: 0 5vw; }
+  }
+
+  /* ---------- Liste ve arama ---------- */
+  .liste { padding: 110px 0 60px; }
+  .liste-ust { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .liste-ust h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 8px; }
+  .ara input {
+    width: min(380px, 88vw); padding: 14px 18px; border-radius: 999px; font: inherit; color: var(--krem);
+    background: var(--gece-2); border: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .ara input:focus { outline: none; border-color: var(--altin); }
+  .bolge-grup { margin-bottom: 34px; }
+  .bolge-grup h3 { font-size: 1.3rem; color: var(--altin); margin-bottom: 12px; }
+  .bolge-grup ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .bolge-grup a {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; text-decoration: none; padding: 10px 14px;
+    border-radius: 12px; background: var(--gece-2); transition: background 0.2s, transform 0.2s var(--ease-cikis);
+  }
+  .bolge-grup a:hover { background: #1b2744; transform: translateX(3px); }
+  .bolge-grup small { color: #8b93ab; flex-basis: 100%; padding-left: 34px; margin-top: -4px; }
+  .plk { font: 700 0.78rem var(--font-metin); color: var(--kiremit); width: 24px; }
+  .sonuc-yok { color: #8b93ab; }
+  .alt-bilgi { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 30px 0 40px; border-top: 1px solid rgb(255 255 255 / 0.1); color: #8b93ab; font-size: 0.9rem; }
+  .alt-bilgi a { color: var(--krem); }
+</style>
+
+<script>
+  import { sahneyiBaslat } from "../scripts/sahne";
+
+  function aramayiBaslat() {
+    const ara = document.querySelector<HTMLInputElement>("#ara");
+    if (!ara) return;
+    ara.addEventListener("input", () => {
+      const q = ara.value.trim().toLocaleLowerCase("tr");
+      let toplam = 0;
+      document.querySelectorAll<HTMLElement>(".bolge-grup").forEach(g => {
+        let n = 0;
+        g.querySelectorAll<HTMLElement>("li").forEach(li => { const ok = li.dataset.ara!.includes(q); li.hidden = !ok; if (ok) n++; });
+        g.hidden = n === 0; toplam += n;
+      });
+      document.querySelector<HTMLElement>(".sonuc-yok")!.hidden = toplam > 0;
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector("#sahne")) return;
+    aramayiBaslat();
+    sahneyiBaslat();
+  });
+</script>

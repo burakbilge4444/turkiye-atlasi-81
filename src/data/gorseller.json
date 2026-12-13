@@ -1,0 +1,46 @@
+{
+ "01": {
+  "yapi": {
+   "dosya": "Taşköprü'nün Panoramik Fotoğrafı.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Ta%C5%9Fk%C3%B6pr%C3%BC%27n%C3%BCn_Panoramik_Foto%C4%9Fraf%C4%B1.jpg",
+   "yazar": "MUSTAFA TOR",
+   "lisans": "CC BY-SA 2.5"
+  },
+  "lezzet": {
+   "dosya": "Adana Kebap.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Adana_Kebap.jpg",
+   "yazar": "Garrett Ziegler",
+   "lisans": "CC BY-SA 4.0"
+  }
+ },
+ "02": {
+  "yapi": {
+   "dosya": "Nemrut Dağı 01.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Nemrut_Da%C4%9F%C4%B1_01.jpg",
+   "yazar": "Bernard Gagnon",
+   "lisans": "CC BY-SA 3.0"
+  },
+  "lezzet": {
+   "dosya": "Çiğ köfte in Fatih.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:%C3%87i%C4%9F_k%C3%B6fte_in_Fatih.jpg",
+   "yazar": "Kadı",
+   "lisans": "CC BY 4.0"
+  }
+ },
+ "03": {
+  "yapi": {
+   "dosya": "Afyonkarahisar Kalesi havadan.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Afyonkarahisar_Kalesi_havadan.jpg",
+   "yazar": "Nabbegat",
+   "lisans": "CC BY-SA 4.0"
+  }
+ },
+ "04": {
+  "yapi": {
+   "dosya": "00 3411 İshak Paşa Sarayı - Turkey.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:00_3411_%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_-_Turkey.jpg",
+   "yazar": "W. Bulach",
+   "lisans": "CC BY-SA 4.0"
+  }
+ }
+}
