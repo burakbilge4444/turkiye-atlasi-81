@@ -1,7 +1,7 @@
 ---
 import { ud, type Dil } from "../data/iller";
 
-interface Props { dil: Dil; aktif?: "harita" | "iller" }
+interface Props { dil: Dil; aktif?: "harita" | "iller" | "oyun" }
 const { dil, aktif } = Astro.props;
 const en = dil === "en";
 ---
@@ -11,6 +11,9 @@ const en = dil === "en";
   </a>
   <a href={ud("/iller/", dil)} class:list={["sekme", { aktif: aktif === "iller" }]} aria-current={aktif === "iller" ? "page" : undefined}>
     <span class="sk-no">II</span>{en ? "81 Provinces" : "81 İl"}
+  </a>
+  <a href={ud("/plaka-oyunu/", dil)} class:list={["sekme", { aktif: aktif === "oyun" }]} aria-current={aktif === "oyun" ? "page" : undefined}>
+    <span class="sk-no">III</span>{en ? "Plate Game" : "Plaka Oyunu"}
   </a>
 </nav>
 
@@ -24,4 +27,5 @@ const en = dil === "en";
   .sekme:hover { opacity: 1; }
   .sekme.aktif { opacity: 1; border-color: var(--damga); }
   .sk-no { font-size: 0.66rem; opacity: 0.6; }
+  @media (max-width: 520px) { .sekme { padding: 6px 7px 7px; gap: 4px; font-size: 0.68rem; } }
 </style>

@@ -34,6 +34,9 @@ function render() {
   if (!panel || !audio) return;
 
   panel.hidden = !selected;
+  const src = audio.getAttribute("src");
+  document.querySelectorAll<HTMLButtonElement>("button[data-atlas-audio]").forEach(b =>
+    b.setAttribute("aria-pressed", String(!!selected && b.dataset.atlasAudio === src)));
   audio.hidden = !selected || status !== "playing";
   const text = document.documentElement.lang.startsWith("en") ? copy.en : copy.tr;
   const title = panel.querySelector<HTMLElement>("[data-atlas-title]")!;
@@ -104,6 +107,12 @@ document.addEventListener("click", (event) => {
     const control = [...document.querySelectorAll<HTMLButtonElement>("button[data-atlas-audio]")]
       .find((option) => option.getClientRects().length);
     (control ?? document.querySelector<HTMLElement>("main h1"))?.focus({ preventScroll: true });
+  } else if (selected && audioElement()?.getAttribute("src") === button.dataset.atlasAudio && status !== "error") {
+    // Çalan yayının düğmesine tekrar basınca kapanır
+    const audio = audioElement();
+    if (audio) release(audio);
+    selected = undefined;
+    render();
   } else {
     play(button);
   }

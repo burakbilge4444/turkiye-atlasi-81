@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import PlateGame from "../components/PlateGame.astro";
+import Sekmeler from "../components/Sekmeler.astro";
+import { iller, ud } from "../data/iller";
+
+const provinces = iller.map(({ plaka, ad }) => ({ code: plaka, name: ad }));
+---
+<Base baslik="Plaka Oyunu · 81 Türkiye Atlası" aciklama="Türkiye’nin 81 ilini plaka oyunuyla keşfet." koyu dil="tr">
+  <div class="oyun-sekme"><Sekmeler dil="tr" aktif="oyun" /></div>
+  <main id="icerik">
+    <PlateGame {provinces} atlasHref={ud("/?harita", "tr")} />
+  </main>
+</Base>
+
+<style>
+  .oyun-sekme { display: flex; justify-content: center; padding: 14px 12px 0; color: #ece5d4; }
+  :global(body) { overflow-x: clip; }
+</style>

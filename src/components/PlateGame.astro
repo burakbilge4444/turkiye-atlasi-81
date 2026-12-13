@@ -1,0 +1,92 @@
+---
+import type { Province } from "../scripts/plate-game";
+
+interface Props {
+  provinces: readonly Province[];
+  atlasHref?: string;
+}
+const { provinces, atlasHref } = Astro.props;
+---
+<atlas-plate-game class="plate-game" data-provinces={JSON.stringify(provinces)}>
+  <header class="game-nav">
+    {atlasHref
+      ? <a class="game-brand" href={atlasHref} aria-label="81 Türkiye Atlası ana sayfası"><b>81</b> Türkiye Atlası</a>
+      : <span class="game-brand"><b>81</b> Türkiye Atlası</span>}
+    {atlasHref && <a class="game-back" href={atlasHref}>Türkiye atlasına dön <span aria-hidden="true">↗</span></a>}
+  </header>
+
+  <div class="game-heading">
+    <h1>Plaka Oyunu</h1>
+    <p>81 il, her oyunda 10 soru.</p>
+  </div>
+
+  <p data-unavailable>Oyunu başlatmak için JavaScript’i etkinleştir.</p>
+
+  <div data-game-content hidden>
+    <div class="game-toolbar">
+      <div class="game-modes" role="group" aria-label="Oyun modu">
+        <button type="button" data-mode="plate" aria-pressed="true">Plakadan şehir</button>
+        <button type="button" data-mode="city" aria-pressed="false">Şehirden plaka</button>
+      </div>
+      <div class="game-score"><span>Skor</span> <strong data-score>0</strong></div>
+    </div>
+
+    <div class="game-arena" data-arena>
+      <div class="game-stage" aria-hidden="true">
+        <div class="lane-marking"></div>
+        <div class="game-plate" data-plate>
+          <span class="plate-tr">TR</span>
+          <span class="plate-value" data-code></span>
+        </div>
+        <div class="game-city" data-city hidden></div>
+        <div class="stage-label" data-stage-label>İl plaka kodu</div>
+      </div>
+      <div class="answer-pane">
+        <h2 data-question tabindex="-1">
+          <span data-question-text>Bu plaka hangi ilin?</span>
+          <span class="game-sr" data-question-value></span>
+        </h2>
+        <div class="answer-options" data-options role="group" aria-label="Cevap seçenekleri">
+          {["A", "B", "C", "D"].map(letter => (
+            <button type="button" data-option aria-keyshortcuts={letter}>
+              <span class="answer-letter" aria-hidden="true">{letter}</span>
+              <span data-option-text></span>
+              <span class="answer-mark" data-option-mark aria-hidden="true"></span>
+              <span class="game-sr" data-option-detail></span>
+            </button>
+          ))}
+        </div>
+        <div class="game-feedback">
+          <p data-feedback role="status"></p>
+          <button type="button" class="game-next" data-next hidden>Sonraki soru <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <section class="game-result" data-result aria-labelledby="plate-result-heading" hidden>
+      <h2 id="plate-result-heading" tabindex="-1">Oyun tamamlandı</h2>
+      <p class="game-result-score"><span data-final-score>0</span><span> / 10</span></p>
+      <p data-result-detail></p>
+      <button class="game-next" type="button" data-restart>Tekrar oyna <span aria-hidden="true">↻</span></button>
+    </section>
+
+    <div class="game-footer">
+      <div class="game-round">
+        <span data-round>Soru 1 / 10</span>
+        <div class="game-track" aria-hidden="true">
+          {Array.from({ length: 10 }, () => <span data-step></span>)}
+        </div>
+      </div>
+      <p>Rekor <strong data-best>0 / 10</strong></p>
+    </div>
+  </div>
+</atlas-plate-game>
+
+<script>
+  import "../scripts/plate-game";
+</script>
+
+<style>
+  @import "../styles/plate-game.css";
+</style>
+

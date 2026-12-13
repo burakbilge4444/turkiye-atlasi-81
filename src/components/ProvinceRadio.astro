@@ -1,55 +1,48 @@
 ---
 import { provinceRadio } from "../data/province-radio";
 
-interface Props { plate: string; locale?: "tr" | "en" }
-const { plate, locale = "tr" } = Astro.props;
+interface Props { plate: string; locale?: "tr" | "en"; city: string }
+const { plate, locale = "tr", city } = Astro.props;
 const entry = provinceRadio[plate];
 const tr = locale === "tr";
+const yerelVar = entry?.istasyonlar.some(s => s.tur === "yerel");
+const etiket = (tur: string) => tur === "yerel" ? (tr ? "Yerel" : "Local") : (tr ? "TRT bölge" : "TRT regional");
 ---
-{entry && entry.stations.length > 0 && (
+{entry && entry.istasyonlar.length > 0 && (
   <section class="province-radio" aria-labelledby="province-radio-title">
     <p class="kunye">§ &nbsp; {tr ? "Yerel frekans" : "Local frequency"}</p>
-    <h2 id="province-radio-title">
-      {entry.ranking
-        ? (tr ? "En çok dinlenen radyolar" : "Most listened-to stations")
-        : (tr ? "Yerel radyolar" : "Local radio")}
-    </h2>
-    {entry.ranking && (
-      <p class="pr-olcum">
-        {entry.ranking.metric[locale]} · {entry.ranking.period} ·
-        <a href={entry.ranking.source}>{tr ? "Ölçüm kaynağı" : "Audience report"}</a>
-      </p>
-    )}
+    <h2 id="province-radio-title">{tr ? `${city} radyoları` : `Radio in ${city}`}</h2>
+    {!yerelVar && <p class="pr-not">{tr ? "Dizinde bu ile ait internetten yayın yapan yerel radyo bulunamadı; bölgenin TRT radyosu çalar." : "No local station streaming online was found; the regional TRT station plays instead."}</p>}
     <ul>
-      {entry.stations.map((station, i) => (
+      {entry.istasyonlar.map((s, i) => (
         <li>
           <span class="pr-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-          <strong>{station.name}</strong>
-          {station.stream && <button type="button" data-atlas-audio={station.stream}
-            data-atlas-name={station.name} data-atlas-site={station.website}
-            aria-label={tr ? `${station.name} canlı yayınını dinle` : `Listen live to ${station.name}`}>
-            {tr ? "Canlı dinle" : "Listen live"}
-          </button>}
-          <a href={station.website} target="_blank" rel="noopener noreferrer">
-            {tr ? "Resmî yayın sayfası ↗" : "Official station page ↗"}
-          </a>
+          <strong>{s.ad} <small>{etiket(s.tur)}</small></strong>
+          <button type="button" data-atlas-audio={s.yayin} data-atlas-name={s.ad} data-atlas-site={s.site}
+            aria-label={tr ? `${s.ad} canlı yayınını dinle` : `Listen live to ${s.ad}`}>
+            ▶ {tr ? "Canlı dinle" : "Listen live"}
+          </button>
+          {s.site && <a href={s.site} target="_blank" rel="noopener noreferrer">{tr ? "Yayın sayfası ↗" : "Station page ↗"}</a>}
         </li>
       ))}
     </ul>
+    <p class="pr-kaynak">{tr ? "Kaynak: Radio Browser açık radyo dizini · yayınlar istasyonlara aittir." : "Source: Radio Browser open directory · streams belong to their stations."}</p>
   </section>
 )}
 
 <style>
   .province-radio { padding: 10px 0 110px; }
   .province-radio h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-stretch: 66%; margin: 10px 0 18px; }
-  .pr-olcum { font: 400 0.85rem var(--f-veri); opacity: 0.8; }
+  .pr-not, .pr-kaynak { font: 400 0.8rem var(--f-veri); opacity: 0.7; max-width: 60ch; }
+  .pr-kaynak { margin-top: 14px; }
   .province-radio ul { list-style: none; padding: 0; margin: 0; border-top: 2px solid currentColor; }
   .province-radio li {
     display: flex; flex-wrap: wrap; column-gap: 1.2rem; row-gap: 4px; align-items: center;
     padding: 0.7rem 0; border-bottom: 1px solid rgb(236 229 212 / 0.18);
   }
   .pr-no { font: 500 0.85rem var(--f-veri); color: var(--damga); }
-  .province-radio strong { font: 800 clamp(1.4rem, 2.6vw, 2rem)/1 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; flex: 1 1 200px; }
+  .province-radio strong { font: 800 clamp(1.3rem, 2.4vw, 1.9rem)/1.05 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; flex: 1 1 220px; }
+  .province-radio strong small { font: 500 0.62rem var(--f-veri); letter-spacing: 0.05em; padding: 2px 6px; border: 1px solid currentColor; vertical-align: middle; opacity: 0.75; }
   .province-radio li a { display: inline-flex; align-items: center; min-height: 44px; font: 600 0.75rem var(--f-veri); text-transform: uppercase; color: inherit; }
   .province-radio li a:hover { color: var(--damga); }
   .province-radio button {

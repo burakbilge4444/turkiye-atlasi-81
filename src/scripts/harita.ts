@@ -116,7 +116,10 @@ export function haritayiBaslat() {
     const hazir = resimHazir(il.dataset.hero!);
 
     // 1) Kamera ile iner: il ekranın ortasına gelir, içi fotoğrafıyla dolar, diğerleri söner
-    svg.querySelector("#il-foto image")!.setAttribute("href", il.dataset.img!);
+    // İl ekranı dolduracak kadar büyüyeceği için küçük önizleme değil, büyük (HD) fotoğraf kullanılır
+    const foto = svg.querySelector("#il-foto image")!;
+    foto.setAttribute("href", il.dataset.img!);
+    resimHazir(il.dataset.hero!).then(() => foto.setAttribute("href", il.dataset.hero!));
     const r = il.getBoundingClientRect(), s0 = svg.getBoundingClientRect();
     const s = Math.min((innerWidth * 0.5) / r.width, (innerHeight * 0.55) / r.height, 16);
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;

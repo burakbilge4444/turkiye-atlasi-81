@@ -26,7 +26,9 @@ async function getir(url) {
     const fark = Date.now() - sonIstek;
     if (fark < 900) await bekle(900 - fark);
     sonIstek = Date.now();
-    const r = await fetch(url, { headers: UA });
+    let r;
+    try { r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) }); }
+    catch (e) { if (i >= 2) throw e; await bekle(2000); continue; }
     if (r.ok) return r;
     if (r.status === 404) return r;
     const ra = Number(r.headers.get("retry-after")) || 0;
@@ -108,7 +110,7 @@ if (arg[0] === "--hd") {
     const k = kayit[il.plaka]?.[tur];
     if (!k?.dosya) continue;
     try {
-      const hedefEn = tur === "yapi" ? 2048 : 1600;
+      const hedefEn = tur === "yapi" ? 1920 : 1280;   // Wikimedia standart küçük resim boyutları (önbellekte, hız sınırı yok)
       const b = await commonsBilgi(k.dosya, hedefEn);
       if (!b) { console.log(`✗ ${il.plaka} ${tur}: bilgi yok`); continue; }
       const buf = Buffer.from(await (await getir(b.url)).arrayBuffer());

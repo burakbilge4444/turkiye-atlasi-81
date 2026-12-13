@@ -1,0 +1,1223 @@
+{
+ "10": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Venüs",
+    "yayin": "https://stream2.rtvtakip.com:7005/;stream.mp3",
+    "site": "https://www.radyovenus.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "11": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "12": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "13": {
+  "istasyonlar": [
+   {
+    "ad": "Bitlis FM 98.8",
+    "yayin": "https://ssl22.radyotelekom.com:8172/;",
+    "site": "https://www.bitlisfm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo 13 FM 96",
+    "yayin": "https://radyo.yayindakiler.com:3050/stream",
+    "site": "https://www.radyo13.com.tr/iletisim",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "trt"
+   }
+  ]
+ },
+ "14": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "15": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Antalya Radyosu",
+    "yayin": "https://radio-trtantalya.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/antalya",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "16": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Nida",
+    "yayin": "https://anadolu.liderhost.com.tr/8106/stream",
+    "site": "https://radyonida.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo Güneş 94.8 FM",
+    "yayin": "https://stream.turkiyeradyolari.com:9390/stream",
+    "site": "https://www.radyogunes.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "MK Radyo",
+    "yayin": "https://live.sinirsizhost.com.tr/8028/stream",
+    "site": "https://mkradyo.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "17": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Gökçeada",
+    "yayin": "https://radyo.yayin.com.tr:6179/;",
+    "site": "https://www.radyogokceada.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "18": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "19": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "20": {
+  "istasyonlar": [
+   {
+    "ad": "Gurbetçi FM",
+    "yayin": "https://live.radyositesihazir.com/8062/stream",
+    "site": "https://gurbetcifm.com/anasayfa",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Antalya Radyosu",
+    "yayin": "https://radio-trtantalya.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/antalya",
+    "tur": "trt"
+   }
+  ]
+ },
+ "21": {
+  "istasyonlar": [
+   {
+    "ad": "Çağrı FM Diyarbakır",
+    "yayin": "https://anadolu.liderhost.com.tr/8002/stream?/;stream.mp3",
+    "site": "https://www.cagrifm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "trt"
+   }
+  ]
+ },
+ "22": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "23": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Karakoçan",
+    "yayin": "https://radyokarakocan.ozelip.com/8006/stream",
+    "site": "https://www.radyokarakocan.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Elazığ Mavi Radyo",
+    "yayin": "https://yayin.turkhosted.com/6066/stream",
+    "site": "https://maviradyo.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "ERT ELAZIĞ",
+    "yayin": "https://radyo.yayin.com.tr:8012/",
+    "site": "http://ertfm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "trt"
+   }
+  ]
+ },
+ "24": {
+  "istasyonlar": [
+   {
+    "ad": "Erzincan Cem Radyo",
+    "yayin": "https://erzincan.80.yayin.com.tr/stream",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Erzincan Nostalji Radyo",
+    "yayin": "https://erzincannostalji.ozelip.com/8238/stream",
+    "site": "https://erzincannostalji.ozelip.com/8238/stream",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo 2000 Erzincan",
+    "yayin": "https://radyo.yayindakiler.com:3030/stream?/;stream.mp3",
+    "site": "http://www.2000radyo.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "trt"
+   }
+  ]
+ },
+ "25": {
+  "istasyonlar": [
+   {
+    "ad": "Dadaş Fm Erzurum",
+    "yayin": "https://sslyayin.netyayin.net:8084/stream/;stream.mp3",
+    "site": "https://sslyayin.netyayin.net:8084/stream/;stream.mp3",
+    "tur": "yerel"
+   },
+   {
+    "ad": "imaj fm",
+    "yayin": "https://sslyayin.netyayin.net/imajfm/stream/;stream.mp3",
+    "site": "https://sslyayin.netyayin.net/imajfm/stream/;stream.mp3",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo Ritim",
+    "yayin": "https://sslyayin.netyayin.net/erzurumritm",
+    "site": "https://radyoritm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "trt"
+   }
+  ]
+ },
+ "26": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "27": {
+  "istasyonlar": [
+   {
+    "ad": "İhya Fm",
+    "yayin": "https://radyo.yayin.com.tr:2727/stream",
+    "site": "https://ihyafm.com.tr/anasayfa.php",
+    "tur": "yerel"
+   },
+   {
+    "ad": "HKÜ Radyo 106.8",
+    "yayin": "https://radio.hku.edu.tr/listen/hku_radyo/radio.mp3",
+    "site": "https://www.hku.edu.tr/radyo/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "28": {
+  "istasyonlar": [
+   {
+    "ad": "Espiye FM",
+    "yayin": "https://anadolu.liderhost.com.tr/9028/stream",
+    "site": "https://www.espiyeninsesi.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "trt"
+   }
+  ]
+ },
+ "29": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "30": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "31": {
+  "istasyonlar": [
+   {
+    "ad": "101.4 HATAY TEMPO FM",
+    "yayin": "https://sslyayin.netyayin.net:1215/stream",
+    "site": "http://hatayradyosu.com/tempo.html",
+    "tur": "yerel"
+   },
+   {
+    "ad": "95.1 TEMPO RADYO HATAY",
+    "yayin": "https://sslyayin.netyayin.net/tempo/stream",
+    "site": "https://hatayradyosu.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "ANTAKYA RENK FM HATAY",
+    "yayin": "https://radyo.yayindakiler.com:3016/renk",
+    "site": "https://hatayradyosu.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "32": {
+  "istasyonlar": [
+   {
+    "ad": "Romantik Ses ISPARTA",
+    "yayin": "https://radyo.romantikses.com/romantiksesispart/stream",
+    "site": "https://www.romantikses.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Antalya Radyosu",
+    "yayin": "https://radio-trtantalya.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/antalya",
+    "tur": "trt"
+   }
+  ]
+ },
+ "33": {
+  "istasyonlar": [
+   {
+    "ad": "Tarsus FM",
+    "yayin": "https://tarsusfm.80.yayin.com.tr//stream",
+    "site": "https://tarsusfm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "34": {
+  "istasyonlar": [
+   {
+    "ad": "Kalp FM",
+    "yayin": "https://yayin.kalpfm.com:8080/",
+    "site": "https://kalpfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Damar Turk FM",
+    "yayin": "https://live.radyositesihazir.com:10997/;",
+    "site": "https://www.damarturkfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "35": {
+  "istasyonlar": [
+   {
+    "ad": "HEY RADYO",
+    "yayin": "https://usa4.fastcast4u.com/proxy/radyoizmirfm/mp3stream128",
+    "site": "http://www.heyradyo.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo 35",
+    "yayin": "https://yayin.turkhosted.com/6012/stream",
+    "site": "https://www.radyo35.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo izmir fm",
+    "yayin": "https://usa4.fastcast4u.com/proxy/radyoizmirfm?mp=/mp3stream128",
+    "site": "https://www.radyoizmirfm.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "36": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Sarıkamış",
+    "yayin": "https://live.radyositesihazir.com:8004/stream",
+    "site": "https://www.radyosarikamis.com/sayfa-hakkimizda-1",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "trt"
+   }
+  ]
+ },
+ "37": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "38": {
+  "istasyonlar": [
+   {
+    "ad": "Kayseri GözdeFM",
+    "yayin": "https://sslyayin.radyoyayini.com:7067/stream",
+    "site": "https://sizirfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Sızır FM",
+    "yayin": "https://stream.radiojar.com/tamm1f7kk48uv",
+    "site": "https://sizirfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radio Life Kayseri",
+    "yayin": "https://yayin2.canliyayin.org:10990/;*.mp3",
+    "site": "https://www.radiolife.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "39": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "40": {
+  "istasyonlar": [
+   {
+    "ad": "Kent fm Kirsehir",
+    "yayin": "https://radyo1.radyo-dinle.tc/8122/stream",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "41": {
+  "istasyonlar": [
+   {
+    "ad": "Gül Fm",
+    "yayin": "https://yayin2.canliyayin.org:10989/;*.mp3",
+    "site": "http://www.radyogul.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "42": {
+  "istasyonlar": [
+   {
+    "ad": "Konya İsra FM",
+    "yayin": "https://yayin2.canliyayin.org:8210/;stream",
+    "site": "https://www.israfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo EN",
+    "yayin": "https://yayin2.canliyayin.org:7222/;",
+    "site": "https://www.radyoen.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "43": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "44": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "45": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "46": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Göynük",
+    "yayin": "https://live.radyositesihazir.com/8030/stream",
+    "site": "https://radyogoynuk.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "47": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "48": {
+  "istasyonlar": [
+   {
+    "ad": "Marmaris Yacht Marin FM",
+    "yayin": "https://radio.guventechnology.com:7003//stream/radyomarin",
+    "site": "https://yachtmarinfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Açık Kıyı | Open Shore",
+    "yayin": "https://a2.asurahosting.com:6130/radio.mp3",
+    "site": "https://acikkiyi.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Bodrum Fm",
+    "yayin": "https://live.bodrumfm.org/stream.mp3",
+    "site": "https://bodrumfm.org/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Antalya Radyosu",
+    "yayin": "https://radio-trtantalya.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/antalya",
+    "tur": "trt"
+   }
+  ]
+ },
+ "49": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "50": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "51": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "52": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "53": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Karadeniz",
+    "yayin": "https://radyomar.80.yayin.com.tr/;",
+    "site": "https://www.radyokaradeniz.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Vitamin FM 88.4",
+    "yayin": "https://ip.vitaminfm.com:8190/stream",
+    "site": "https://vitaminfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "trt"
+   }
+  ]
+ },
+ "54": {
+  "istasyonlar": [
+   {
+    "ad": "Romantik SES Sakarya",
+    "yayin": "https://radyo.romantikses.com/romantiksessakary/stream",
+    "site": "https://www.romantikses.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Kemençe Fm",
+    "yayin": "https://radyo.yayin.com.tr:4140/stream",
+    "site": "https://www.kemencefm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "55": {
+  "istasyonlar": [
+   {
+    "ad": "Barış FM 103.2",
+    "yayin": "https://barisfm.ozelip.com:9588/stream",
+    "site": "https://www.barisfm.com/hakkimizda",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Tempo FM 101.5",
+    "yayin": "https://live.radyo.in/8062/stream",
+    "site": "https://www.termetempofm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "trt"
+   }
+  ]
+ },
+ "56": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "57": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "58": {
+  "istasyonlar": [
+   {
+    "ad": "Sivas FM",
+    "yayin": "https://yayin2.canliyayin.org:10960/;stream",
+    "site": "https://www.sivasfm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "MealFM",
+    "yayin": "https://eu4.fastcast4u.com/proxy/ilahifm/stream",
+    "site": "https://bestefm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "59": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "60": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Zile FM 93.5",
+    "yayin": "https://radyozile.ozelip.com/8114/stream",
+    "site": "https://radyozile.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "trt"
+   }
+  ]
+ },
+ "61": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "62": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "63": {
+  "istasyonlar": [
+   {
+    "ad": "Süper FM 99.9",
+    "yayin": "https://yayin.superfmradyo.com.tr/superfm/stream",
+    "site": "https://www.superfmradyo.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "trt"
+   }
+  ]
+ },
+ "64": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "65": {
+  "istasyonlar": [
+   {
+    "ad": "Star FM 95.5",
+    "yayin": "https://anadolu.liderhost.com.tr/9078/stream",
+    "site": "https://ercisstar.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Gevaş Sesi Radyosu",
+    "yayin": "https://live.radyositesihazir.com:8056/stream",
+    "site": "https://www.gevasfm.net/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo Dingil",
+    "yayin": "https://live.sinirsizhost.com.tr/8056/;",
+    "site": "https://dingilradyo.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "trt"
+   }
+  ]
+ },
+ "66": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "67": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo General Zonguldak",
+    "yayin": "https://anadolu.liderhost.com.tr/8014/stream",
+    "site": "https://www.radyozonguldak.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo Devrek",
+    "yayin": "https://live.sinirsizhost.com.tr/8008/stream",
+    "site": "https://radyodevrek.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Devrek FM",
+    "yayin": "https://stream.turkiyeradyolari.com:8116/stream",
+    "site": "https://radyodevrek.com.tr/anasayfa.php",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "trt"
+   }
+  ]
+ },
+ "68": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "69": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "70": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "71": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "72": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "73": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "74": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "75": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "76": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "77": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "78": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "79": {
+  "istasyonlar": [
+   {
+    "ad": "Kilis Sultan Radyo",
+    "yayin": "https://kilissul.80.yayin.com.tr//stream",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "80": {
+  "istasyonlar": [
+   {
+    "ad": "Gönül FM 97.3",
+    "yayin": "https://sslyayin.netyayin.net/gonulfm/stream",
+    "site": "https://www.radyogonul.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "81": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "01": {
+  "istasyonlar": [
+   {
+    "ad": "Barış Radyo 104.8",
+    "yayin": "https://yayin2.canliyayin.org:9350/stream?/;stream.mp3",
+    "site": "https://www.barisfm.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "ADANA FM",
+    "yayin": "https://host.onlineradyotv.net:2020/stream/adanafm",
+    "site": "https://www.adanafm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Çukurova Radyosu",
+    "yayin": "https://radio-trtcukurova.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "02": {
+  "istasyonlar": [
+   {
+    "ad": "TRT GAP Diyarbakır Radyosu",
+    "yayin": "https://radio-trtgap.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/gap-diyarbakir",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "03": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "04": {
+  "istasyonlar": [
+   {
+    "ad": "Radyo Doğubayazıt FM 104.4",
+    "yayin": "https://radyo1.radyo-dinle.tc/8156/stream",
+    "site": "https://www.radyodogubayazit.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Erzurum Radyosu",
+    "yayin": "https://radio-trterzurum.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/erzurum",
+    "tur": "trt"
+   }
+  ]
+ },
+ "05": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "06": {
+  "istasyonlar": [
+   {
+    "ad": "Heart FM Turkiye",
+    "yayin": "https://live.heartfm.com.tr/listen/heart_fm/128.aac",
+    "site": "https://www.heartfm.com.tr/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "RadioTEDU Classic FLAC",
+    "yayin": "https://stream.radiotedu.com/classic-flac",
+    "site": "https://radiotedu.com/radyolar/classic/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "RadioTEDU Jazz",
+    "yayin": "https://stream.radiotedu.com/cazz",
+    "site": "https://radiotedu.com/radyolar/jazz/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "trt"
+   }
+  ]
+ },
+ "07": {
+  "istasyonlar": [
+   {
+    "ad": "Radio Antalya",
+    "yayin": "https://my.radiolize.com/radio/8000/radio.mp3",
+    "site": "https://radioantalya.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "Radyo Manavgat",
+    "yayin": "https://sslyayin.netyayin.net/8355/;",
+    "site": "https://www.radyomanavgat.com/",
+    "tur": "yerel"
+   },
+   {
+    "ad": "TRT Antalya Radyosu",
+    "yayin": "https://radio-trtantalya.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/antalya",
+    "tur": "trt"
+   }
+  ]
+ },
+ "08": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Trabzon Radyosu",
+    "yayin": "https://radio-trttrabzon.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr/kanallar/trabzon",
+    "tur": "bolge"
+   }
+  ]
+ },
+ "09": {
+  "istasyonlar": [
+   {
+    "ad": "TRT Memleketim FM",
+    "yayin": "https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8",
+    "site": "https://radyo.trt.net.tr",
+    "tur": "bolge"
+   }
+  ]
+ }
+}

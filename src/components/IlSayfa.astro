@@ -5,6 +5,7 @@ import DilDugme from "./DilDugme.astro";
 import Pasaport from "./Pasaport.astro";
 import BeniGezdir from "./BeniGezdir.astro";
 import ProvinceRadio from "./ProvinceRadio.astro";
+import { ilRadyosu } from "../data/province-radio";
 import { iller, ud, u, gorsel, koordinat, buyuk, yerel, ikili, haritaLink, type Il, type Dil } from "../data/iller";
 import { m } from "../i18n";
 
@@ -29,12 +30,19 @@ const rota = [
   { saat: "14:30", ad: t.ogleden, yer: y.git[1], ara: y.gitTr[1] },
   { saat: "18:30", ad: t.aksam, yer: y.git[2], ara: y.gitTr[2] },
 ];
+const radyo = ilRadyosu(il.plaka);
 ---
 <Base baslik={`${il.ad} · ${y.yapi} & ${il.lezzet} | 81 ${t.siteAd}`} aciklama={y.tanitim} dil={dil} il={il.slug} koyu>
   <header class="ust">
     <a href={ud("/?harita", dil)} class="geri kunye">{t.haritayaDon}</a>
     <nav class="kunye yol" aria-label={t.konum}>{t.atlas} / {y.bolge} / <b>{il.plaka} {buyuk(il.ad)}</b></nav>
     <div class="ust-sag">
+      {radyo && (
+        <button type="button" class="radyo-dugme" data-atlas-audio={radyo.yayin} data-atlas-name={radyo.ad} data-atlas-site={radyo.site}
+          aria-label={dil === "tr" ? `${il.ad} radyosu: ${radyo.ad} dinle` : `Listen to ${il.ad} radio: ${radyo.ad}`}>
+          <span class="rd-canli" aria-hidden="true"></span><span class="rd-ad">{radyo.ad}</span>
+        </button>
+      )}
       <BeniGezdir dil={dil} />
       <Pasaport dil={dil} />
       <DilDugme dil={dil} yol={yol} />
@@ -159,7 +167,7 @@ const rota = [
 
     <!-- Yerel radyolar (veri olan illerde) -->
     <div class="kap">
-      <ProvinceRadio plate={il.plaka} locale={dil} />
+      <ProvinceRadio plate={il.plaka} locale={dil} city={il.ad} />
     </div>
 
     <!-- 5. Aynı bölgedeki iller: fotoğraflı kartlar -->
@@ -245,7 +253,7 @@ const rota = [
   .kahraman h1 {
     font-size: min(calc(92.8vw / (var(--n) * 0.6)), 46vh); font-stretch: 62%; line-height: 0.8; margin: 0; color: var(--kagit);
     letter-spacing: -0.01em;
-    display: flex; flex-wrap: nowrap; overflow: hidden; padding-bottom: 0.04em;
+    display: flex; flex-wrap: nowrap; overflow: hidden; padding: 0.18em 0 0.04em; margin-top: -0.18em;   /* Ğ, İ gibi harflerin şapkası kesilmesin */
   }
   .kahraman h1 span { display: inline-block; animation: harf 1s calc(0.35s + var(--i) * 0.045s) var(--ease-cikis) both; white-space: pre; }
   @keyframes harf { from { transform: translateY(105%); } }
@@ -358,10 +366,12 @@ const rota = [
   .alt { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 120px; }
   .alt a { text-decoration: none; } .alt a:hover { color: var(--damga); }
 
+  @media (max-width: 480px) { .ust-sag :global(.pp-yazi) { display: none; } .ust-sag { gap: 6px; } }
   @media (max-width: 860px) {
     .ust { grid-template-columns: 1fr auto; padding: 14px 5vw; }
     .yol { display: none; }
     .ust-sag :global(.dil) { display: none; }
+    .rd-ad { display: none; }
     .ust-sag :global(.gezdir-dugme) { font-size: 0; gap: 0; padding: 6px 8px; }
     .plaka-dev { top: 12vh; right: -2vw; }
     .k-metin { bottom: 13vh; }
@@ -391,6 +401,17 @@ const rota = [
   @media (prefers-reduced-motion: reduce) {
     .k-gorsel img, .kahraman h1 span, .plaka-dev, .k-ust, .k-alt { animation: none; }
   }
+  /* Üstteki il radyosu düğmesi */
+  .radyo-dugme {
+    display: inline-flex; align-items: center; gap: 8px; max-width: 230px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+    background: none; color: inherit; border: 1px solid currentColor; font: 600 0.72rem var(--f-veri); text-transform: uppercase;
+  }
+  .radyo-dugme:hover, .radyo-dugme[aria-pressed="true"] { background: var(--damga); border-color: var(--damga); color: #fff; }
+  .rd-ad { overflow: hidden; text-overflow: ellipsis; }
+  .rd-canli { position: relative; width: 14px; height: 14px; flex: none; }
+  .rd-canli::before { content: "📻"; position: absolute; inset: -3px 0 0; font-size: 13px; line-height: 1; }
+  .radyo-dugme[aria-pressed="true"] .rd-canli::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #7dff8a; box-shadow: 0 0 0 0 #7dff8a; animation: rd-nabiz 1.4s infinite; }
+  @keyframes rd-nabiz { 70% { box-shadow: 0 0 0 7px transparent; } }
 </style>
 
 <script>
