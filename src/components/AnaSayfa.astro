@@ -2,6 +2,9 @@
 import Base from "../layouts/Base.astro";
 import Harita from "./Harita.astro";
 import DilDugme from "./DilDugme.astro";
+import Sekmeler from "./Sekmeler.astro";
+import Pasaport from "./Pasaport.astro";
+import BeniGezdir from "./BeniGezdir.astro";
 import { iller, bolgeler, bolgeEn, ud, u, yerel, type Dil } from "../data/iller";
 import { m } from "../i18n";
 
@@ -18,8 +21,10 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
 
   <header class="ust">
     <a href="#icerik" class="logo"><b>81</b> {t.siteAd}</a>
+    <Sekmeler dil={dil} aktif="harita" />
     <div class="ust-sag">
-      <p class="kunye pasaport-sayac">{t.pasaport} <b><span data-pasaport-sayi>0</span>/81</b> {t.il}</p>
+      <BeniGezdir dil={dil} />
+      <Pasaport dil={dil} />
       <DilDugme dil={dil} yol="/" />
     </div>
   </header>
@@ -64,56 +69,27 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
       </div>
     </section>
 
-    <section class="dizin" aria-labelledby="dizin-baslik">
-      <div class="kap">
-        <div class="dizin-ust">
-          <div>
-            <p class="kunye">{t.ek}</p>
-            <h2 id="dizin-baslik">{t.dizin}</h2>
-          </div>
-          <label class="ara">
-            <span class="kunye">{t.araEtiket}</span>
-            <input id="ara" type="search" placeholder={t.araOrnek} autocomplete="off" />
-          </label>
-        </div>
-        <div class="dizin-izgara">
-          {bolgeler.map(b => (
-            <div class="bolge-grup" data-grup={b}>
-              <h3>{bAd(b)}</h3>
-              <ol>
-                {iller.filter(i => i.bolge === b).map(il => {
-                  const y = yerel(il, dil);
-                  return (
-                    <li data-ara={`${il.ad} ${il.lezzet} ${il.yapi} ${y.yapi} ${y.lezzetAc} ${il.plaka}`.toLocaleLowerCase("tr")}>
-                      <a href={ud(`/il/${il.slug}/`, dil)}>
-                        <span class="ad">{il.ad}</span><span class="nokta"></span><span class="plk">{il.plaka}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
-        </div>
-        <p class="sonuc-yok" hidden>{t.sonucYok}</p>
-      </div>
-      <footer class="kap alt-bilgi kunye">
-        <span>{t.altBilgi}</span>
-        <a href={u("/kaynakca/")}>{t.kaynaklar}</a>
-      </footer>
-    </section>
   </main>
 </Base>
 
 <style>
   .ust {
     position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 3.2vw; color: var(--kagit); pointer-events: none; mix-blend-mode: difference;
+    padding: 14px 3.2vw; color: var(--kagit); pointer-events: none; gap: 16px;
   }
   .ust > * { pointer-events: auto; }
   .logo { font: 600 0.8rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
   .logo b { font: 800 1.5rem/1 var(--f-baslik); font-stretch: 70%; }
-  .ust-sag { display: flex; align-items: center; gap: 18px; }
+  .ust-sag { display: flex; align-items: center; gap: 10px; }
+  .ust :global(.sekmeler) { position: absolute; left: 50%; translate: -50% 0; }
+  /* Dünya sahnesinde sekmeler ve düğmeler sakin, harita açılınca belirgin */
+  :global(html.dunya-aktif) .ust :global(.sekmeler) { opacity: 0.85; }
+  @media (max-width: 900px) {
+    .ust { flex-wrap: wrap; row-gap: 8px; }
+    .ust :global(.sekmeler) { position: static; translate: none; order: 3; width: 100%; }
+    .ust-sag :global(.gezdir-dugme) { padding: 5px 8px; }
+  }
+  @media (max-width: 520px) { .ust-sag :global(.dil) { display: none; } .logo { font-size: 0.7rem; } }
   .pasaport-sayac { margin: 0; color: inherit; }
   .pasaport-sayac b { color: inherit; }
 
@@ -148,7 +124,7 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
   :global(html.dunya-aktif) .harita-katman.gorunur { pointer-events: auto; }
   :global(html.dunya-aktif) .harita-ust, :global(html.dunya-aktif) .ipucu { opacity: 0; }
   :global(html.dunya-aktif) .harita-alan :global(.harita) { --cizgi: 0; --dolgu: 0; }
-  .harita-alan :global(.harita-kap) { transform-origin: 50% 50%; will-change: transform; }
+  .harita-alan :global(.harita-kap) { transform-origin: 50% 50%; }
 
   :global(html.dunya-yok) .sahne { height: auto; }
   :global(html.dunya-yok) .sabit { position: relative; height: auto; overflow: visible; }
@@ -179,7 +155,7 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
     .okuma { left: 6vw; bottom: 22px; gap: 16px; }
     .kaydir { display: none; }
     .cerceve { inset: 60px 4vw 14px; }
-    .harita-katman { padding: 66px 0 16px; }
+    .harita-katman { padding: 132px 0 16px; }
     .harita-ust { margin: 0 5vw 10px; }
     .filtreler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; margin: 0 -5vw; padding: 0 5vw; max-width: none; width: 100vw; }
     .filtreler button { flex: none; }
@@ -189,52 +165,13 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
     .ipucu-metin { display: none; }
   }
 
-  /* ---------- Dizin ---------- */
-  .dizin { background: var(--kagit); color: var(--murekkep); padding: 100px 0 0; position: relative; z-index: 4; }
-  .dizin-ust { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; border-bottom: 2px solid var(--murekkep); padding-bottom: 18px; margin-bottom: 36px; }
-  .dizin-ust h2 { font-size: clamp(3.6rem, 9vw, 7.5rem); margin-top: 6px; }
-  .ara { display: grid; gap: 6px; }
-  .ara input {
-    width: min(360px, 88vw); padding: 8px 0; font: 400 1.15rem var(--f-metin); color: var(--murekkep);
-    background: transparent; border: 0; border-bottom: 1px solid var(--murekkep); border-radius: 0;
-  }
-  .ara input:focus { outline: none; border-bottom: 2px solid var(--damga); }
-  .ara input::placeholder { color: #9a9081; font-style: italic; }
-  .dizin-izgara { columns: 3 260px; column-gap: 48px; column-rule: 1px solid var(--cizgi); }
-  .bolge-grup { break-inside: avoid; margin-bottom: 30px; }
-  .bolge-grup h3 { font-size: 1.35rem; font-stretch: 85%; border-bottom: 1px solid var(--murekkep); padding-bottom: 4px; margin-bottom: 6px; }
-  .bolge-grup ol { list-style: none; margin: 0; padding: 0; }
-  .bolge-grup a { display: flex; align-items: baseline; gap: 6px; text-decoration: none; padding: 3px 0; }
-  .bolge-grup .ad { transition: color 0.15s; }
-  .bolge-grup .nokta { flex: 1; border-bottom: 1px dotted var(--soluk); transform: translateY(-4px); }
-  .bolge-grup .plk { font: 500 0.82rem var(--f-veri); color: var(--soluk); }
-  .bolge-grup a:hover .ad { color: var(--damga); }
-  .bolge-grup a:hover .plk { color: var(--damga); }
-  .sonuc-yok { font-style: italic; color: var(--soluk); }
-  .alt-bilgi { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 70px; padding: 22px 0 34px; border-top: 1px solid var(--murekkep); }
 </style>
 
 <script>
   import { sahneyiBaslat } from "../scripts/sahne";
 
-  function aramayiBaslat() {
-    const ara = document.querySelector<HTMLInputElement>("#ara");
-    if (!ara) return;
-    ara.addEventListener("input", () => {
-      const q = ara.value.trim().toLocaleLowerCase("tr");
-      let toplam = 0;
-      document.querySelectorAll<HTMLElement>(".bolge-grup").forEach(g => {
-        let n = 0;
-        g.querySelectorAll<HTMLElement>("li").forEach(li => { const ok = li.dataset.ara!.includes(q); li.hidden = !ok; if (ok) n++; });
-        g.hidden = n === 0; toplam += n;
-      });
-      document.querySelector<HTMLElement>(".sonuc-yok")!.hidden = toplam > 0;
-    });
-  }
-
   document.addEventListener("astro:page-load", () => {
     if (!document.querySelector("#sahne")) return;
-    aramayiBaslat();
     sahneyiBaslat();
   });
 </script>

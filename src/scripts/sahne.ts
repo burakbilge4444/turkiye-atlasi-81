@@ -231,7 +231,8 @@ export async function sahneyiBaslat() {
       }
       const ox = (x0 + x1) / 2 - (R.x + R.w / 2), oy = (y0 + y1) / 2 - (R.y + R.h / 2);
       const kx = (x1 - x0) / R.w, ky = (y1 - y0) / R.h;
-      haritaKap.style.transform =
+      // Bırakma bitince transform tamamen kalkar: içerideki position:fixed (telefon kartı) ekrana göre konumlanır
+      haritaKap.style.transform = birak >= 1 ? "none" :
         `translate(${ox * (1 - birak)}px, ${oy * (1 - birak)}px) scale(${lerp(kx, 1, birak)}, ${lerp(ky, 1, birak)})`;
     }
 

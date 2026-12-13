@@ -1,0 +1,27 @@
+---
+import { ud, type Dil } from "../data/iller";
+
+interface Props { dil: Dil; aktif?: "harita" | "iller" }
+const { dil, aktif } = Astro.props;
+const en = dil === "en";
+---
+<nav class="sekmeler" aria-label={en ? "Sections" : "Bölümler"}>
+  <a href={ud("/?harita", dil)} class:list={["sekme", { aktif: aktif === "harita" }]} aria-current={aktif === "harita" ? "page" : undefined}>
+    <span class="sk-no">I</span>{en ? "Map" : "Harita"}
+  </a>
+  <a href={ud("/iller/", dil)} class:list={["sekme", { aktif: aktif === "iller" }]} aria-current={aktif === "iller" ? "page" : undefined}>
+    <span class="sk-no">II</span>{en ? "81 Provinces" : "81 İl"}
+  </a>
+</nav>
+
+<style is:global>
+  .sekmeler { display: flex; gap: 2px; }
+  .sekme {
+    display: inline-flex; align-items: baseline; gap: 7px; padding: 6px 14px 7px; text-decoration: none; color: inherit;
+    font: 600 0.78rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em;
+    border-bottom: 2px solid transparent; opacity: 0.7; transition: opacity 0.15s, border-color 0.15s;
+  }
+  .sekme:hover { opacity: 1; }
+  .sekme.aktif { opacity: 1; border-color: var(--damga); }
+  .sk-no { font-size: 0.66rem; opacity: 0.6; }
+</style>

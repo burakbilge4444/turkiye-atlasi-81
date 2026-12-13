@@ -1,0 +1,60 @@
+---
+import { iller, ud, type Dil } from "../data/iller";
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const en = dil === "en";
+---
+<div class="pasaport-kutu">
+  <button type="button" class="pasaport-dugme kunye" aria-expanded="false" aria-haspopup="true">
+    <svg viewBox="0 0 16 20" width="13" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 15h7" stroke="currentColor" stroke-width="1.4"/></svg>
+    {en ? "Passport" : "Pasaport"} <b><span data-pasaport-sayi>0</span>/81</b>
+  </button>
+  <div class="pasaport-panel" role="dialog" aria-label={en ? "Your passport" : "Pasaportun"} hidden>
+    <div class="pp-ust">
+      <p class="pp-baslik">{en ? "Your passport" : "Pasaportun"}</p>
+      <p class="kunye"><span data-pasaport-sayi>0</span> / 81 {en ? "stamps" : "damga"}</p>
+    </div>
+    <div class="pp-bar" aria-hidden="true"><i></i></div>
+    <p class="pp-bos">{en ? "No stamps yet. Open a province and your first stamp is pressed." : "Henüz damga yok. Bir ilin kapısını aç, ilk damgan basılsın."}</p>
+    <ul class="pp-damgalar">
+      {iller.map((il, i) => (
+        <li data-pasaport-il={il.slug} hidden style={`--r:${((i * 37) % 22) - 11}deg`}>
+          <a href={ud(`/il/${il.slug}/`, dil)} title={il.ad}><b>{il.plaka}</b><span>{il.ad}</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style is:global>
+  .pasaport-kutu { position: relative; }
+  .pasaport-dugme {
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; cursor: pointer;
+    color: inherit !important; background: none; border: 1px solid currentColor; transition: background 0.15s, color 0.15s;
+  }
+  .pasaport-dugme b { color: inherit !important; }
+  .pasaport-dugme:hover, .pasaport-dugme[aria-expanded="true"] { background: var(--damga); border-color: var(--damga); color: #fff !important; }
+  .pasaport-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; width: min(330px, 92vw); max-height: min(70vh, 520px); overflow: auto;
+    padding: 16px; background: #ece5d4; color: #16130e; border: 1.5px solid #16130e; box-shadow: 6px 6px 0 #16130e;
+    transform-origin: top right; animation: pp-ac 0.25s cubic-bezier(.2,.8,.2,1) both; text-align: left;
+  }
+  .pasaport-panel[hidden] { display: none; }
+  @keyframes pp-ac { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
+  .pp-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .pp-baslik { margin: 0; font: 800 1.5rem/1 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; }
+  .pasaport-panel .kunye { color: #5d5546 !important; margin: 0; }
+  .pp-bar { height: 6px; margin: 12px 0 14px; background: #d4c8ad; }
+  .pp-bar i { display: block; height: 100%; width: var(--oran, 0%); background: #c13b26; transition: width 0.6s cubic-bezier(.2,.8,.2,1); }
+  .pp-bos { margin: 0; font: italic 400 0.95rem/1.4 var(--f-metin); color: #5d5546; }
+  .pp-damgalar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+  .pp-damgalar a {
+    display: grid; place-items: center; align-content: center; aspect-ratio: 1; border-radius: 50%; text-decoration: none;
+    border: 2px solid #c13b26; box-shadow: inset 0 0 0 3px #ece5d4, inset 0 0 0 4.5px #c13b26; color: #c13b26;
+    transform: rotate(var(--r)); transition: transform 0.2s, background 0.2s;
+  }
+  .pp-damgalar a:hover { transform: rotate(0) scale(1.08); background: rgb(193 59 38 / 0.08); }
+  .pp-damgalar b { font: 700 0.95rem/1 var(--f-veri); }
+  .pp-damgalar span { font: 700 0.5rem/1.1 var(--f-veri); text-transform: uppercase; max-width: 90%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>

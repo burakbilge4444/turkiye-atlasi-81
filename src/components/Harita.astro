@@ -22,6 +22,11 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
           <rect width="5" height="5" fill="#e3dac6" />
           <line x1="0" y1="0" x2="0" y2="5" stroke="#1c4594" stroke-width="2.2" />
         </pattern>
+        <!-- Yakınlaşırken ilin içi kendi fotoğrafıyla dolar -->
+        <pattern id="il-foto" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1">
+          <rect width="1" height="1" fill="#c13b26" />
+          <image width="1" height="1" preserveAspectRatio="xMidYMid slice" />
+        </pattern>
       </defs>
       {iller.map(il => {
         const y = yerel(il, dil);
@@ -90,6 +95,14 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   .harita :global(.isimler text.kucuk) { font-size: 4.8px; }
   .harita :global(.isimler text.vurgulu) { fill: #fff; opacity: 1; }
   .harita.filtreli :global(.isimler text) { opacity: 0.35; }
+
+  /* İle yakınlaşma geçişi */
+  .harita.yakinlas .il:not(.hedef) path { fill-opacity: 0.16; stroke-opacity: 0.35; transition: fill-opacity 0.7s, stroke-opacity 0.7s; }
+  .harita.yakinlas .il { pointer-events: none; }
+  .harita.yakinlas :global(.isimler) { opacity: 0; transition: opacity 0.3s; }
+  .harita .il.hedef path { fill: url(#il-foto); stroke: #fff4dc; }
+  :global(body.yakinlasiyor) :global(.harita-ust), :global(body.yakinlasiyor) :global(.ipucu),
+  :global(body.yakinlasiyor) :global(.ust), :global(body.yakinlasiyor) :global(.kedi) { opacity: 0 !important; transition: opacity 0.4s; pointer-events: none; }
 
   .mini { --cizgi: 1; --dolgu: 1; }
   .mini .il path { fill: var(--kagit-2); stroke: var(--kagit); stroke-width: 0.6; cursor: default; }

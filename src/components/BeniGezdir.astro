@@ -1,0 +1,134 @@
+---
+import { iller, ud, gorsel, yerel, type Dil } from "../data/iller";
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const en = dil === "en";
+
+// 81 dilimli çark: her dilim bir il, plaka numarasıyla
+const R = 200, C = 210, N = iller.length;
+const nokta = (a: number, r: number) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+const dilimler = iller.map((il, i) => {
+  const a0 = ((i / N) * 360 - 90) * Math.PI / 180, a1 = (((i + 1) / N) * 360 - 90) * Math.PI / 180, am = (a0 + a1) / 2;
+  const [x0, y0] = nokta(a0, R), [x1, y1] = nokta(a1, R), [tx, ty] = nokta(am, R * 0.86);
+  return { il, d: `M${C},${C} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`, tx, ty, rot: (am * 180) / Math.PI };
+});
+---
+<button type="button" class="gezdir-dugme kunye" data-gezdir-ac>
+  <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v17M1.5 10h17M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg>
+  {en ? "Take me somewhere" : "Beni gezdir"}
+</button>
+
+<dialog class="cark-pencere" aria-labelledby="cark-baslik">
+  <button type="button" class="cark-kapat" aria-label={en ? "Close" : "Kapat"} data-cark-kapat>×</button>
+  <p class="kunye">{en ? "Can't decide? Let the wheel pick." : "Karar veremedin mi? Çark seçsin."}</p>
+  <h2 id="cark-baslik">{en ? "Take me somewhere" : "Beni gezdir"}</h2>
+  <div class="cark-alan">
+    <svg class="cark" viewBox="0 0 420 420" aria-hidden="true">
+      <g class="cark-donen">
+        {dilimler.map((s, i) => (
+          <g class="dilim" data-slug={s.il.slug} data-ad={s.il.ad} data-plaka={s.il.plaka} data-bolge={yerel(s.il, dil).bolge}
+             data-img={gorsel(s.il, "yapi", true)} data-href={ud(`/il/${s.il.slug}/`, dil)}>
+            <path d={s.d} class:list={[i % 3 === 0 ? "d1" : i % 3 === 1 ? "d2" : "d3"]} />
+            <text x={s.tx} y={s.ty} transform={`rotate(${s.rot + 90} ${s.tx} ${s.ty})`}>{s.il.plaka}</text>
+          </g>
+        ))}
+        <circle cx="210" cy="210" r="200" class="cark-kenar" />
+      </g>
+      <circle cx="210" cy="210" r="46" class="cark-gobek" />
+      <text x="210" y="222" class="cark-81">81</text>
+      <path d="M196 2 L224 2 L210 34 Z" class="cark-ok" />
+    </svg>
+  </div>
+  <div class="cark-sonuc" aria-live="polite">
+    <img alt="" width="96" height="72" />
+    <div><p class="kunye cs-ust"></p><p class="cs-ad"></p></div>
+  </div>
+  <button type="button" class="dugme cark-cevir" data-cark-cevir>{en ? "Spin the wheel" : "Çarkı çevir"}</button>
+  <p class="cark-not kunye" data-git-metin={en ? "You're off to" : "Gidiyoruz"}>{en ? "The chosen province opens on its own." : "Seçilen il kendiliğinden açılır."}</p>
+</dialog>
+
+<style is:global>
+  .gezdir-dugme {
+    white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; cursor: pointer; color: #fff !important;
+    background: var(--damga); border: 1px solid var(--damga); transition: transform 0.2s, background 0.2s;
+  }
+  .gezdir-dugme:hover { transform: rotate(-2deg) scale(1.04); }
+  .gezdir-dugme:hover svg { animation: gz-don 0.8s linear infinite; }
+  @keyframes gz-don { to { transform: rotate(360deg); } }
+
+  .cark-pencere {
+    width: min(520px, 94vw); max-height: 96svh; padding: 22px 18px 20px; text-align: center; overflow-x: hidden; overflow-y: auto; box-sizing: border-box;
+    background: #ece5d4; color: #16130e; border: 2px solid #16130e; box-shadow: 8px 8px 0 #16130e;
+  }
+  .cark-pencere[open] { animation: ck-ac 0.35s cubic-bezier(.2,.8,.2,1) both; }
+  .cark-pencere::backdrop { background: rgb(7 10 18 / 0.72); backdrop-filter: blur(4px); }
+  @keyframes ck-ac { from { opacity: 0; transform: translateY(20px) scale(0.95); } }
+  .cark-pencere .kunye { color: #5d5546; margin: 0; }
+  .cark-pencere h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); margin: 4px 0 10px; color: #16130e; }
+  .cark-kapat { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 1.5px solid #16130e; background: none; font: 400 1.4rem/1 var(--f-veri); cursor: pointer; color: #16130e; }
+  .cark-alan { width: min(360px, 78vw); margin: 0 auto; }
+  .cark { width: 100%; height: auto; display: block; overflow: visible; }
+  .cark-donen { transform-origin: 210px 210px; transition: transform 4.4s cubic-bezier(.12,.68,.08,1); }
+  .dilim path { stroke: #16130e; stroke-width: 0.5; }
+  .dilim .d1 { fill: #f6f1e6; } .dilim .d2 { fill: #e1d8c3; } .dilim .d3 { fill: #d4c8ad; }
+  .dilim text { font: 600 8.5px var(--f-veri); fill: #16130e; text-anchor: middle; dominant-baseline: middle; }
+  .dilim.secili path { fill: #c13b26; } .dilim.secili text { fill: #fff; }
+  .cark-kenar { fill: none; stroke: #16130e; stroke-width: 3; }
+  .cark-gobek { fill: #16130e; }
+  .cark-81 { font: 900 34px var(--f-baslik); font-stretch: 70%; fill: #ece5d4; text-anchor: middle; }
+  .cark-ok { fill: #c13b26; stroke: #16130e; stroke-width: 2; stroke-linejoin: round; }
+  .cark-sonuc { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 80px; margin: 12px 0 8px; opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.4s; }
+  .cark-sonuc.gorunur { opacity: 1; transform: none; }
+  .cark-sonuc img { width: 96px; height: 72px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 14px rgb(0 0 0 / 0.25); transform: rotate(-4deg); }
+  .cark-sonuc > div { text-align: left; }
+  .cs-ad { margin: 2px 0 0; font: 900 2.4rem/0.9 var(--f-baslik); font-stretch: 64%; text-transform: uppercase; color: #c13b26; }
+  .cark-cevir { font-size: 0.9rem; padding: 0.85em 1.6em; color: #ece5d4 !important; background: #16130e !important; border-color: #16130e !important; }
+  .cark-cevir:hover { background: #c13b26 !important; border-color: #c13b26 !important; }
+  .cark-cevir:disabled { opacity: 0.5; cursor: wait; }
+  .cark-not { margin-top: 10px !important; }
+  @media (max-width: 520px) { .gezdir-dugme { font-size: 0.66rem; padding: 5px 7px; } }
+  @media (prefers-reduced-motion: reduce) { .cark-donen { transition-duration: 0.01s; } }
+</style>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+
+  let donus = 0;
+  function cevir(p: HTMLDialogElement) {
+    const btn = p.querySelector<HTMLButtonElement>("[data-cark-cevir]")!;
+    const g = p.querySelector<SVGGElement>(".cark-donen")!;
+    const dilimler = [...p.querySelectorAll<SVGGElement>(".dilim")];
+    const sonuc = p.querySelector<HTMLElement>(".cark-sonuc")!;
+    dilimler.forEach(d => d.classList.remove("secili"));
+    sonuc.classList.remove("gorunur");
+    btn.disabled = true;
+    const i = Math.floor(Math.random() * dilimler.length);
+    const aci = ((i + 0.5) * 360) / dilimler.length;          // dilimin ortası, tepeden saat yönünde
+    const hedef = (((-aci - donus) % 360) + 360) % 360;
+    donus += 360 * 6 + hedef;
+    g.style.transform = `rotate(${donus}deg)`;
+    const d = dilimler[i].dataset;
+    new Image().src = d.img!;
+    g.addEventListener("transitionend", () => {
+      dilimler[i].classList.add("secili");
+      sonuc.querySelector("img")!.src = d.img!;
+      sonuc.querySelector(".cs-ust")!.textContent = `№ ${d.plaka} · ${d.bolge}`;
+      sonuc.querySelector(".cs-ad")!.textContent = d.ad!;
+      const not = p.querySelector<HTMLElement>(".cark-not")!;
+      not.textContent = `${not.dataset.gitMetin} → ${d.ad}`;
+      sonuc.classList.add("gorunur");
+      setTimeout(() => { p.close(); btn.disabled = false; navigate(d.href!); }, 1500);
+    }, { once: true });
+  }
+
+  // Olay delegasyonu: sayfalar değişse de tek dinleyici yeter
+  document.addEventListener("click", e => {
+    const h = e.target as HTMLElement;
+    const p = document.querySelector<HTMLDialogElement>(".cark-pencere");
+    if (!p) return;
+    if (h.closest("[data-gezdir-ac]")) { p.showModal(); setTimeout(() => cevir(p), 350); }
+    else if (h.closest("[data-cark-cevir]")) cevir(p);
+    else if (h.closest("[data-cark-kapat]") || h === p) p.close();
+  });
+</script>

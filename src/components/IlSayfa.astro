@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Harita from "./Harita.astro";
 import DilDugme from "./DilDugme.astro";
+import Pasaport from "./Pasaport.astro";
+import BeniGezdir from "./BeniGezdir.astro";
 import { iller, ud, u, gorsel, koordinat, buyuk, yerel, ikili, haritaLink, type Il, type Dil } from "../data/iller";
 import { m } from "../i18n";
 
@@ -32,7 +34,8 @@ const rota = [
     <a href={ud("/?harita", dil)} class="geri kunye">{t.haritayaDon}</a>
     <nav class="kunye yol" aria-label={t.konum}>{t.atlas} / {y.bolge} / <b>{il.plaka} {buyuk(il.ad)}</b></nav>
     <div class="ust-sag">
-      <p class="kunye pasaport-sayac">{t.pasaport} <b><span data-pasaport-sayi>0</span>/81</b></p>
+      <BeniGezdir dil={dil} />
+      <Pasaport dil={dil} />
       <DilDugme dil={dil} yol={yol} />
     </div>
   </header>
@@ -205,7 +208,7 @@ const rota = [
 
   /* ---------- Koyu arazi teması: mürekkep ↔ kâğıt yer değiştirir ---------- */
   :global(body.koyu):has(.kahraman) { background-color: #121611; }
-  main { position: relative; --koyu: #121611; --murekkep: var(--kagit); --cizgi: rgb(236 229 212 / 0.16); --soluk: #a3ab97; color: var(--kagit); }
+  main { position: relative; overflow-x: clip; --koyu: #121611; --murekkep: var(--kagit); --cizgi: rgb(236 229 212 / 0.16); --soluk: #a3ab97; color: var(--kagit); }
   main :global(.kunye) { color: #a3ab97; }
   main :global(.dugme) { color: var(--koyu); }
   main :global(.dugme:hover) { color: var(--kagit); }
@@ -234,9 +237,9 @@ const rota = [
   .k-metin { position: absolute; left: 3.6vw; right: 3.6vw; bottom: 9vh; }
   .k-ust { color: rgb(236 229 212 / 0.8); margin: 0 0 14px; animation: yuksel 0.9s 0.3s var(--ease-cikis) both; }
   .kahraman h1 {
-    font-size: min(calc(92.8vw / (var(--n) * 0.47)), 46vh); font-stretch: 62%; line-height: 0.8; margin: 0; color: var(--kagit);
+    font-size: min(calc(92.8vw / (var(--n) * 0.6)), 46vh); font-stretch: 62%; line-height: 0.8; margin: 0; color: var(--kagit);
     letter-spacing: -0.01em;
-    display: flex; flex-wrap: wrap; overflow: hidden; padding-bottom: 0.04em;
+    display: flex; flex-wrap: nowrap; overflow: hidden; padding-bottom: 0.04em;
   }
   .kahraman h1 span { display: inline-block; animation: harf 1s calc(0.35s + var(--i) * 0.045s) var(--ease-cikis) both; white-space: pre; }
   @keyframes harf { from { transform: translateY(105%); } }
@@ -352,7 +355,8 @@ const rota = [
   @media (max-width: 860px) {
     .ust { grid-template-columns: 1fr auto; padding: 14px 5vw; }
     .yol { display: none; }
-    .ust-sag .pasaport-sayac { display: none; }
+    .ust-sag :global(.dil) { display: none; }
+    .ust-sag :global(.gezdir-dugme) { font-size: 0; gap: 0; padding: 6px 8px; }
     .plaka-dev { top: 12vh; right: -2vw; }
     .k-metin { bottom: 13vh; }
     .k-kaynak { max-width: 64vw; }

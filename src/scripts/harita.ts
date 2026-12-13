@@ -1,4 +1,5 @@
-// Ana harita etkileşimi: il isimleri, hover/dokunma kartı, büyüyerek geçiş için hazırlık
+// Ana harita etkileşimi: il isimleri, hover/dokunma kartı, ile yakınlaşarak geçiş
+import { navigate } from "astro:transitions/client";
 const KUCUK = new Set(["Kilis", "Yalova", "Bartın", "Düzce", "Karabük", "Kırıkkale", "Osmaniye", "Bayburt", "Batman", "Iğdır", "Ardahan", "Bilecik", "Kocaeli", "Sakarya", "Rize", "Gümüşhane", "Tunceli", "Bingöl", "Amasya", "Kırşehir", "Aksaray", "Niğde", "Nevşehir", "Uşak", "Burdur", "Hatay", "Siirt", "Şırnak", "Giresun", "Ordu", "Zonguldak", "Çankırı", "Kırklareli", "Tekirdağ", "İstanbul", "Elazığ", "Bitlis", "Muş"]);
 const dokunmatik = () => matchMedia("(hover: none), (max-width: 760px)").matches;
 
@@ -77,16 +78,43 @@ export function haritayiBaslat() {
     il.addEventListener("click", e => {
       // Dokunmatikte ilk dokunuş kartı açar, ikinci dokunuş/buton sayfaya götürür
       if (dokunmatik() && aktif !== il) { e.preventDefault(); isit(il); goster(il); return; }
-      hazirla(il);
+      e.preventDefault();
+      yaklas(il);
     });
   }
-  git.addEventListener("click", () => aktif && hazirla(aktif));
+  git.addEventListener("click", e => { if (aktif) { e.preventDefault(); yaklas(aktif); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape") gizle(); });
 
-  // Büyüyerek geçiş: karttaki fotoğraf, il sayfasının kahraman görseline dönüşür
-  function hazirla(il: SVGAElement) {
-    img.style.viewTransitionName = "il-hero";
+  /**
+   * Dünya→Türkiye geçişinin devamı: kamera seçilen ile iner. İl ekranın ortasına gelip büyür,
+   * içi kendi fotoğrafıyla dolar, diğer iller söner; sonra il sayfası açılır ve fotoğraf tam ekrana yayılır.
+   */
+  let gidiyor = false;
+  async function yaklas(il: SVGAElement) {
+    const href = il.getAttribute("href")!;
     sessionStorage.setItem("son-il", il.dataset.slug!);
+    if (gidiyor) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
+    gidiyor = true;
+    gizle();
+    svg.querySelector("#il-foto image")!.setAttribute("href", il.dataset.img!);
+    const r = il.getBoundingClientRect(), s0 = svg.getBoundingClientRect();
+    const s = Math.min((innerWidth * 0.5) / r.width, (innerHeight * 0.55) / r.height, 16);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const tx = innerWidth / 2 - s0.left - s * (cx - s0.left);
+    const ty = innerHeight / 2 - s0.top - s * (cy - s0.top);
+    il.classList.add("hedef");
+    svg.classList.add("yakinlas");
+    document.body.classList.add("yakinlasiyor");
+    svg.style.transformOrigin = "0 0";
+    const anim = svg.animate(
+      [{ transform: "translate(0px, 0px) scale(1)" }, { transform: `translate(${tx}px, ${ty}px) scale(${s})` }],
+      { duration: 1150, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" },
+    );
+    await anim.finished.catch(() => {});
+    await navigate(href);
+    document.body.classList.remove("yakinlasiyor");
+    gidiyor = false;
   }
 
   // Haritaya geri dönülünce son bakılan il kısa süre nabız gibi atar: kullanıcı nerede kaldığını görür
