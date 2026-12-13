@@ -16,6 +16,10 @@ Bir harita normalde bilgi verir; biz haritayı bir **kapıya** çevirdik. 81 il,
 - **81 il etkileşimli harita:** Hover'da il vurgulanır, fotoğraflı kart açılır (simge yapı + meşhur lezzet).
 - **Büyüyerek geçiş:** Karttaki fotoğraf, il sayfasının kahraman görseline dönüşür (View Transitions API).
 - **81 il sayfası:** Tanıtım, mini konum haritası, lezzet bölümü, bölgedeki diğer iller, önceki/sonraki il.
+- **Turist için bir günlük rota:** Her ilde sabah / öğle / öğleden sonra / gün batımı planı, nerede kalınır, nerede yenir; her durak tek tıkla Google Haritalar'da açılır.
+- **Türkçe + İngilizce:** `/en/` altında 81 ilin tamamı İngilizce (165 statik sayfa). Dil düğmesi aynı sayfanın karşılığına götürür.
+- **Pamuk, Van kedisi rehber:** Sağ alt köşedeki sevimli asistan "Gaziantep'te ne yenir?", "Kapadokya'da nereye gidilir?", "Trabzon'da nerede kalınır?" gibi sorulara iki dilde cevap verir. Sitenin kendi verisinden çalışır: API anahtarı gerekmez, anında cevap verir, uydurmaz. Takma adları (Urfa, Antep, Kapadokya), plakaları, bölgeleri ve açık olan il sayfasının bağlamını anlar. Sayfa geçişlerinde sohbet korunur (`transition:persist`). `cevapla()` fonksiyonu ileride AWS Bedrock'a bağlanacak şekilde ayrıldı.
+- **Pasaport:** Gezilen her il localStorage'da damgalanır; haritada kobalt tarama, il sayfasında damga animasyonu.
 - **Bölge filtresi ve arama:** 7 bölgeyi haritada vurgulama; il, lezzet ya da yapı adına göre arama.
 - **Çoklu ekran:** Telefonda dokun → kart → "Keşfet"; harita yatay kaydırılır, isimler okunur kalır.
 - **Erişilebilirlik:** İller klavyeyle gezilebilir, `prefers-reduced-motion` açıksa 3D giriş atlanır, tüm görsellerde alt metin.

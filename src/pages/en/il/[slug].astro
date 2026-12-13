@@ -1,0 +1,13 @@
+---
+import IlSayfa from "../../../components/IlSayfa.astro";
+import { iller, type Il } from "../../../data/iller";
+
+export function getStaticPaths() {
+  return iller.map((il, i) => ({
+    params: { slug: il.slug },
+    props: { il, onceki: iller[(i + 80) % 81], sonraki: iller[(i + 1) % 81] },
+  }));
+}
+interface Props { il: Il; onceki: Il; sonraki: Il }
+---
+<IlSayfa {...Astro.props} dil="en" />

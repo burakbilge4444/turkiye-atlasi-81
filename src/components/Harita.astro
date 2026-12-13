@@ -1,18 +1,21 @@
 ---
-import { iller, viewBox, u, gorsel, koordinat } from "../data/iller";
+import { iller, viewBox, ud, gorsel, koordinat, yerel, type Dil } from "../data/iller";
+import { m } from "../i18n";
 
-interface Props { mini?: boolean; vurgu?: string }
-const { mini = false, vurgu } = Astro.props;
+interface Props { mini?: boolean; vurgu?: string; dil?: Dil }
+const { mini = false, vurgu, dil = "tr" } = Astro.props;
+const t = m(dil);
+const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
 ---
 {mini ? (
-  <svg class="harita mini" viewBox={viewBox} role="img" aria-label={`Türkiye haritasında ${iller.find(i => i.slug === vurgu)?.ad} ilinin konumu`}>
+  <svg class="harita mini" viewBox={viewBox} role="img" aria-label={dil === "en" ? `Location of ${vurguAd} on the map of Türkiye` : `Türkiye haritasında ${vurguAd} ilinin konumu`}>
     {iller.map(il => (
       <g class:list={["il", { secili: il.slug === vurgu }]}>{il.d.map(d => <path d={d} />)}</g>
     ))}
   </svg>
 ) : (
   <div class="harita-kap">
-    <svg class="harita" viewBox={viewBox} aria-label="Türkiye'nin 81 ili. Bir ile git." role="group">
+    <svg class="harita" viewBox={viewBox} aria-label={dil === "en" ? "The 81 provinces of Türkiye. Go to a province." : "Türkiye'nin 81 ili. Bir ile git."} role="group">
       <defs>
         <!-- Pasaporta damgalanmış iller: kobalt tarama -->
         <pattern id="tarama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -20,14 +23,17 @@ const { mini = false, vurgu } = Astro.props;
           <line x1="0" y1="0" x2="0" y2="5" stroke="#1c4594" stroke-width="2.2" />
         </pattern>
       </defs>
-      {iller.map(il => (
-        <a href={u(`/il/${il.slug}/`)} class="il" data-slug={il.slug} data-ad={il.ad} data-plaka={il.plaka}
-           data-bolge={il.bolge} data-lezzet={il.lezzet} data-yapi={il.yapi} data-konum={koordinat(il.konum)}
-           data-img={gorsel(il, "yapi", true)} data-limg={gorsel(il, "lezzet", true)}
-           aria-label={`${il.plaka} ${il.ad}: ${il.yapi}, ${il.lezzet}`}>
-          {il.d.map(d => <path d={d} />)}
-        </a>
-      ))}
+      {iller.map(il => {
+        const y = yerel(il, dil);
+        return (
+          <a href={ud(`/il/${il.slug}/`, dil)} class="il" data-slug={il.slug} data-ad={il.ad} data-plaka={il.plaka}
+             data-bolge={il.bolge} data-bolge-ad={y.bolge} data-lezzet={il.lezzet} data-yapi={y.yapi} data-konum={koordinat(il.konum, dil)}
+             data-img={gorsel(il, "yapi", true)} data-limg={gorsel(il, "lezzet", true)}
+             aria-label={`${il.plaka} ${il.ad}: ${y.yapi}, ${il.lezzet}`}>
+            {il.d.map(d => <path d={d} />)}
+          </a>
+        );
+      })}
       <g class="isimler" aria-hidden="true"></g>
     </svg>
 
@@ -41,13 +47,13 @@ const { mini = false, vurgu } = Astro.props;
         <p class="kunye"><b class="k-plaka"></b> · <span class="k-bolge"></span></p>
         <h3 class="kart-ad"></h3>
         <dl>
-          <div><dt class="kunye">Simge</dt><dd class="k-yapi"></dd></div>
-          <div><dt class="kunye">Sofra</dt><dd class="k-lezzet"></dd></div>
+          <div><dt class="kunye">{t.simge}</dt><dd class="k-yapi"></dd></div>
+          <div><dt class="kunye">{t.sofra}</dt><dd class="k-lezzet"></dd></div>
         </dl>
         <p class="kunye k-konum"></p>
-        <a class="dugme kart-git" href="#">Kapıyı aç →</a>
+        <a class="dugme kart-git" href="#">{t.kapiyiAc}</a>
       </div>
-      <span class="kart-gezildi">Pasaportunda</span>
+      <span class="kart-gezildi">{t.pasaportunda}</span>
     </aside>
   </div>
 )}

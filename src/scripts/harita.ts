@@ -41,7 +41,7 @@ export function haritayiBaslat() {
     img.src = d.img!; img.alt = d.yapi!;
     limg.src = d.limg!; limg.alt = d.lezzet!;
     kart.querySelector(".k-plaka")!.textContent = "№ " + d.plaka;
-    kart.querySelector(".k-bolge")!.textContent = d.bolge!;
+    kart.querySelector(".k-bolge")!.textContent = d.bolgeAd ?? d.bolge!;
     kart.querySelector(".kart-ad")!.textContent = d.ad!;
     kart.querySelector(".k-yapi")!.textContent = d.yapi!;
     kart.querySelector(".k-lezzet")!.textContent = d.lezzet!;

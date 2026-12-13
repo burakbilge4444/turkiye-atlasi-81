@@ -1,0 +1,240 @@
+---
+import Base from "../layouts/Base.astro";
+import Harita from "./Harita.astro";
+import DilDugme from "./DilDugme.astro";
+import { iller, bolgeler, bolgeEn, ud, u, yerel, type Dil } from "../data/iller";
+import { m } from "../i18n";
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = m(dil);
+const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
+---
+<Base baslik={`81 · ${t.siteAd}`} aciklama={t.aciklama} dil={dil} koyu>
+  <script is:inline>
+    // Harita, sahne betiği yüklenmeden önce bir anlığına görünmesin
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("dunya-aktif");
+  </script>
+
+  <header class="ust">
+    <a href="#icerik" class="logo"><b>81</b> {t.siteAd}</a>
+    <div class="ust-sag">
+      <p class="kunye pasaport-sayac">{t.pasaport} <b><span data-pasaport-sayi>0</span>/81</b> {t.il}</p>
+      <DilDugme dil={dil} yol="/" />
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sahne" id="sahne">
+      <div class="sabit">
+        <canvas id="dunya" aria-hidden="true"></canvas>
+        <div class="cerceve" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="giris-metin">
+          <p class="kunye">{t.cilt}</p>
+          <h1>{t.baslik[0]}<br />{t.baslik[1]}</h1>
+          <p class="alt">{t.alt}</p>
+        </div>
+
+        <p class="okuma kunye" aria-hidden="true">
+          <span>{t.irtifa} <b id="irtifa">—</b></span>
+          <span>{t.gorus} <b id="gorus">—</b></span>
+        </p>
+        <p class="kaydir kunye" aria-hidden="true">{t.kaydir}</p>
+
+        <div class="harita-katman" id="harita">
+          <header class="harita-ust">
+            <div>
+              <p class="kunye">{t.levha}</p>
+              <h2>{t.dokun}</h2>
+            </div>
+            <div class="filtreler" role="group" aria-label={t.bolgeFiltre}>
+              {bolgeler.map(b => <button type="button" data-bolge-filtre={b} aria-pressed="false">{bAd(b)}</button>)}
+            </div>
+          </header>
+          <div class="harita-alan">
+            <Harita dil={dil} />
+          </div>
+          <p class="ipucu kunye">
+            <span><i class="lej lej-bos"></i>{t.gezilmedi}</span>
+            <span><i class="lej lej-tarama"></i>{t.pasaportunda}</span>
+            <span class="ipucu-metin">{t.ipucu}</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dizin" aria-labelledby="dizin-baslik">
+      <div class="kap">
+        <div class="dizin-ust">
+          <div>
+            <p class="kunye">{t.ek}</p>
+            <h2 id="dizin-baslik">{t.dizin}</h2>
+          </div>
+          <label class="ara">
+            <span class="kunye">{t.araEtiket}</span>
+            <input id="ara" type="search" placeholder={t.araOrnek} autocomplete="off" />
+          </label>
+        </div>
+        <div class="dizin-izgara">
+          {bolgeler.map(b => (
+            <div class="bolge-grup" data-grup={b}>
+              <h3>{bAd(b)}</h3>
+              <ol>
+                {iller.filter(i => i.bolge === b).map(il => {
+                  const y = yerel(il, dil);
+                  return (
+                    <li data-ara={`${il.ad} ${il.lezzet} ${il.yapi} ${y.yapi} ${y.lezzetAc} ${il.plaka}`.toLocaleLowerCase("tr")}>
+                      <a href={ud(`/il/${il.slug}/`, dil)}>
+                        <span class="ad">{il.ad}</span><span class="nokta"></span><span class="plk">{il.plaka}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <p class="sonuc-yok" hidden>{t.sonucYok}</p>
+      </div>
+      <footer class="kap alt-bilgi kunye">
+        <span>{t.altBilgi}</span>
+        <a href={u("/kaynakca/")}>{t.kaynaklar}</a>
+      </footer>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .ust {
+    position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 3.2vw; color: var(--kagit); pointer-events: none; mix-blend-mode: difference;
+  }
+  .ust > * { pointer-events: auto; }
+  .logo { font: 600 0.8rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+  .logo b { font: 800 1.5rem/1 var(--f-baslik); font-stretch: 70%; }
+  .ust-sag { display: flex; align-items: center; gap: 18px; }
+  .pasaport-sayac { margin: 0; color: inherit; }
+  .pasaport-sayac b { color: inherit; }
+
+  /* ---------- Sahne ---------- */
+  .sahne { height: 340vh; position: relative; }
+  .sabit { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  #dunya { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* Vizör köşeleri: atlas levhasının kenar işaretleri */
+  .cerceve { position: absolute; inset: 64px 3.2vw 24px; pointer-events: none; z-index: 2; }
+  .cerceve i { position: absolute; width: 18px; height: 18px; border: 0 solid rgb(236 229 212 / 0.5); }
+  .cerceve i:nth-child(1) { left: 0; top: 0; border-width: 1px 0 0 1px; }
+  .cerceve i:nth-child(2) { right: 0; top: 0; border-width: 1px 1px 0 0; }
+  .cerceve i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1px 1px; }
+  .cerceve i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+
+  .giris-metin { position: absolute; left: 6vw; top: 50%; translate: 0 -46%; max-width: 640px; z-index: 2; }
+  .giris-metin .kunye { color: #9aa1b2; }
+  .giris-metin h1 { font-size: clamp(4.2rem, 12.5vw, 11rem); margin: 18px 0 22px; color: var(--kagit); }
+  .giris-metin .alt { font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: #c9ccd4; margin: 0; max-width: 30ch; }
+
+  .okuma { position: absolute; left: calc(3.2vw + 30px); bottom: 38px; z-index: 2; margin: 0; display: flex; gap: 28px; color: #8d94a6; }
+  .okuma b { color: var(--kagit); font-weight: 500; margin-left: 6px; }
+  .kaydir { position: absolute; right: calc(3.2vw + 30px); bottom: 38px; z-index: 2; margin: 0; color: #8d94a6; animation: kayd 2.2s ease-in-out infinite; }
+  @keyframes kayd { 50% { transform: translateY(5px); } }
+
+  .harita-katman {
+    position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center;
+    padding: 76px 3.2vw 22px;
+  }
+  :global(html.dunya-aktif) .harita-katman { pointer-events: none; }
+  :global(html.dunya-aktif) .harita-katman.gorunur { pointer-events: auto; }
+  :global(html.dunya-aktif) .harita-ust, :global(html.dunya-aktif) .ipucu { opacity: 0; }
+  :global(html.dunya-aktif) .harita-alan :global(.harita) { --cizgi: 0; --dolgu: 0; }
+  .harita-alan :global(.harita-kap) { transform-origin: 50% 50%; will-change: transform; }
+
+  :global(html.dunya-yok) .sahne { height: auto; }
+  :global(html.dunya-yok) .sabit { position: relative; height: auto; overflow: visible; }
+  :global(html.dunya-yok) #dunya, :global(html.dunya-yok) .giris-metin, :global(html.dunya-yok) .kaydir,
+  :global(html.dunya-yok) .okuma, :global(html.dunya-yok) .cerceve { display: none; }
+  :global(html.dunya-yok) .harita-katman { position: relative; min-height: 100svh; }
+
+  .harita-ust { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin: 0 30px 14px; border-bottom: 1px solid rgb(236 229 212 / 0.25); padding-bottom: 14px; }
+  .harita-ust .kunye { color: #9aa1b2; }
+  .harita-ust h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin-top: 8px; color: var(--kagit); }
+  .filtreler { display: flex; flex-wrap: wrap; gap: 4px 18px; max-width: 560px; justify-content: flex-end; }
+  .filtreler button {
+    font: 500 0.74rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.03em; color: #a9afbe;
+    background: none; border: 0; padding: 4px 0; cursor: pointer; border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .filtreler button:hover { color: var(--kagit); }
+  .filtreler button[aria-pressed="true"] { color: var(--kagit); border-color: var(--damga); }
+  .harita-alan { flex: 1; min-height: 0; display: grid; place-items: center; }
+  .harita-alan :global(.harita-kap) { width: min(100%, calc((100svh - 220px) * 1.91)); }
+  .ipucu { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 12px 0 0; color: #8d94a6; }
+  .lej { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border: 1px solid var(--kagit); }
+  .lej-bos { background: var(--kagit); }
+  .lej-tarama { background: repeating-linear-gradient(45deg, #e3dac6 0 2px, var(--kobalt) 2px 4px); }
+
+  @media (max-width: 760px) {
+    .giris-metin { left: 6vw; right: 6vw; top: auto; bottom: 16vh; translate: none; }
+    .okuma { left: 6vw; bottom: 22px; gap: 16px; }
+    .kaydir { display: none; }
+    .cerceve { inset: 60px 4vw 14px; }
+    .harita-katman { padding: 66px 0 16px; }
+    .harita-ust { margin: 0 5vw 10px; }
+    .filtreler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; margin: 0 -5vw; padding: 0 5vw; max-width: none; width: 100vw; }
+    .filtreler button { flex: none; }
+    /* Telefonda harita yatay kaydırılır: isimler okunur kalır */
+    .harita-alan { place-items: center start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .harita-alan :global(.harita-kap) { width: 840px; padding: 0 4vw; }
+    .ipucu-metin { display: none; }
+  }
+
+  /* ---------- Dizin ---------- */
+  .dizin { background: var(--kagit); color: var(--murekkep); padding: 100px 0 0; position: relative; z-index: 4; }
+  .dizin-ust { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; border-bottom: 2px solid var(--murekkep); padding-bottom: 18px; margin-bottom: 36px; }
+  .dizin-ust h2 { font-size: clamp(3.6rem, 9vw, 7.5rem); margin-top: 6px; }
+  .ara { display: grid; gap: 6px; }
+  .ara input {
+    width: min(360px, 88vw); padding: 8px 0; font: 400 1.15rem var(--f-metin); color: var(--murekkep);
+    background: transparent; border: 0; border-bottom: 1px solid var(--murekkep); border-radius: 0;
+  }
+  .ara input:focus { outline: none; border-bottom: 2px solid var(--damga); }
+  .ara input::placeholder { color: #9a9081; font-style: italic; }
+  .dizin-izgara { columns: 3 260px; column-gap: 48px; column-rule: 1px solid var(--cizgi); }
+  .bolge-grup { break-inside: avoid; margin-bottom: 30px; }
+  .bolge-grup h3 { font-size: 1.35rem; font-stretch: 85%; border-bottom: 1px solid var(--murekkep); padding-bottom: 4px; margin-bottom: 6px; }
+  .bolge-grup ol { list-style: none; margin: 0; padding: 0; }
+  .bolge-grup a { display: flex; align-items: baseline; gap: 6px; text-decoration: none; padding: 3px 0; }
+  .bolge-grup .ad { transition: color 0.15s; }
+  .bolge-grup .nokta { flex: 1; border-bottom: 1px dotted var(--soluk); transform: translateY(-4px); }
+  .bolge-grup .plk { font: 500 0.82rem var(--f-veri); color: var(--soluk); }
+  .bolge-grup a:hover .ad { color: var(--damga); }
+  .bolge-grup a:hover .plk { color: var(--damga); }
+  .sonuc-yok { font-style: italic; color: var(--soluk); }
+  .alt-bilgi { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 70px; padding: 22px 0 34px; border-top: 1px solid var(--murekkep); }
+</style>
+
+<script>
+  import { sahneyiBaslat } from "../scripts/sahne";
+
+  function aramayiBaslat() {
+    const ara = document.querySelector<HTMLInputElement>("#ara");
+    if (!ara) return;
+    ara.addEventListener("input", () => {
+      const q = ara.value.trim().toLocaleLowerCase("tr");
+      let toplam = 0;
+      document.querySelectorAll<HTMLElement>(".bolge-grup").forEach(g => {
+        let n = 0;
+        g.querySelectorAll<HTMLElement>("li").forEach(li => { const ok = li.dataset.ara!.includes(q); li.hidden = !ok; if (ok) n++; });
+        g.hidden = n === 0; toplam += n;
+      });
+      document.querySelector<HTMLElement>(".sonuc-yok")!.hidden = toplam > 0;
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector("#sahne")) return;
+    aramayiBaslat();
+    sahneyiBaslat();
+  });
+</script>

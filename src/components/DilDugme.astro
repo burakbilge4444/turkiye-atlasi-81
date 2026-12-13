@@ -1,0 +1,18 @@
+---
+import { ud, type Dil } from "../data/iller";
+import { m } from "../i18n";
+
+interface Props { dil: Dil; yol: string }
+const { dil, yol } = Astro.props;
+const diger: Dil = dil === "tr" ? "en" : "tr";
+---
+<a class="dil kunye" href={ud(yol, diger)} hreflang={diger} lang={diger} aria-label={m(dil).dilAd}>
+  <span class:list={{ secili: dil === "tr" }}>TR</span><span class="ayrac">/</span><span class:list={{ secili: dil === "en" }}>EN</span>
+</a>
+
+<style>
+  .dil { display: inline-flex; gap: 4px; text-decoration: none; color: inherit; padding: 4px 8px; border: 1px solid currentColor; }
+  .dil span { opacity: 0.5; transition: opacity 0.15s; }
+  .dil .secili, .dil:hover span { opacity: 1; }
+  .dil .ayrac { opacity: 0.35; }
+</style>

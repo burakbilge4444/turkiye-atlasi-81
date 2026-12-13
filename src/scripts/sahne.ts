@@ -247,7 +247,7 @@ export async function sahneyiBaslat() {
       irtifaEl.textContent = Math.round(km).toLocaleString("tr-TR") + " km";
       let lon = lerp(serbest, TR.lon, inis); lon = ((lon + 540) % 360) - 180;
       const lat = lerp(14, TR.lat, inis);
-      gorusEl!.textContent = `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? "K" : "G"} · ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "D" : "B"}`;
+      gorusEl!.textContent = (document.documentElement.lang === "en" ? `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? "N" : "S"} · ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "E" : "W"}` : `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? "K" : "G"} · ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "D" : "B"}`);
     }
     okuma.style.opacity = String(1 - aralik(p, 0.6, 0.72));
     cerceve.style.opacity = String(1 - aralik(p, 0.6, 0.72));
