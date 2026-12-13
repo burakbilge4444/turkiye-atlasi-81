@@ -6,17 +6,18 @@ const KUCUK = new Set(["Kilis", "Yalova", "Bartın", "Düzce", "Karabük", "Kır
 // komşu sınıra en uzak, etiketin tamamının sığdığı nokta tarayıcıda ölçülerek seçildi; dikdörtgen
 // merkezi Antalya, İzmir, Edirne gibi kıyı ve çok parçalı illerde denize düşüyordu. Listede olmayan
 // il dikdörtgen merkezini kullanır.
-const ETIKET: Record<string, [number, number]> = {
-  adana:[487.2,331.5], adiyaman:[665.1,297.9], afyonkarahisar:[237.6,243.3], agri:[884.5,166.4], amasya:[518.5,118.3], ankara:[324.8,150.1],
+// Üçüncü değer 1 ise ad sığması için küçük yazılır.
+const ETIKET: Record<string, [number, number, number?]> = {
+  adana:[488.6,330.2], adiyaman:[665.1,297.9], afyonkarahisar:[237.6,243.3], agri:[884.5,166.4], amasya:[518.5,118.3], ankara:[324.8,150.1],
   antalya:[189.5,393.5], artvin:[818.3,92.6], aydin:[83.7,294.2], balikesir:[94.2,168.2], bilecik:[222.5,145.5], bingol:[768.6,210.2],
   bitlis:[848.1,261.3], bolu:[305.7,122.3], burdur:[199.7,319.9], bursa:[140,132.7], canakkale:[41.9,145], cankiri:[381.2,104.8],
-  corum:[446.1,146.1], denizli:[151.9,317.4], diyarbakir:[731.9,287.2], edirne:[44,83.5], elazig:[677,252.3], erzincan:[671.6,185.3],
-  erzurum:[786.8,126.7], eskisehir:[249.9,169.7], gaziantep:[607.1,357.6], giresun:[655.3,115.2], gumushane:[700.8,123.5], hakkari:[943.8,316.8],
-  hatay:[539.8,411.8], isparta:[244.6,291.6], mersin:[385.3,402.9], istanbul:[146.5,63.8], izmir:[67.6,257.7], kars:[877.1,134.7],
-  kastamonu:[394.4,40.7], kayseri:[495.7,267.6], kirklareli:[89.9,34.4], kirsehir:[418.7,205.8], kocaeli:[219,89.9], konya:[302.8,264.9],
-  kutahya:[171.4,201.2], malatya:[624.1,257.8], manisa:[84.7,226.2], kahramanmaras:[580.7,321.8], mardin:[766.6,337.7], mugla:[95.4,328.7],
-  mus:[822.8,223.1], nevsehir:[459.4,246.3], nigde:[451.5,294.5], ordu:[595.1,99.3], rize:[775.9,97], sakarya:[254.3,108.9],
-  samsun:[515.5,80.8], siirt:[849.4,290.3], sinop:[472.4,55.8], sivas:[548.2,205.8], tekirdag:[77,73.3], tokat:[532.9,142.9],
+  corum:[446.1,146.1], denizli:[151.9,317.4], diyarbakir:[732.4,288], edirne:[44,83.5], elazig:[677,252.3], erzincan:[671.6,185.3],
+  erzurum:[786.8,126.7], eskisehir:[249.9,169.7], gaziantep:[608.5,356], giresun:[655.3,115.2], gumushane:[700.8,123.5], hakkari:[943.8,316.8],
+  hatay:[539.8,411.8], isparta:[244.6,291.6], mersin:[384.8,403.8], istanbul:[146.5,63.8], izmir:[67.6,257.7], kars:[877.1,134.7],
+  kastamonu:[394.4,40.7], kayseri:[497.8,268.6], kirklareli:[89.9,34.4], kirsehir:[418.7,205.8], kocaeli:[219,89.9], konya:[302.8,264.9],
+  kutahya:[171.4,201.2], malatya:[624.1,257.8], manisa:[86.5,222.9], kahramanmaras:[586.8,299.1], mardin:[766.6,337.7], mugla:[95.4,328.7],
+  mus:[822.8,223.1], nevsehir:[459.4,246.3], nigde:[451.5,294.5], ordu:[595.1,99.3], rize:[775.9,97], sakarya:[252.4,108.6,1],
+  samsun:[516.9,86.6], siirt:[849.4,290.3], sinop:[472.4,55.8], sivas:[548.2,205.8], tekirdag:[79.4,71.5], tokat:[532.9,142.9],
   trabzon:[712.8,98], tunceli:[694.6,216.3], sanliurfa:[655.5,347.2], usak:[165.4,252.4], van:[910,277.1], yozgat:[465.3,175.3],
   zonguldak:[317,74.6], aksaray:[403.8,283.3], bayburt:[745.6,134.9], karaman:[373.7,352.3], kirikkale:[406.7,180.7], batman:[818.8,305.7],
   sirnak:[876.8,323.1], bartin:[350.5,52.4], ardahan:[872.3,84.3], igdir:[927.6,147.2], karabuk:[353.7,80.4], kilis:[582.5,372.9],
@@ -47,6 +48,7 @@ export function haritayiBaslat() {
     t.setAttribute("x", String(yer ? yer[0] : b.x + b.width / 2));
     t.setAttribute("y", String(yer ? yer[1] : b.y + b.height / 2));
     const ad = il.dataset.ad!;
+    if (yer?.[2]) t.classList.add("kucuk");
     if (BUYUKSEHIR.has(il.dataset.plaka!)) t.classList.add("buyuk");
     else if (KUCUK.has(ad)) t.classList.add("kucuk");
     t.textContent = ad;
