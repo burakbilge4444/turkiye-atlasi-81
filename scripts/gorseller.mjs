@@ -59,9 +59,10 @@ async function wikiGorsel(baslik) {
 }
 
 async function commonsAra(sorgu) {
-  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=5&srsearch=${encodeURIComponent(sorgu + " filetype:bitmap")}`;
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srnamespace=6&srlimit=10&srsearch=${encodeURIComponent(sorgu + " filetype:bitmap")}`;
   const sonuc = (await getJson(u)).query?.search || [];
-  const ilk = sonuc.find(r => bitmap(r.title));
+  // önce fotoğraf (jpg), harita/çizim (png) en son
+  const ilk = sonuc.find(r => /.jpe?g$/i.test(r.title)) ?? sonuc.find(r => bitmap(r.title));
   return ilk ? ilk.title.replace(/^File:/, "") : null;
 }
 
