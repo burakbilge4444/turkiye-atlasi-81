@@ -4,6 +4,10 @@ import Harita from "../components/Harita.astro";
 import { iller, bolgeler, u } from "../data/iller";
 ---
 <Base baslik="81 · Türkiye'nin 81 ili" koyu>
+  <script is:inline>
+    // Harita, sahne betiği yüklenmeden önce bir anlığına görünmesin
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("dunya-aktif");
+  </script>
   <main id="icerik">
     <section class="sahne" id="sahne">
       <div class="sabit">
@@ -92,8 +96,11 @@ import { iller, bolgeler, u } from "../data/iller";
     padding: 84px 4vw 28px;
   }
   /* JS dünya sahnesini çalıştırırsa harita başta gizli; JS yoksa doğrudan görünür */
-  :global(html.dunya-aktif) .harita-katman { opacity: 0; pointer-events: none; }
+  :global(html.dunya-aktif) .harita-katman { pointer-events: none; }
   :global(html.dunya-aktif) .harita-katman.gorunur { pointer-events: auto; }
+  :global(html.dunya-aktif) .harita-ust, :global(html.dunya-aktif) .ipucu { opacity: 0; }
+  :global(html.dunya-aktif) .harita-alan :global(.harita) { --cizgi: 0; --dolgu: 0; }
+  .harita-alan :global(.harita-kap) { transform-origin: 50% 50%; will-change: transform; }
 
   /* Hareket azaltma / WebGL yok: sahne yerine doğrudan harita */
   :global(html.dunya-yok) .sahne { height: auto; }
