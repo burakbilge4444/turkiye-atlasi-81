@@ -1,8 +1,10 @@
+# AWS Amplify Hosting derleme ayarı: Astro statik çıktısı dist/ klasörüne üretilir.
 version: 1
 frontend:
   phases:
     preBuild:
       commands:
+        - nvm install 24 && nvm use 24
         - npm ci
     build:
       commands:
@@ -10,7 +12,7 @@ frontend:
   artifacts:
     baseDirectory: dist
     files:
-      - "**/*"
+      - '**/*'
   cache:
     paths:
       - node_modules/**/*
