@@ -31,7 +31,7 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
       <!-- Deniz adları: atlas tipografisi -->
       <g class="denizler" aria-hidden="true">
         <text x="215" y="42" class="deniz">{dil === "en" ? "B L A C K   S E A" : "K A R A D E N İ Z"}</text>
-        <text x="300" y="500" class="deniz">{dil === "en" ? "M E D I T E R R A N E A N" : "A K D E N İ Z"}</text>
+        <text x="395" y="476" class="deniz">{dil === "en" ? "M E D I T E R R A N E A N" : "A K D E N İ Z"}</text>
         <text x="-22" y="300" class="deniz" transform="rotate(-90 -22 300)">{dil === "en" ? "A E G E A N" : "E G E"}</text>
       </g>
       <!-- Kâğıt maket kalınlığı: tüm iller aynı yolla bir kez koyu, bir kez gölge olarak alttan basılır -->
@@ -117,13 +117,19 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   .il.son path { animation: nabiz 1.4s ease-in-out 3; }
   @keyframes nabiz { 50% { fill: var(--damga); } }
 
+  /* İl adları: sıradan iller ince ve aralıklı, büyükşehirler kalın; kâğıt renginde hale okunurluğu artırır */
   .harita :global(.isimler text) {
-    font: 600 6.6px var(--f-baslik); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.02em;
-    fill: var(--murekkep); pointer-events: none; text-anchor: middle; dominant-baseline: middle;
-    opacity: calc(0.82 * var(--dolgu));
+    font: 600 5.9px var(--f-baslik); font-stretch: 86%; text-transform: uppercase; letter-spacing: 0.06em;
+    fill: #33291c; pointer-events: none; text-anchor: middle; dominant-baseline: middle;
+    paint-order: stroke; stroke: rgb(250 244 228 / 0.55); stroke-width: 1.4px; stroke-linejoin: round;
+    opacity: var(--dolgu);
   }
-  .harita :global(.isimler text.kucuk) { font-size: 4.8px; }
-  .harita :global(.isimler text.vurgulu) { fill: #fff; opacity: 1; }
+  .harita :global(.isimler text.kucuk) { font-size: 4.4px; letter-spacing: 0.04em; }
+  .harita :global(.isimler text.buyuk) {
+    font-weight: 800; font-size: 7.4px; font-stretch: 74%; letter-spacing: 0.015em;
+    fill: #16130e; stroke: rgb(250 244 228 / 0.8); stroke-width: 1.8px; opacity: var(--dolgu);
+  }
+  .harita :global(.isimler text.vurgulu) { fill: #fff; stroke: none; opacity: 1; }
   .harita.filtreli :global(.isimler text) { opacity: 0.35; }
 
   /* İle yakınlaşma geçişi */

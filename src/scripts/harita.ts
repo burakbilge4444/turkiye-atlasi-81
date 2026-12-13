@@ -2,6 +2,8 @@
 import { navigate } from "astro:transitions/client";
 import { prefetch } from "astro:prefetch";
 const KUCUK = new Set(["Kilis", "Yalova", "Bartın", "Düzce", "Karabük", "Kırıkkale", "Osmaniye", "Bayburt", "Batman", "Iğdır", "Ardahan", "Bilecik", "Kocaeli", "Sakarya", "Rize", "Gümüşhane", "Tunceli", "Bingöl", "Amasya", "Kırşehir", "Aksaray", "Niğde", "Nevşehir", "Uşak", "Burdur", "Hatay", "Siirt", "Şırnak", "Giresun", "Ordu", "Zonguldak", "Çankırı", "Kırklareli", "Tekirdağ", "İstanbul", "Elazığ", "Bitlis", "Muş"]);
+// 30 büyükşehir belediyesi (plaka): haritada kalın yazılır
+const BUYUKSEHIR = new Set("01 06 07 09 10 16 20 21 25 26 27 31 33 34 35 38 41 42 44 45 46 47 48 52 54 55 59 61 63 65".split(" "));
 const dokunmatik = () => matchMedia("(hover: none), (max-width: 760px)").matches;
 
 export function haritayiBaslat() {
@@ -24,7 +26,8 @@ export function haritayiBaslat() {
     t.setAttribute("x", String(b.x + b.width / 2));
     t.setAttribute("y", String(b.y + b.height / 2));
     const ad = il.dataset.ad!;
-    if (KUCUK.has(ad)) t.classList.add("kucuk");
+    if (BUYUKSEHIR.has(il.dataset.plaka!)) t.classList.add("buyuk");
+    else if (KUCUK.has(ad)) t.classList.add("kucuk");
     t.textContent = ad;
     isimler.appendChild(t);
     etiketler.set(il.dataset.slug!, t);
