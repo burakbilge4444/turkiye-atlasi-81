@@ -1,5 +1,5 @@
 ---
-import { iller, viewBox, u, gorsel } from "../data/iller";
+import { iller, viewBox, u, gorsel, koordinat } from "../data/iller";
 
 interface Props { mini?: boolean; vurgu?: string }
 const { mini = false, vurgu } = Astro.props;
@@ -13,9 +13,16 @@ const { mini = false, vurgu } = Astro.props;
 ) : (
   <div class="harita-kap">
     <svg class="harita" viewBox={viewBox} aria-label="Türkiye'nin 81 ili. Bir ile git." role="group">
+      <defs>
+        <!-- Pasaporta damgalanmış iller: kobalt tarama -->
+        <pattern id="tarama" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" fill="#e3dac6" />
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#1c4594" stroke-width="2.2" />
+        </pattern>
+      </defs>
       {iller.map(il => (
         <a href={u(`/il/${il.slug}/`)} class="il" data-slug={il.slug} data-ad={il.ad} data-plaka={il.plaka}
-           data-bolge={il.bolge} data-lezzet={il.lezzet} data-yapi={il.yapi}
+           data-bolge={il.bolge} data-lezzet={il.lezzet} data-yapi={il.yapi} data-konum={koordinat(il.konum)}
            data-img={gorsel(il, "yapi", true)} data-limg={gorsel(il, "lezzet", true)}
            aria-label={`${il.plaka} ${il.ad}: ${il.yapi}, ${il.lezzet}`}>
           {il.d.map(d => <path d={d} />)}
@@ -24,18 +31,23 @@ const { mini = false, vurgu } = Astro.props;
       <g class="isimler" aria-hidden="true"></g>
     </svg>
 
+    <!-- Kartpostal: simge yapı fotoğrafı + köşede lezzet pulu -->
     <aside class="kart" aria-hidden="true">
-      <div class="kart-gorsel">
-        <img class="kart-img" alt="" width="640" height="400" />
-        <span class="kart-plaka"></span>
+      <div class="kart-foto">
+        <img class="kart-img" alt="" width="640" height="420" />
+        <figure class="pul"><img alt="" width="120" height="140" /></figure>
       </div>
       <div class="kart-govde">
-        <p class="kart-bolge etiket"></p>
+        <p class="kunye"><b class="k-plaka"></b> · <span class="k-bolge"></span></p>
         <h3 class="kart-ad"></h3>
-        <p class="kart-yapi"></p>
-        <div class="kart-lezzet"><img alt="" width="44" height="44" /><span></span></div>
-        <a class="btn kart-git" href="#">Keşfet →</a>
+        <dl>
+          <div><dt class="kunye">Simge</dt><dd class="k-yapi"></dd></div>
+          <div><dt class="kunye">Sofra</dt><dd class="k-lezzet"></dd></div>
+        </dl>
+        <p class="kunye k-konum"></p>
+        <a class="dugme kart-git" href="#">Kapıyı aç →</a>
       </div>
+      <span class="kart-gezildi">Pasaportunda</span>
     </aside>
   </div>
 )}
@@ -44,69 +56,84 @@ const { mini = false, vurgu } = Astro.props;
   .harita { width: 100%; height: auto; display: block; overflow: visible; }
   .harita path { vector-effect: non-scaling-stroke; }
 
-  /* Ana harita: gece zemininde krem iller */
   .harita-kap { position: relative; }
-  /* --cizgi ve --dolgu açılış sahnesinde kaydırmayla 0→1 olur:
-     önce sınırlar uydu görüntüsünün üstüne açık renkle çizilir, sonra iller dolar ve çizgi koyulaşır */
+  /* --cizgi ve --dolgu açılış sahnesinde kaydırmayla 0→1 olur */
   .harita { --cizgi: 1; --dolgu: 1; }
   .il path {
-    fill: #e9dfcc; fill-opacity: var(--dolgu);
+    fill: var(--kagit); fill-opacity: var(--dolgu);
     stroke: color-mix(in srgb, var(--gece) calc(var(--dolgu) * 100%), #fff4dc);
     stroke-opacity: var(--cizgi);
-    stroke-width: calc(0.8px + (1 - var(--dolgu)) * 0.6px);
-    transition: fill 0.25s var(--ease-cikis);
+    stroke-width: calc(0.7px + (1 - var(--dolgu)) * 0.7px);
+    transition: fill 0.2s;
   }
   .il { outline: none; cursor: pointer; }
-  .il:hover path, .il:focus-visible path, .il.aktif path { fill: var(--kiremit); }
-  .il:focus-visible path { stroke: var(--altin); stroke-width: 2; }
-  .harita.filtreli .il:not(.bolgede) path { fill: #3a4258; }
-  .harita.filtreli .il.bolgede path { fill: var(--altin); }
-  .harita.filtreli .il.bolgede:hover path { fill: var(--kiremit); }
-  .il.son path { animation: nabiz 1.6s ease-in-out 3; }
-  @keyframes nabiz { 50% { fill: var(--altin); } }
+  .il.gezildi path { fill: url(#tarama); }
+  .il:hover path, .il:focus-visible path, .il.aktif path { fill: var(--damga); }
+  .il:focus-visible path { stroke: #fff; stroke-width: 2; }
+  .harita.filtreli .il:not(.bolgede) path { fill: #2a3043; }
+  .harita.filtreli .il.bolgede path { fill: #f3ead6; }
+  .harita.filtreli .il.bolgede:hover path { fill: var(--damga); }
+  .il.son path { animation: nabiz 1.4s ease-in-out 3; }
+  @keyframes nabiz { 50% { fill: var(--kobalt); } }
 
   .harita :global(.isimler text) {
-    font: 600 7.2px var(--font-metin); fill: var(--gece); pointer-events: none;
-    text-anchor: middle; dominant-baseline: middle; opacity: calc(0.78 * var(--dolgu));
+    font: 600 6.6px var(--f-baslik); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.02em;
+    fill: var(--murekkep); pointer-events: none; text-anchor: middle; dominant-baseline: middle;
+    opacity: calc(0.82 * var(--dolgu));
   }
-  .harita :global(.isimler text.kucuk) { font-size: 5.4px; }
+  .harita :global(.isimler text.kucuk) { font-size: 4.8px; }
   .harita :global(.isimler text.vurgulu) { fill: #fff; opacity: 1; }
+  .harita.filtreli :global(.isimler text) { opacity: 0.35; }
 
-  /* Mini harita (il sayfası) */
-  .mini .il path { fill: var(--krem-2); stroke: var(--krem); stroke-width: 0.6; cursor: default; }
-  .mini .il.secili path { fill: var(--kiremit); }
+  .mini { --cizgi: 1; --dolgu: 1; }
+  .mini .il path { fill: var(--kagit-2); stroke: var(--kagit); stroke-width: 0.6; cursor: default; }
+  .mini .il.secili path { fill: var(--damga); }
 
-  /* Hover kartı */
+  /* ---------- Kartpostal ---------- */
   .kart {
-    position: absolute; left: 0; top: 0; width: 280px; z-index: 5;
-    background: var(--krem); color: var(--murekkep); border-radius: var(--yaricap);
-    box-shadow: var(--golge); overflow: hidden; pointer-events: none;
-    opacity: 0; transform: translateY(8px) scale(0.96); transform-origin: top left;
-    transition: opacity 0.18s var(--ease-cikis), transform 0.18s var(--ease-cikis);
+    position: absolute; left: 0; top: 0; width: 300px; z-index: 5;
+    background: var(--kagit); color: var(--murekkep);
+    padding: 10px; box-shadow: 0 1px 0 var(--kagit-3), 0 24px 40px -12px rgb(0 0 0 / 0.55);
+    pointer-events: none; opacity: 0; transform: translateY(6px) rotate(-1.2deg);
+    transition: opacity 0.16s, transform 0.22s var(--ease-cikis);
   }
-  .kart.acik { opacity: 1; transform: none; }
-  .kart-gorsel { position: relative; aspect-ratio: 16 / 10; background: var(--krem-2); }
+  .kart.acik { opacity: 1; transform: rotate(-1.2deg); }
+  .kart-foto { position: relative; aspect-ratio: 3 / 2; background: var(--kagit-2); }
   .kart-img { width: 100%; height: 100%; object-fit: cover; }
-  .kart-plaka {
-    position: absolute; left: 12px; bottom: 12px; padding: 3px 10px; border-radius: 6px;
-    background: #fff; color: var(--murekkep); font: 700 0.85rem var(--font-metin);
-    box-shadow: inset 6px 0 0 #1f4fa8; padding-left: 14px;
+  /* Lezzet pulu: tırtıklı kenarlı posta pulu */
+  .pul {
+    position: absolute; right: -14px; bottom: -22px; margin: 0; width: 78px; height: 92px; padding: 5px;
+    background: #fbf7ee; transform: rotate(4deg);
+    -webkit-mask: radial-gradient(circle at 3px 3px, transparent 2.2px, #000 2.4px) -3px -3px / 7px 7px;
+            mask: radial-gradient(circle at 3px 3px, transparent 2.2px, #000 2.4px) -3px -3px / 7px 7px;
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
   }
-  .kart-govde { padding: 14px 16px 16px; }
-  .kart-ad { font-size: 1.6rem; margin: 4px 0 2px; }
-  .kart-yapi { margin: 0 0 10px; color: var(--soluk); font-size: 0.92rem; }
-  .kart-lezzet { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; }
-  .kart-lezzet img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--altin); }
-  .kart-git { display: none; margin-top: 14px; width: 100%; justify-content: center; }
+  .pul img { width: 100%; height: 100%; object-fit: cover; }
+  .kart-govde { padding: 12px 4px 4px; }
+  .kart-ad { font-size: 2.6rem; margin: 6px 0 10px; }
+  dl { margin: 0; border-top: 1px solid var(--murekkep); }
+  dl div { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--cizgi); align-items: baseline; }
+  dt { margin: 0; } dd { margin: 0; font-size: 0.98rem; line-height: 1.3; }
+  .k-konum { margin: 8px 0 0; }
+  .kart-git { display: none; margin-top: 12px; width: 100%; justify-content: center; }
+  .kart-gezildi {
+    position: absolute; top: 18px; left: 18px; padding: 3px 7px; display: none;
+    font: 700 0.62rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--kobalt); border: 1.5px solid var(--kobalt); background: rgb(236 229 212 / 0.9); transform: rotate(-4deg);
+  }
+  .kart.gezildi .kart-gezildi { display: block; }
 
-  /* Dokunmatik: kart alttan açılan panel olur, butonla gidilir */
   @media (hover: none), (max-width: 760px) {
-    .kart { position: fixed; left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto;
-      display: grid; grid-template-columns: 38% 1fr; pointer-events: auto; transform: translateY(110%); }
+    .kart { position: fixed; left: 10px !important; right: 10px; top: auto !important; bottom: 10px; width: auto;
+      display: grid; grid-template-columns: 40% 1fr; gap: 12px; pointer-events: auto;
+      transform: translateY(115%); }
     .kart.acik { transform: none; }
-    .kart-gorsel { aspect-ratio: auto; height: 100%; }
+    .kart-foto { aspect-ratio: auto; height: 100%; min-height: 190px; }
+    .pul { width: 56px; height: 66px; right: -10px; bottom: -10px; }
+    .kart-govde { padding: 2px 0 0; }
+    .kart-ad { font-size: 1.9rem; margin: 4px 0 8px; }
+    .k-konum { display: none; }
     .kart-git { display: inline-flex; }
-    .kart-ad { font-size: 1.3rem; }
   }
 </style>
 

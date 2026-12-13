@@ -4,9 +4,9 @@ import { iller, u } from "../data/iller";
 ---
 <Base baslik="Görsel kaynakları · 81">
   <main id="icerik" class="kap">
-    <a href={u("/?harita")} class="geri">← Haritaya dön</a>
+    <a href={u("/?harita")} class="geri kunye">← Haritaya dön</a>
     <h1>Görsel kaynakları ve lisanslar</h1>
-    <p class="ac">Sitedeki tüm fotoğraflar Wikimedia Commons'tan, özgür lisanslarla alınmıştır. Harita: <a href="https://github.com/dnomak/svg-turkiye-haritasi">dnomak/svg-turkiye-haritasi</a> (MIT). Dünya dokusu: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). Türkiye uydu görüntüsü: <a href="https://s2maps.eu">Sentinel-2 cloudless – s2maps.eu</a>, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0).</p>
+    <p class="ac">Sitedeki tüm fotoğraflar Wikimedia Commons'tan, özgür lisanslarla alınmıştır. Harita: <a href="https://github.com/dnomak/svg-turkiye-haritasi">dnomak/svg-turkiye-haritasi</a> (MIT). Dünya ve Türkiye uydu görüntüleri: <a href="https://s2maps.eu">Sentinel-2 cloudless – s2maps.eu</a>, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0). Bulut katmanı: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0).</p>
     <table>
       <thead><tr><th>İl</th><th>Görsel</th><th>Yazar</th><th>Lisans</th></tr></thead>
       <tbody>
@@ -28,12 +28,12 @@ import { iller, u } from "../data/iller";
 
 <style>
   main { padding: 50px 0 80px; }
-  .geri { display: inline-block; margin-bottom: 30px; font-weight: 600; text-decoration: none; color: var(--kiremit); }
+  .geri { display: inline-block; margin-bottom: 30px; font-weight: 600; text-decoration: none; color: var(--damga); }
   h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 14px; }
   .ac { color: var(--soluk); max-width: 70ch; margin-bottom: 36px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--krem-2); vertical-align: top; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
   th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--soluk); }
-  td a { color: var(--kiremit); }
+  td a { color: var(--damga); }
   @media (max-width: 640px) { th:nth-child(3), td:nth-child(3) { display: none; } }
 </style>

@@ -9,7 +9,7 @@ export function haritayiBaslat() {
   const kap = svg.parentElement!;
   const kart = kap.querySelector<HTMLElement>(".kart")!;
   const img = kart.querySelector<HTMLImageElement>(".kart-img")!;
-  const limg = kart.querySelector<HTMLImageElement>(".kart-lezzet img")!;
+  const limg = kart.querySelector<HTMLImageElement>(".pul img")!;
   const git = kart.querySelector<HTMLAnchorElement>(".kart-git")!;
   const iller = [...svg.querySelectorAll<SVGAElement>(".il")];
   const isimler = svg.querySelector(".isimler")!;
@@ -40,11 +40,13 @@ export function haritayiBaslat() {
     const d = il.dataset;
     img.src = d.img!; img.alt = d.yapi!;
     limg.src = d.limg!; limg.alt = d.lezzet!;
-    kart.querySelector(".kart-plaka")!.textContent = d.plaka!;
-    kart.querySelector(".kart-bolge")!.textContent = d.bolge + " Bölgesi";
+    kart.querySelector(".k-plaka")!.textContent = "№ " + d.plaka;
+    kart.querySelector(".k-bolge")!.textContent = d.bolge!;
     kart.querySelector(".kart-ad")!.textContent = d.ad!;
-    kart.querySelector(".kart-yapi")!.textContent = d.yapi!;
-    kart.querySelector(".kart-lezzet span")!.textContent = "Meşhur: " + d.lezzet;
+    kart.querySelector(".k-yapi")!.textContent = d.yapi!;
+    kart.querySelector(".k-lezzet")!.textContent = d.lezzet!;
+    kart.querySelector(".k-konum")!.textContent = d.konum!;
+    kart.classList.toggle("gezildi", il.classList.contains("gezildi"));
     git.href = il.getAttribute("href")!;
     git.setAttribute("aria-label", d.ad + " sayfasına git");
     if (x !== undefined && y !== undefined && !dokunmatik()) konumla(x, y);
@@ -60,9 +62,9 @@ export function haritayiBaslat() {
   function konumla(cx: number, cy: number) {
     const r = kap.getBoundingClientRect();
     const w = kart.offsetWidth, h = kart.offsetHeight;
-    let x = cx - r.left + 22, y = cy - r.top + 22;
-    if (x + w > r.width) x = cx - r.left - w - 22;   // sağa taşarsa sola al
-    if (y + h > r.height) y = Math.max(0, cy - r.top - h - 22);
+    let x = cx - r.left + 26, y = cy - r.top - h / 2;
+    if (x + w > r.width) x = cx - r.left - w - 26;   // sağa taşarsa sola al
+    y = Math.max(-60, Math.min(y, r.height - h + 40));
     kart.style.left = x + "px"; kart.style.top = y + "px";
   }
 

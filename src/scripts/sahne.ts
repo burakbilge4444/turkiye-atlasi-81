@@ -34,6 +34,10 @@ export async function sahneyiBaslat() {
   const haritaKap = document.querySelector<HTMLElement>(".harita-alan .harita-kap")!;
   const svg = haritaKap.querySelector<SVGSVGElement>("svg")!;
   const canvas = document.querySelector<HTMLCanvasElement>("#dunya")!;
+  const okuma = document.querySelector<HTMLElement>(".okuma")!;
+  const cerceve = document.querySelector<HTMLElement>(".cerceve")!;
+  const irtifaEl = document.querySelector<HTMLElement>("#irtifa");
+  const gorusEl = document.querySelector<HTMLElement>("#gorus");
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (azHareket || !webglVar()) {
@@ -60,8 +64,9 @@ export async function sahneyiBaslat() {
     return t;
   };
 
-  // Dünya: önce hafif 4K doku, büyük ekranda 8K'ya yükseltilir
-  const dunyaMat = new THREE.MeshStandardMaterial({ map: dokuYukle("/dunya-4k.webp"), roughness: 0.92, metalness: 0 });
+  // Dünya: önce hafif 4K doku, büyük ekranda 8K'ya yükseltilir. Pürüzlülük haritası denizi güneşte parlatır.
+  const puruz = yukleyici.load(base + "/dunya-puruz.webp");
+  const dunyaMat = new THREE.MeshStandardMaterial({ map: dokuYukle("/dunya-4k.webp"), roughnessMap: puruz, roughness: 1, metalness: 0 });
   if (buyukEkran) yukleyici.load(base + "/dunya-8k.webp", t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAni;
     dunyaMat.map?.dispose(); dunyaMat.map = t; dunyaMat.needsUpdate = true;
@@ -71,18 +76,26 @@ export async function sahneyiBaslat() {
   pivot.add(dunya);
   scene.add(pivot);
 
-  // Türkiye yaması: Sentinel-2 uydu görüntüsü, yaklaşınca keskinlik için küre üstüne oturur
-  const yamaMat = new THREE.MeshStandardMaterial({
-    map: dokuYukle(buyukEkran ? "/turkiye.webp" : "/turkiye-k.webp"),
-    transparent: true, roughness: 0.92, metalness: 0, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -2,
-  });
-  const yamaMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.0004, 96, 48,
-      rad(yama.batı + 180), rad(yama.doğu - yama.batı), rad(90 - yama.kuzey), rad(yama.kuzey - yama.güney)),
-    yamaMat
-  );
-  dunya.add(yamaMesh);
+  // Yakınlaştıkça devreye giren yüksek çözünürlüklü katmanlar (aynı uydu kaynağı: renkler tutarlı)
+  type Sinir = { bati: number; dogu: number; kuzey: number; guney: number };
+  const katmanEkle = (b: Sinir, r: number, yol: string) => {
+    const mat = new THREE.MeshStandardMaterial({
+      map: dokuYukle(yol), transparent: true, opacity: 0, roughness: 0.95, metalness: 0, depthWrite: false,
+    });
+    dunya.add(new THREE.Mesh(
+      new THREE.SphereGeometry(r, 128, 64, rad(b.bati + 180), rad(b.dogu - b.bati), rad(90 - b.kuzey), rad(b.kuzey - b.guney)),
+      mat
+    ));
+    return mat;
+  };
+  const bolgeMat = katmanEkle(yama.bolge, 1.0003, buyukEkran ? "/bolge.webp" : "/bolge-k.webp");
+  const yamaMat = katmanEkle(yama.turkiye, 1.0006, buyukEkran ? "/turkiye.webp" : "/turkiye-k.webp");
+
+  // Bulutlar: inerken aralarından geçilir, sonra açılır
+  const bulutDoku = yukleyici.load(base + "/bulut.webp");
+  const bulutMat = new THREE.MeshStandardMaterial({ color: 0xffffff, alphaMap: bulutDoku, transparent: true, opacity: 0.85, depthWrite: false, roughness: 1 });
+  const bulutlar = new THREE.Mesh(new THREE.SphereGeometry(1.012, 96, 96), bulutMat);
+  pivot.add(bulutlar);
 
   // Atmosfer parıltısı (fresnel)
   const atmosferMat = new THREE.ShaderMaterial({
@@ -197,8 +210,13 @@ export async function sahneyiBaslat() {
 
     // Halka hedefi gösterir, yaklaşırken (büyümeden) kaybolur
     (isaret.material as InstanceType<typeof THREE.MeshBasicMaterial>).opacity = (0.55 + 0.45 * Math.sin(t * 3)) * (1 - aralik(p, 0.22, 0.38));
-    // Uydu yaması yalnızca yaklaşırken belirir; uzaktan ana dokuyla birleşim yeri görünmez
-    yamaMat.opacity = yumusak(aralik(p, 0.26, 0.46));
+    // Yüksek çözünürlüklü katmanlar yalnızca yaklaşırken belirir
+    bolgeMat.opacity = yumusak(aralik(p, 0.12, 0.3));
+    yamaMat.opacity = yumusak(aralik(p, 0.26, 0.44));
+    // Bulutlar yavaşça döner; iniş sırasında açılıp kaybolur
+    bulutlar.rotation.y = dunya.rotation.y + t * 0.012;
+    bulutMat.opacity = 0.8 * (1 - yumusak(aralik(p, 0.16, 0.36)));
+    bulutlar.scale.setScalar(1 + 0.02 * aralik(p, 0.16, 0.36));
     isaret.scale.setScalar(1 + 0.25 * Math.sin(t * 3));
     atmosferMat.uniforms.uOpak.value = 1 - inis * 0.75;
 
@@ -223,6 +241,16 @@ export async function sahneyiBaslat() {
     ust.style.opacity = ipucu.style.opacity = String(arayuz);
     ust.style.transform = `translateY(${(1 - arayuz) * -14}px)`;
     katman.classList.toggle("gorunur", p > 0.86);
+    // Gösterge: irtifa ve bakılan nokta (kullanıcı nerede olduğunu bilir)
+    if (irtifaEl && (raf & 3) === 0) {
+      const km = Math.max(0, (camera.position.z - 1) * 6371);
+      irtifaEl.textContent = Math.round(km).toLocaleString("tr-TR") + " km";
+      let lon = lerp(serbest, TR.lon, inis); lon = ((lon + 540) % 360) - 180;
+      const lat = lerp(14, TR.lat, inis);
+      gorusEl!.textContent = `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? "K" : "G"} · ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "D" : "B"}`;
+    }
+    okuma.style.opacity = String(1 - aralik(p, 0.6, 0.72));
+    cerceve.style.opacity = String(1 - aralik(p, 0.6, 0.72));
     metin.style.opacity = String(1 - aralik(p, 0, 0.14));
     metin.style.transform = `translateY(${-40 * aralik(p, 0, 0.14)}px)`;
     kaydir.style.opacity = String(1 - aralik(p, 0, 0.06));

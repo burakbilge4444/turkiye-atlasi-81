@@ -53,5 +53,5 @@ npm run build    # dist/
 ## Kaynaklar
 - Harita: [dnomak/svg-turkiye-haritasi](https://github.com/dnomak/svg-turkiye-haritasi) (MIT)
 - Fotoğraflar: Wikimedia Commons, özgür lisanslar. Tam liste sitedeki **Kaynakça** sayfasında.
-- Dünya dokusu: [Solar System Scope](https://www.solarsystemscope.com/textures/) 8K (CC BY 4.0)
-- Türkiye uydu yaması: [Sentinel-2 cloudless – s2maps.eu](https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0). `scripts/dunya-hd.mjs` karoları birleştirip küre dokusuyla aynı izdüşüme çevirir.
+- Bulut katmanı: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0)
+- Dünya, bölge ve Türkiye uydu dokuları: [Sentinel-2 cloudless – s2maps.eu](https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0). `scripts/dunya-hd.mjs` karoları birleştirip küre dokusuyla aynı izdüşüme çevirir.

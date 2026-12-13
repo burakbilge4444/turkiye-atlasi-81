@@ -1,56 +1,85 @@
+/* ============================================================
+   Tasarım dili: "Atlas ve pasaport"
+   Eski bir Türkiye atlasının sayfası: kâğıt zemin, mürekkep, ince çizgiler,
+   koordinatlar ve plaka numaraları. Vurgu renkleri İznik kobaltı ve pasaport damgası kırmızısı.
+   ============================================================ */
 :root {
-  /* Uzaydan Anadolu'ya: gece mavisi → kiremit, krem, altın */
-  --gece: #0a0f1e;
-  --gece-2: #111a30;
-  --krem: #f6efe3;
-  --krem-2: #ede3d1;
-  --murekkep: #1f1a14;
-  --soluk: #6f6556;
-  --kiremit: #c8553d;
-  --kiremit-koyu: #a8432e;
-  --altin: #d9a441;
-  --font-baslik: "Fraunces", Georgia, serif;
-  --font-metin: "Inter", system-ui, sans-serif;
-  --yaricap: 18px;
+  --kagit: #ece5d4;
+  --kagit-2: #e1d8c3;
+  --kagit-3: #d4c8ad;
+  --murekkep: #16130e;
+  --soluk: #5d5546;
+  --cizgi: rgb(22 19 14 / 0.22);
+  --kobalt: #1c4594;
+  --damga: #c13b26;
+  --gece: #070a12;
+  --gece-2: #0f1524;
+  --yildiz: #c9cdd8;
+
+  --f-baslik: "Archivo", "Arial Narrow", sans-serif;
+  --f-metin: "Source Serif 4", Georgia, serif;
+  --f-veri: "IBM Plex Mono", ui-monospace, monospace;
+
   --ease-cikis: cubic-bezier(0.22, 1, 0.36, 1);
-  --golge: 0 18px 50px rgb(10 15 30 / 0.28);
+  --ease-damga: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: 400 17px/1.65 var(--font-metin);
+  font: 400 18px/1.62 var(--f-metin);
   color: var(--murekkep);
-  background: var(--krem);
+  background-color: var(--kagit);
+  /* hafif kâğıt dokusu */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .06 0 0 0 0 .03 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
 }
 img { display: block; max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3 { font-family: var(--font-baslik); font-weight: 650; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
-:focus-visible { outline: 3px solid var(--altin); outline-offset: 3px; border-radius: 4px; }
-
-.kap { width: min(1200px, 92vw); margin-inline: auto; }
-.etiket {
-  font: 700 0.75rem/1 var(--font-metin);
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--kiremit);
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+h1, h2, h3 {
+  font-family: var(--f-baslik); font-weight: 800; font-stretch: 72%;
+  text-transform: uppercase; line-height: 0.92; letter-spacing: -0.005em; margin: 0;
 }
+:focus-visible { outline: 2px solid var(--damga); outline-offset: 3px; }
+::selection { background: var(--kobalt); color: var(--kagit); }
+
+.kap { width: min(1240px, 92vw); margin-inline: auto; }
+/* Atlas künyesi: tek aralıklı, küçük, numaralı */
+.kunye { font: 500 0.74rem/1.4 var(--f-veri); letter-spacing: 0.02em; color: var(--soluk); text-transform: uppercase; }
+.kunye b { color: var(--murekkep); font-weight: 600; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cizgili { border-top: 1px solid var(--murekkep); }
 
-.btn {
-  display: inline-flex; align-items: center; gap: 0.5em;
-  padding: 0.8em 1.4em; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--kiremit); color: #fff; font: 600 0.95rem var(--font-metin); text-decoration: none;
-  transition: transform 0.2s var(--ease-cikis), background 0.2s;
+/* Bağlantı düğmesi: dikdörtgen, mürekkep çerçeve */
+.dugme {
+  display: inline-flex; align-items: center; gap: 0.6em; padding: 0.7em 1.1em;
+  font: 600 0.8rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
+  color: var(--kagit); background: var(--murekkep); border: 1px solid var(--murekkep); cursor: pointer;
+  transition: background 0.18s, color 0.18s;
 }
-.btn:hover { background: var(--kiremit-koyu); transform: translateY(-2px); }
-.btn:active { transform: scale(0.97); }
-.btn.hayalet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
-.btn.hayalet:hover { background: rgb(255 255 255 / 0.08); }
+.dugme:hover { background: var(--damga); border-color: var(--damga); }
+.dugme:active { transform: translateY(1px); }
 
-/* Sayfa geçişi: il fotoğrafı büyürken geri kalan her şey hızlıca solar */
+/* Pasaport damgası */
+.damga {
+  --r: -9deg;
+  display: inline-grid; place-items: center; text-align: center;
+  width: 132px; height: 132px; border-radius: 50%;
+  border: 3px double var(--damga); color: var(--damga);
+  font: 700 0.62rem/1.15 var(--f-veri); text-transform: uppercase; letter-spacing: 0.06em;
+  background: rgb(236 229 212 / 0.82);
+  box-shadow: inset 0 0 0 5px rgb(236 229 212 / 0.82), inset 0 0 0 6.5px var(--damga);
+  transform: rotate(var(--r)); opacity: 0.94;
+  /* mürekkebin kâğıda eşit tutmadığı hissi */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.damga b { display: block; font: 800 1.35rem/1 var(--f-baslik); font-stretch: 70%; letter-spacing: 0; margin: 3px 0; }
+
+/* Sayfa geçişi: il fotoğrafı büyürken geri kalan her şey solar */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
-::view-transition-group(il-hero) { animation-duration: 0.65s; animation-timing-function: var(--ease-cikis); }
+::view-transition-group(il-hero) { animation-duration: 0.7s; animation-timing-function: var(--ease-cikis); }
 ::view-transition-image-pair(il-hero) { isolation: auto; }
 ::view-transition-old(il-hero), ::view-transition-new(il-hero) { animation: none; mix-blend-mode: normal; height: 100%; object-fit: cover; overflow: clip; }
 
