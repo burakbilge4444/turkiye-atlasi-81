@@ -1,6 +1,7 @@
 # 81 · Türkiye'nin 81 İli
 
-**Canlı site:** https://burakbilge4444.github.io/turkiye-atlasi-81/  
+**Canlı site (AWS Amplify):** https://81-il-aws-duzgun.amplify.app  
+**Yedek (GitHub Pages):** https://burakbilge4444.github.io/turkiye-atlasi-81/  
 **Kaynak kod:** https://github.com/burakbilge4444/turkiye-atlasi-81
 
 Uzaydan Türkiye'ye inip 81 ilin her birini meşhur lezzeti ve simge yapısıyla keşfettiren interaktif bir harita.
