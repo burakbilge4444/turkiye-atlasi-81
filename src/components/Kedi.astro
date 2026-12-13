@@ -9,31 +9,38 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 /* Pamuk: bir gözü mavi, bir gözü kehribar Van kedisi. Boynunda 81 plakalı kırmızı fular. */
 const kedi = `
 <svg class="kedi-svg" viewBox="0 0 120 112" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="k-hacim" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f6f1e6"/><stop offset="1" stop-color="#c9c0ae"/></radialGradient>
+    <radialGradient id="k-govde" cx="0.4" cy="0.25" r="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#efe8da"/><stop offset="1" stop-color="#b9af9b"/></radialGradient>
+    <radialGradient id="k-fular" cx="0.4" cy="0.2" r="0.9"><stop offset="0" stop-color="#e5543c"/><stop offset="1" stop-color="#8e2414"/></radialGradient>
+    <radialGradient id="k-golge" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse class="k-yer" cx="60" cy="110" rx="42" ry="6" fill="url(#k-golge)"/>
   <path class="k-kuyruk" d="M88 96c14 2 24-6 24-18 0-8-5-13-10-14" fill="none" stroke="#16130e" stroke-width="9" stroke-linecap="round"/>
   <path class="k-kuyruk" d="M88 96c14 2 24-6 24-18 0-8-5-13-10-14" fill="none" stroke="#fbf8f1" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="60" cy="92" rx="33" ry="19" fill="#fbf8f1" stroke="#16130e" stroke-width="2.4"/>
+  <ellipse cx="60" cy="92" rx="33" ry="19" fill="url(#k-govde) #fbf8f1" stroke="#16130e" stroke-width="2.4"/>
   <g class="k-bas">
-    <path class="k-kulak-sol" d="M29 44 33 11 55 30Z" fill="#fbf8f1" stroke="#16130e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path class="k-kulak-sol" d="M29 44 33 11 55 30Z" fill="url(#k-hacim) #fbf8f1" stroke="#16130e" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M34 36 36 19 47 29Z" fill="#f2a7a0"/>
-    <path class="k-kulak-sag" d="M91 44 87 11 65 30Z" fill="#fbf8f1" stroke="#16130e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path class="k-kulak-sag" d="M91 44 87 11 65 30Z" fill="url(#k-hacim) #fbf8f1" stroke="#16130e" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M86 36 84 19 73 29Z" fill="#f2a7a0"/>
-    <ellipse cx="60" cy="54" rx="35" ry="28" fill="#fbf8f1" stroke="#16130e" stroke-width="2.4"/>
+    <ellipse cx="60" cy="54" rx="35" ry="28" fill="url(#k-hacim) #fbf8f1" stroke="#16130e" stroke-width="2.4"/>
     <path d="M52 28c3 4 13 4 16 0" fill="none" stroke="#e7dfcf" stroke-width="3" stroke-linecap="round"/>
     <circle cx="36" cy="64" r="5.5" fill="#f2a7a0" opacity=".55"/>
     <circle cx="84" cy="64" r="5.5" fill="#f2a7a0" opacity=".55"/>
     <g class="k-gozler">
-      <g class="k-goz"><ellipse cx="46" cy="53" rx="6" ry="7" fill="#2f6fd6" stroke="#16130e" stroke-width="2"/><circle cx="46" cy="54" r="2.6" fill="#16130e"/><circle cx="48" cy="50.5" r="1.7" fill="#fff"/></g>
-      <g class="k-goz"><ellipse cx="74" cy="53" rx="6" ry="7" fill="#e6a51f" stroke="#16130e" stroke-width="2"/><circle cx="74" cy="54" r="2.6" fill="#16130e"/><circle cx="76" cy="50.5" r="1.7" fill="#fff"/></g>
+      <g class="k-goz"><ellipse cx="46" cy="53" rx="6" ry="7" fill="#2f6fd6" stroke="#16130e" stroke-width="2"/><circle cx="46" cy="54" r="2.6" fill="#16130e"/><circle cx="48" cy="50.5" r="1.7" fill="#fff"/><circle cx="44.3" cy="56.5" r="0.8" fill="#fff" opacity=".8"/></g>
+      <g class="k-goz"><ellipse cx="74" cy="53" rx="6" ry="7" fill="#e6a51f" stroke="#16130e" stroke-width="2"/><circle cx="74" cy="54" r="2.6" fill="#16130e"/><circle cx="76" cy="50.5" r="1.7" fill="#fff"/><circle cx="72.3" cy="56.5" r="0.8" fill="#fff" opacity=".8"/></g>
     </g>
     <path d="M57 63h6l-3 3.4Z" fill="#e57f86" stroke="#16130e" stroke-width="1.4" stroke-linejoin="round"/>
     <path class="k-agiz" d="M60 66.5c0 3-2 4.5-4.5 4.5M60 66.5c0 3 2 4.5 4.5 4.5" fill="none" stroke="#16130e" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M24 60l14 2M23 67l15-1M96 60l-14 2M97 67l-15-1" stroke="#16130e" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
   </g>
-  <path d="M33 78c8 6 46 6 54 0l-2 8c-10 5-40 5-50 0Z" fill="#c13b26" stroke="#16130e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M33 78c8 6 46 6 54 0l-2 8c-10 5-40 5-50 0Z" fill="url(#k-fular) #c13b26" stroke="#16130e" stroke-width="2" stroke-linejoin="round"/>
   <circle cx="60" cy="88" r="7.5" fill="#ece5d4" stroke="#16130e" stroke-width="1.8"/>
   <text x="60" y="90.8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="7.5" fill="#c13b26">81</text>
-  <ellipse cx="44" cy="106" rx="9" ry="5.5" fill="#fbf8f1" stroke="#16130e" stroke-width="2.2"/>
-  <ellipse cx="76" cy="106" rx="9" ry="5.5" fill="#fbf8f1" stroke="#16130e" stroke-width="2.2"/>
+  <ellipse cx="44" cy="106" rx="9" ry="5.5" fill="url(#k-govde) #fbf8f1" stroke="#16130e" stroke-width="2.2"/>
+  <ellipse cx="76" cy="106" rx="9" ry="5.5" fill="url(#k-govde) #fbf8f1" stroke="#16130e" stroke-width="2.2"/>
 </svg>`;
 ---
 <div class="kedi" data-dil={dil} data-base={base}>
@@ -44,7 +51,7 @@ const kedi = `
 
   <section class="kedi-panel" role="dialog" aria-modal="false" aria-labelledby="kedi-ad" hidden>
     <header class="kedi-ust">
-      <span class="kedi-avatar"><Fragment set:html={kedi} /></span>
+      <span class="kedi-avatar"><Fragment set:html={kedi.replaceAll("#k-", "#ka-").replaceAll('id="k-', 'id="ka-')} /></span>
       <div>
         <p id="kedi-ad" class="kedi-ad">Pamuk</p>
         <p class="kunye">{en ? "Van cat · travel guide" : "Van kedisi · gezi rehberi"}</p>
@@ -88,9 +95,18 @@ const kedi = `
   .kedi-dugme {
     position: relative; display: block; width: 128px; height: 120px; padding: 0; border: 0; background: none; cursor: pointer;
     filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.28)); transition: transform 0.35s var(--ease-cikis);
-    transform-origin: 50% 100%;
+    transform-origin: 50% 100%; --rx: 0deg; --ry: 0deg; --gx: 0px; --gy: 0px;
+    transform: perspective(420px) rotateX(var(--rx)) rotateY(var(--ry));
   }
-  .kedi-dugme:hover { transform: translateY(-4px) rotate(-3deg); }
+  .kedi-dugme:hover { transform: perspective(420px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.05); }
+  /* 3B his: baş gövdeden önde durur ve imlece döner, gözler bakar, kedi hafifçe süzülür */
+  .kedi-svg { animation: k-suzul 3.6s ease-in-out infinite; }
+  .kedi-svg .k-bas { translate: calc(var(--gx) * 0.6) calc(var(--gy) * 0.4); }
+  .kedi-svg .k-gozler { translate: var(--gx) var(--gy); }
+  .kedi-svg .k-yer { animation: k-yer 3.6s ease-in-out infinite; transform-origin: center; }
+  @keyframes k-suzul { 50% { transform: translateY(-3px); } }
+  @keyframes k-yer { 50% { transform: scaleX(0.88); opacity: 0.75; } }
+  @media (prefers-reduced-motion: reduce) { .kedi-svg, .kedi-svg .k-yer { animation: none; } }
   .kedi-dugme:focus-visible { outline: 2px solid var(--damga); outline-offset: 4px; }
   .kedi-svg { width: 100%; height: 100%; overflow: visible; }
   .kedi-svg * { transform-box: fill-box; }

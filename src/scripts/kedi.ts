@@ -190,6 +190,24 @@ function bagla(kok: HTMLElement) {
   const balon = kok.querySelector<HTMLElement>(".kedi-balon")!;
   let ilkAcilis = true;
 
+  // 3B his: Pamuk imlece doğru eğilir, başı ve gözleri imleci izler (dokunmatikte ve azaltılmış harekette kapalı)
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    let kare = 0;
+    addEventListener("pointermove", e => {
+      if (kare) return;
+      kare = requestAnimationFrame(() => {
+        kare = 0;
+        const r = dugme.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 500));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400));
+        dugme.style.setProperty("--ry", `${dx * 22}deg`);
+        dugme.style.setProperty("--rx", `${-dy * 14}deg`);
+        dugme.style.setProperty("--gx", `${dx * 3}px`);
+        dugme.style.setProperty("--gy", `${dy * 2.4}px`);
+      });
+    }, { passive: true });
+  }
+
   const ekle = (html: string, kim: "kedi" | "kullanici") => {
     const d = document.createElement("div");
     d.className = `k-mesaj k-${kim}`;
