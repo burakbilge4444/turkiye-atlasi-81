@@ -23,6 +23,8 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
     <a href="#icerik" class="logo"><b>81</b> {t.siteAd}</a>
     <Sekmeler dil={dil} aktif="harita" />
     <div class="ust-sag">
+      <button type="button" class="muzik-dugme" data-atlas-music data-atlas-audio={u("/audio/atlas-intro.mp3")}
+        aria-label={dil === "tr" ? "Müzikle keşfet" : "Explore with music"}>♪ <span>{dil === "tr" ? "Müzikle keşfet" : "Music"}</span></button>
       <BeniGezdir dil={dil} />
       <Pasaport dil={dil} />
       <DilDugme dil={dil} yol="/" />
@@ -81,6 +83,9 @@ const bAd = (b: string) => (dil === "en" ? bolgeEn[b] : b);
   .logo { font: 600 0.8rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
   .logo b { font: 800 1.5rem/1 var(--f-baslik); font-stretch: 70%; }
   .ust-sag { display: flex; align-items: center; gap: 10px; }
+  .muzik-dugme { white-space: nowrap; padding: 5px 9px; background: none; color: inherit; border: 1px solid currentColor; font: 600 0.72rem var(--f-veri); text-transform: uppercase; cursor: pointer; }
+  .muzik-dugme:hover { background: var(--damga); border-color: var(--damga); color: #fff; }
+  @media (max-width: 760px) { .muzik-dugme span { display: none; } }
   .ust :global(.sekmeler) { position: absolute; left: 50%; translate: -50% 0; }
   /* Dünya sahnesinde sekmeler ve düğmeler sakin, harita açılınca belirgin */
   :global(html.dunya-aktif) .ust :global(.sekmeler) { opacity: 0.85; }

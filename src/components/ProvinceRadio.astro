@@ -1,0 +1,59 @@
+---
+import { provinceRadio } from "../data/province-radio";
+
+interface Props { plate: string; locale?: "tr" | "en" }
+const { plate, locale = "tr" } = Astro.props;
+const entry = provinceRadio[plate];
+const tr = locale === "tr";
+---
+{entry && entry.stations.length > 0 && (
+  <section class="province-radio" aria-labelledby="province-radio-title">
+    <p class="kunye">§ &nbsp; {tr ? "Yerel frekans" : "Local frequency"}</p>
+    <h2 id="province-radio-title">
+      {entry.ranking
+        ? (tr ? "En çok dinlenen radyolar" : "Most listened-to stations")
+        : (tr ? "Yerel radyolar" : "Local radio")}
+    </h2>
+    {entry.ranking && (
+      <p class="pr-olcum">
+        {entry.ranking.metric[locale]} · {entry.ranking.period} ·
+        <a href={entry.ranking.source}>{tr ? "Ölçüm kaynağı" : "Audience report"}</a>
+      </p>
+    )}
+    <ul>
+      {entry.stations.map((station, i) => (
+        <li>
+          <span class="pr-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <strong>{station.name}</strong>
+          {station.stream && <button type="button" data-atlas-audio={station.stream}
+            data-atlas-name={station.name} data-atlas-site={station.website}
+            aria-label={tr ? `${station.name} canlı yayınını dinle` : `Listen live to ${station.name}`}>
+            {tr ? "Canlı dinle" : "Listen live"}
+          </button>}
+          <a href={station.website} target="_blank" rel="noopener noreferrer">
+            {tr ? "Resmî yayın sayfası ↗" : "Official station page ↗"}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .province-radio { padding: 10px 0 110px; }
+  .province-radio h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-stretch: 66%; margin: 10px 0 18px; }
+  .pr-olcum { font: 400 0.85rem var(--f-veri); opacity: 0.8; }
+  .province-radio ul { list-style: none; padding: 0; margin: 0; border-top: 2px solid currentColor; }
+  .province-radio li {
+    display: flex; flex-wrap: wrap; column-gap: 1.2rem; row-gap: 4px; align-items: center;
+    padding: 0.7rem 0; border-bottom: 1px solid rgb(236 229 212 / 0.18);
+  }
+  .pr-no { font: 500 0.85rem var(--f-veri); color: var(--damga); }
+  .province-radio strong { font: 800 clamp(1.4rem, 2.6vw, 2rem)/1 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; flex: 1 1 200px; }
+  .province-radio li a { display: inline-flex; align-items: center; min-height: 44px; font: 600 0.75rem var(--f-veri); text-transform: uppercase; color: inherit; }
+  .province-radio li a:hover { color: var(--damga); }
+  .province-radio button {
+    min-height: 44px; padding: 0 16px; font: 600 0.75rem var(--f-veri); text-transform: uppercase; cursor: pointer;
+    background: var(--damga); color: #fff; border: 0;
+  }
+</style>

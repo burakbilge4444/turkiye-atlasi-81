@@ -3,8 +3,10 @@
 // Kullanım: node scripts/gorseller.mjs [plaka...]      (plaka verilmezse hepsi; inmiş olanları atlar)
 //           node scripts/gorseller.mjs --zorla 34       (seçilenleri yeniden indirir)
 //           node scripts/gorseller.mjs --dosya 34 yapi "Hagia Sophia Mars 2013.jpg"   (elle görsel seç)
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs";
+
 import sharp from "sharp";
+sharp.cache(false);
 
 const UA = { "User-Agent": "81-il-hackathon/1.0 (student front-end project)" };
 const icerik = JSON.parse(readFileSync("src/data/icerik.json", "utf8"));
@@ -36,13 +38,13 @@ const getJson = async url => { const r = await getir(url); return r.ok ? r.json(
 const temizle = html => (html || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const bitmap = name => /\.(jpe?g|png|webp|tiff?)$/i.test(name);
 
-async function commonsBilgi(dosya) {
-  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&titles=${encodeURIComponent("File:" + dosya)}`;
+async function commonsBilgi(dosya, genislik = 1280) {
+  const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=${genislik}&titles=${encodeURIComponent("File:" + dosya)}`;
   const page = Object.values((await getJson(u)).query?.pages || {})[0];
   const ii = page?.imageinfo?.[0];
   if (!ii) return null;
   const m = ii.extmetadata || {};
-  return { dosya, url: ii.thumburl || ii.url, sayfa: ii.descriptionurl,
+  return { dosya, url: ii.thumburl || ii.url, en: ii.width, boy: ii.height, sayfa: ii.descriptionurl,
     yazar: temizle(m.Artist?.value).slice(0, 120) || "Bilinmiyor", lisans: temizle(m.LicenseShortName?.value) || "?" };
 }
 
@@ -83,7 +85,7 @@ async function isle(il, tur, elleDosya) {
   const bilgi = await commonsBilgi(dosya);
   if (!bilgi) throw new Error("commons bilgisi yok: " + dosya);
   await indir(bilgi, `${il.slug}-${tur}`);
-  const { url, ...kaynak } = bilgi;
+  const { url, en, boy, ...kaynak } = bilgi;
   return kaynak;
 }
 
@@ -95,6 +97,31 @@ if (arg[0] === "--dosya") {
   (kayit[plaka] ??= {})[tur] = await isle(il, tur, dosya);
   kaydet();
   console.log(`✓ ${plaka} ${il.ad} ${tur}: ${dosya}`);
+  process.exit(0);
+}
+
+// --hd: tüm görselleri büyük boyutta yeniden işler (simge 2048px, lezzet 1600px); aslı küçük olanları listeler
+if (arg[0] === "--hd") {
+  const dusuk = [];
+  const secili = arg.slice(1);
+  for (const il of harita.iller.filter(i => !secili.length || secili.includes(i.plaka))) for (const tur of ["yapi", "lezzet"]) {
+    const k = kayit[il.plaka]?.[tur];
+    if (!k?.dosya) continue;
+    try {
+      const hedefEn = tur === "yapi" ? 2048 : 1600;
+      const b = await commonsBilgi(k.dosya, hedefEn);
+      if (!b) { console.log(`✗ ${il.plaka} ${tur}: bilgi yok`); continue; }
+      const buf = Buffer.from(await (await getir(b.url)).arrayBuffer());
+      const ad = `${il.slug}-${tur}`;
+      await sharp(buf).rotate().resize({ width: hedefEn, withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/img/${ad}.tmp.webp`);
+      await sharp(buf).rotate().resize({ width: 640 }).webp({ quality: 74 }).toFile(`public/img/${ad}-k.tmp.webp`);
+      renameSync(`public/img/${ad}.tmp.webp`, `public/img/${ad}.webp`);
+      renameSync(`public/img/${ad}-k.tmp.webp`, `public/img/${ad}-k.webp`);
+      if (b.en < 1400) dusuk.push(`${il.plaka}|${tur}|${b.en}x${b.boy}`);
+      console.log(`✓ ${il.plaka} ${tur} ${b.en}x${b.boy}`);
+    } catch (e) { console.log(`✗ ${il.plaka} ${tur}: ${e.message}`); }
+  }
+  console.log("DUSUK " + dusuk.join(" "));
   process.exit(0);
 }
 

@@ -1,5 +1,6 @@
 // Ana harita etkileşimi: il isimleri, hover/dokunma kartı, ile yakınlaşarak geçiş
 import { navigate } from "astro:transitions/client";
+import { prefetch } from "astro:prefetch";
 const KUCUK = new Set(["Kilis", "Yalova", "Bartın", "Düzce", "Karabük", "Kırıkkale", "Osmaniye", "Bayburt", "Batman", "Iğdır", "Ardahan", "Bilecik", "Kocaeli", "Sakarya", "Rize", "Gümüşhane", "Tunceli", "Bingöl", "Amasya", "Kırşehir", "Aksaray", "Niğde", "Nevşehir", "Uşak", "Burdur", "Hatay", "Siirt", "Şırnak", "Giresun", "Ordu", "Zonguldak", "Çankırı", "Kırklareli", "Tekirdağ", "İstanbul", "Elazığ", "Bitlis", "Muş"]);
 const dokunmatik = () => matchMedia("(hover: none), (max-width: 760px)").matches;
 
@@ -30,7 +31,11 @@ export function haritayiBaslat() {
   }
 
   // Görselleri önceden ısıt: hover anında boş kart görünmesin
-  const isit = (il: SVGAElement) => { new Image().src = il.dataset.img!; new Image().src = il.dataset.limg!; };
+  // Üzerine gelinen ilin sayfası ve büyük fotoğrafı da önceden yüklenir: tıklayınca bekleme olmaz
+  const isit = (il: SVGAElement) => {
+    new Image().src = il.dataset.img!; new Image().src = il.dataset.limg!;
+    if (!dokunmatik()) { new Image().src = il.dataset.hero!; prefetch(il.getAttribute("href")!, { ignoreSlowConnection: true }); }
+  };
 
   let aktif: SVGAElement | null = null;
   function goster(il: SVGAElement, x?: number, y?: number) {
@@ -90,6 +95,16 @@ export function haritayiBaslat() {
    * içi kendi fotoğrafıyla dolar, diğer iller söner; sonra il sayfası açılır ve fotoğraf tam ekrana yayılır.
    */
   let gidiyor = false;
+  const resimHazir = (src: string) => new Promise<void>(ok => {
+    const i = new Image(); i.onload = i.onerror = () => ok(); i.src = src;
+    if (i.complete) ok();
+    setTimeout(ok, 2500);                       // ağ yavaşsa sonsuza dek bekleme
+  });
+
+  // Animasyon bitmezse (ör. sekme arka planda) geçiş takılmasın
+  const bitince = (a: Animation, ms: number) =>
+    Promise.race([a.finished.catch(() => {}), new Promise(ok => setTimeout(ok, ms + 250))]);
+
   async function yaklas(il: SVGAElement) {
     const href = il.getAttribute("href")!;
     sessionStorage.setItem("son-il", il.dataset.slug!);
@@ -97,6 +112,10 @@ export function haritayiBaslat() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
     gidiyor = true;
     gizle();
+    prefetch(href, { ignoreSlowConnection: true });
+    const hazir = resimHazir(il.dataset.hero!);
+
+    // 1) Kamera ile iner: il ekranın ortasına gelir, içi fotoğrafıyla dolar, diğerleri söner
     svg.querySelector("#il-foto image")!.setAttribute("href", il.dataset.img!);
     const r = il.getBoundingClientRect(), s0 = svg.getBoundingClientRect();
     const s = Math.min((innerWidth * 0.5) / r.width, (innerHeight * 0.55) / r.height, 16);
@@ -107,12 +126,30 @@ export function haritayiBaslat() {
     svg.classList.add("yakinlas");
     document.body.classList.add("yakinlasiyor");
     svg.style.transformOrigin = "0 0";
-    const anim = svg.animate(
+    const iniş = svg.animate(
       [{ transform: "translate(0px, 0px) scale(1)" }, { transform: `translate(${tx}px, ${ty}px) scale(${s})` }],
-      { duration: 1150, easing: "cubic-bezier(.7, 0, .2, 1)", fill: "forwards" },
+      { duration: 1300, easing: "cubic-bezier(.76, 0, .24, 1)", fill: "forwards" },
     );
-    await anim.finished.catch(() => {});
+
+    // 2) İnişin son kısmında fotoğraf ilin ortasından dairesel bir perdeyle ekrana yayılır
+    await new Promise(ok => setTimeout(ok, 820));
+    await hazir;
+    const perde = document.createElement("div");
+    perde.className = "gecis-perde";
+    perde.innerHTML = `<div><img alt="" src="${il.dataset.hero}"></div>`;
+    document.body.append(perde);
+    const R = Math.hypot(Math.max(innerWidth - innerWidth / 2, innerWidth / 2), Math.max(innerHeight / 2, innerHeight - innerHeight / 2)) + 40;
+    const r0 = Math.min(r.width, r.height) * s * 0.35;
+    perde.animate(
+      [{ clipPath: `circle(${r0}px at 50% 50%)`, opacity: 0.6 }, { clipPath: `circle(${R}px at 50% 50%)`, opacity: 1 }],
+      { duration: 620, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "forwards" },
+    );
+    await bitince(perde.getAnimations()[0], 620);
+    await bitince(iniş, 1300);
+
+    // 3) Sayfa değişir: perdedeki görsel il sayfasının kahraman görseline dönüşür (aynı yer, aynı ölçek)
     await navigate(href);
+    perde.remove();
     document.body.classList.remove("yakinlasiyor");
     gidiyor = false;
   }

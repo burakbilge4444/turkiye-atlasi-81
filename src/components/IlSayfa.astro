@@ -4,6 +4,7 @@ import Harita from "./Harita.astro";
 import DilDugme from "./DilDugme.astro";
 import Pasaport from "./Pasaport.astro";
 import BeniGezdir from "./BeniGezdir.astro";
+import ProvinceRadio from "./ProvinceRadio.astro";
 import { iller, ud, u, gorsel, koordinat, buyuk, yerel, ikili, haritaLink, type Il, type Dil } from "../data/iller";
 import { m } from "../i18n";
 
@@ -155,6 +156,11 @@ const rota = [
         </div>
       </div>
     </section>
+
+    <!-- Yerel radyolar (veri olan illerde) -->
+    <div class="kap">
+      <ProvinceRadio plate={il.plaka} locale={dil} />
+    </div>
 
     <!-- 5. Aynı bölgedeki iller: fotoğraflı kartlar -->
     <section class="bolge" aria-labelledby="komsu-baslik">

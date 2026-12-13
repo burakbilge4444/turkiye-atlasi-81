@@ -5,4 +5,6 @@ export default defineConfig({
   base: process.env.BASE || "/",
   trailingSlash: "ignore",
   devToolbar: { enabled: false },
+  // İl sayfaları üzerine gelince önceden yüklenir; haritadan geçişte bekleme olmaz
+  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
 });

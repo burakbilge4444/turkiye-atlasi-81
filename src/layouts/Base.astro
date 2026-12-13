@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import Kedi from "../components/Kedi.astro";
+import AtlasAudio from "../components/AtlasAudio.astro";
 import type { Dil } from "../data/iller";
 import { m } from "../i18n";
 import "../styles/global.css";
@@ -33,6 +34,7 @@ const base = import.meta.env.BASE_URL;
       import { pasaportuGuncelle } from "../scripts/pasaport";
       document.addEventListener("astro:page-load", pasaportuGuncelle);
     </script>
+    <AtlasAudio locale={dil} />
   </body>
 </html>
 

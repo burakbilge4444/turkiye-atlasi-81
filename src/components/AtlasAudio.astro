@@ -1,0 +1,49 @@
+---
+interface Props { locale?: "tr" | "en" }
+const { locale = "tr" } = Astro.props;
+const copy = locale === "tr"
+  ? { panel: "Ses oynatıcı", stop: "Sesi kapat" }
+  : { panel: "Audio player", stop: "Turn sound off" };
+---
+<aside class="atlas-audio" data-atlas-player aria-label={copy.panel} hidden>
+  <span class="aa-dalga" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="atlas-audio-info">
+    <strong data-atlas-title></strong>
+    <span data-atlas-status role="status"></span>
+  </div>
+  <audio id="atlas-audio" controls preload="none" aria-label={copy.panel}
+    transition:persist="atlas-audio" hidden></audio>
+  <a data-atlas-website hidden target="_blank" rel="noopener noreferrer"></a>
+  <button type="button" data-atlas-stop aria-label={copy.stop}>×</button>
+</aside>
+
+<script>
+  import "../scripts/atlas-audio";
+</script>
+
+<style>
+  /* Atlas dilinde küçük oynatıcı: sol altta (sağ alt Pamuk'un) */
+  .atlas-audio:not([hidden]) {
+    position: fixed; z-index: 55; left: 18px; bottom: max(16px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+    max-width: min(440px, calc(100vw - 150px)); padding: 8px 10px 8px 12px;
+    background: #ece5d4; color: #16130e; border: 1.5px solid #16130e; box-shadow: 4px 4px 0 #16130e;
+    animation: aa-gel 0.35s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes aa-gel { from { opacity: 0; transform: translateY(12px); } }
+  .aa-dalga { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+  .aa-dalga i { width: 3px; background: #c13b26; animation: aa-bar 0.9s ease-in-out infinite; }
+  .aa-dalga i:nth-child(2) { animation-delay: 0.15s; } .aa-dalga i:nth-child(3) { animation-delay: 0.3s; } .aa-dalga i:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes aa-bar { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+  .atlas-audio-info { display: grid; line-height: 1.2; }
+  .atlas-audio-info strong { font: 700 0.78rem var(--f-veri); text-transform: uppercase; letter-spacing: 0.03em; }
+  [data-atlas-status] { font: 400 0.72rem var(--f-veri); color: #5d5546; }
+  audio { width: min(220px, 100%); height: 36px; }
+  .atlas-audio a { font: 600 0.72rem var(--f-veri); text-transform: uppercase; color: #c13b26; }
+  .atlas-audio a:not([hidden]) { display: inline-flex; align-items: center; min-height: 36px; }
+  .atlas-audio button { width: 32px; height: 32px; border: 1.5px solid #16130e; background: none; font: 400 1.2rem/1 var(--f-veri); cursor: pointer; color: #16130e; }
+  .atlas-audio button:hover { background: #c13b26; color: #fff; border-color: #c13b26; }
+  :global(body:has(.kart.acik)) .atlas-audio, :global(body.yakinlasiyor) .atlas-audio { opacity: 0; pointer-events: none; }
+  @media (max-width: 600px) { .atlas-audio:not([hidden]) { left: 8px; bottom: 8px; flex-wrap: nowrap; gap: 8px; max-width: calc(100vw - 120px); } .atlas-audio-info { display: none; } audio { width: 120px; } }
+  @media (prefers-reduced-motion: reduce) { .aa-dalga i { animation: none; height: 10px; } }
+</style>

@@ -33,7 +33,7 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
         return (
           <a href={ud(`/il/${il.slug}/`, dil)} class="il" data-slug={il.slug} data-ad={il.ad} data-plaka={il.plaka}
              data-bolge={il.bolge} data-bolge-ad={y.bolge} data-lezzet={il.lezzet} data-yapi={y.yapi} data-konum={koordinat(il.konum, dil)}
-             data-img={gorsel(il, "yapi", true)} data-limg={gorsel(il, "lezzet", true)}
+             data-img={gorsel(il, "yapi", true)} data-limg={gorsel(il, "lezzet", true)} data-hero={gorsel(il, "yapi")}
              aria-label={`${il.plaka} ${il.ad}: ${y.yapi}, ${il.lezzet}`}>
             {il.d.map(d => <path d={d} />)}
           </a>
@@ -103,6 +103,12 @@ const vurguAd = iller.find(i => i.slug === vurgu)?.ad;
   .harita .il.hedef path { fill: url(#il-foto); stroke: #fff4dc; }
   :global(body.yakinlasiyor) :global(.harita-ust), :global(body.yakinlasiyor) :global(.ipucu),
   :global(body.yakinlasiyor) :global(.ust), :global(body.yakinlasiyor) :global(.kedi) { opacity: 0 !important; transition: opacity 0.4s; pointer-events: none; }
+
+  /* Geçiş perdesi: il sayfasının kahraman görseliyle birebir aynı geometri (inset -6% 0, scale 1.14).
+     view-transition-name sayesinde yeni sayfadaki görsele kesintisiz dönüşür. */
+  :global(.gecis-perde) { position: fixed; inset: 0; z-index: 200; overflow: hidden; pointer-events: none; background: #121611; }
+  :global(.gecis-perde > div) { position: absolute; inset: -6% 0; }
+  :global(.gecis-perde img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); view-transition-name: il-hero; }
 
   .mini { --cizgi: 1; --dolgu: 1; }
   .mini .il path { fill: var(--kagit-2); stroke: var(--kagit); stroke-width: 0.6; cursor: default; }
