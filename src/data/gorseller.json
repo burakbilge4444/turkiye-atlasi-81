@@ -41,6 +41,62 @@
    "sayfa": "https://commons.wikimedia.org/wiki/File:00_3411_%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_-_Turkey.jpg",
    "yazar": "W. Bulach",
    "lisans": "CC BY-SA 4.0"
+  },
+  "lezzet": {
+   "dosya": "Abdigör.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Abdig%C3%B6r.jpg",
+   "yazar": "Muhammed Bulut",
+   "lisans": "CC BY 3.0"
+  }
+ },
+ "05": {
+  "yapi": {
+   "dosya": "Kral Kaya Mezarları, Amasya 02.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Kral_Kaya_Mezarlar%C4%B1,_Amasya_02.jpg",
+   "yazar": "Zeynel Cebeci",
+   "lisans": "CC BY-SA 4.0"
+  },
+  "lezzet": {
+   "dosya": "Api-12.JPG",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Api-12.JPG",
+   "yazar": "Alphonse Mas, Le verger, aquarelles, 1865.",
+   "lisans": "Public domain"
+  }
+ },
+ "06": {
+  "yapi": {
+   "dosya": "Anıtkabir, Ankara, Turquía, 2024-10-03, DD 30.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_30.jpg",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0"
+  },
+  "lezzet": {
+   "dosya": "Ankara tava (dill on the rice).jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Ankara_tava_(dill_on_the_rice).jpg",
+   "yazar": "E4024",
+   "lisans": "CC BY-SA 4.0"
+  }
+ },
+ "07": {
+  "yapi": {
+   "dosya": "Aspendos Basilica Antalya Turkey.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Aspendos_Basilica_Antalya_Turkey.jpg",
+   "yazar": "Saffron Blaze",
+   "lisans": "CC BY-SA 3.0"
+  },
+  "lezzet": {
+   "dosya": "20240907 Tahinli Antalya Piyazı.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:20240907_Tahinli_Antalya_Piyaz%C4%B1.jpg",
+   "yazar": "Basak",
+   "lisans": "CC0"
+  }
+ },
+ "08": {
+  "yapi": {
+   "dosya": "Artvin Şavşat Karagöl, yansımalar.jpg",
+   "sayfa": "https://commons.wikimedia.org/wiki/File:Artvin_%C5%9Eav%C5%9Fat_Karag%C3%B6l,_yans%C4%B1malar.jpg",
+   "yazar": "Fatih Ağyar",
+   "lisans": "CC BY-SA 4.0"
   }
  }
 }

@@ -64,7 +64,7 @@ export async function sahneyiBaslat() {
       fragmentShader: `uniform float uOpak; varying vec3 vN; void main(){ float i = pow(0.72 - dot(vN, vec3(0.0,0.0,1.0)), 3.0); gl_FragColor = vec4(0.45,0.65,1.0,1.0) * i * uOpak; }`,
     })
   );
-  scene.add(atmosfer);
+  pivot.add(atmosfer);
 
   // Türkiye işareti: kullanıcının gözünü hedefe yönlendirir
   const isaret = new THREE.Mesh(
@@ -113,9 +113,10 @@ export async function sahneyiBaslat() {
   });
 
   // Haritaya dönüşte (?harita) girişi atla
-  if (location.search.includes("harita") || sessionStorage.getItem("son-il")) {
+  if (location.search.includes("harita")) {
     const hedefY = sahne.offsetTop + sahne.offsetHeight - innerHeight;
-    if (scrollY < hedefY - 10 && location.search.includes("harita")) scrollTo({ top: hedefY, behavior: "instant" as ScrollBehavior });
+    if (scrollY < hedefY - 10) scrollTo({ top: hedefY, behavior: "instant" as ScrollBehavior });
+    hedefP = p = 1;
   }
 
   const baslangicBoylam = -20; // açılışta Avrupa/Afrika görünür
@@ -136,6 +137,9 @@ export async function sahneyiBaslat() {
     const boylam = serbest + ((TR_BOYLAM - serbest) * inis);
     dunya.rotation.y = -rad(boylam + 90);
     pivot.rotation.x = rad(14 + (TR_ENLEM - 14) * inis);
+    // Masaüstünde küre başta sağda durur (başlık solda okunur), inerken ortaya kayar
+    pivot.position.x = (camera.aspect > 1.1 ? 0.95 : 0) * (1 - inis);
+    pivot.position.y = (camera.aspect > 1.1 ? 0 : 0.45) * (1 - inis);
     camera.position.set(0, 0, 4.4 + (bitisZ - 4.4) * inis);
     camera.lookAt(0, 0, 0);
 

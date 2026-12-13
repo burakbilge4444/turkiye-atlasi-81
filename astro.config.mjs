@@ -4,4 +4,5 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   base: process.env.BASE || "/",
   trailingSlash: "ignore",
+  devToolbar: { enabled: false },
 });
