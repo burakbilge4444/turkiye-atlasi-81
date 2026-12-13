@@ -11,7 +11,8 @@ Bir harita normalde bilgi verir; biz haritayı bir **kapıya** çevirdik. 81 il,
 (simge yapısı ve lezzeti) belirir, tıklayınca o fotoğraf büyüyerek seni ilin sayfasına taşır.
 
 ## Öne çıkanlar
-- **Uzaydan iniş:** Kaydırdıkça 3D dünya döner, Türkiye öne gelir, kamera yaklaşır ve küre düz haritaya dönüşür.
+- **Uzaydan iniş:** Kaydırdıkça 3D dünya döner, Türkiye öne gelir, kamera yaklaşır. Yaklaştıkça Türkiye üzerinde Sentinel-2 uydu görüntüsü belirir.
+- **Pürüzsüz geçiş:** SVG harita her karede küredeki Türkiye'nin ekran izdüşümüne kilitlenir; il sınırları uydu görüntüsünün üstüne çizilir, küre solarken iller renklenir, sonra harita son yerine oturur.
 - **81 il etkileşimli harita:** Hover'da il vurgulanır, fotoğraflı kart açılır (simge yapı + meşhur lezzet).
 - **Büyüyerek geçiş:** Karttaki fotoğraf, il sayfasının kahraman görseline dönüşür (View Transitions API).
 - **81 il sayfası:** Tanıtım, mini konum haritası, lezzet bölümü, bölgedeki diğer iller, önceki/sonraki il.
@@ -52,4 +53,5 @@ npm run build    # dist/
 ## Kaynaklar
 - Harita: [dnomak/svg-turkiye-haritasi](https://github.com/dnomak/svg-turkiye-haritasi) (MIT)
 - Fotoğraflar: Wikimedia Commons, özgür lisanslar. Tam liste sitedeki **Kaynakça** sayfasında.
-- Dünya dokusu: three.js örnek dokuları (NASA kaynaklı)
+- Dünya dokusu: [Solar System Scope](https://www.solarsystemscope.com/textures/) 8K (CC BY 4.0)
+- Türkiye uydu yaması: [Sentinel-2 cloudless – s2maps.eu](https://s2maps.eu) by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0). `scripts/dunya-hd.mjs` karoları birleştirip küre dokusuyla aynı izdüşüme çevirir.
