@@ -11,18 +11,24 @@ const t = m(dil);
 const y = yerel(il, dil);
 const komsular = iller.filter(i => i.bolge === il.bolge && i.slug !== il.slug);
 const ky = il.kaynak.yapi, kl = il.kaynak.lezzet;
-const [ilkHarf, ...kalan] = y.tanitim;
 const yol = `/il/${il.slug}/`;
 const ikiliTr = (s: string) => ikili(s, "tr");
+const kelimeler = y.tanitim.split(" ");
+// Polaroid yığını: ilin kendi iki fotoğrafı + bölgeden iki komşu
+const polaroidler = [
+  { src: gorsel(il, "yapi", true), yazi: y.yapi },
+  { src: gorsel(il, "lezzet", true), yazi: il.lezzet },
+  ...komsular.slice(0, 2).map(k => ({ src: gorsel(k, "yapi", true), yazi: `${k.ad} · ${yerel(k, dil).yapi}` })),
+];
 const rota = [
-  { saat: "09:00", ad: t.sabah, yer: y.git[0], ara: y.gitTr[0] },
-  { saat: "12:30", ad: t.ogle, yer: t.ogleMetin(il.lezzet, y.ye), ara: `${t.lokantaAra} ${y.ye}` },
+  { saat: "09:00", ad: t.sabah, yer: y.git[0], ara: y.gitTr[0], img: gorsel(il, "yapi", true) },
+  { saat: "12:30", ad: t.ogle, yer: t.ogleMetin(il.lezzet, y.ye), ara: `${t.lokantaAra} ${y.ye}`, img: gorsel(il, "lezzet", true) },
   { saat: "14:30", ad: t.ogleden, yer: y.git[1], ara: y.gitTr[1] },
   { saat: "18:30", ad: t.aksam, yer: y.git[2], ara: y.gitTr[2] },
 ];
 ---
-<Base baslik={`${il.ad} · ${y.yapi} & ${il.lezzet} | 81 ${t.siteAd}`} aciklama={y.tanitim} dil={dil} il={il.slug}>
-  <header class="ust kap">
+<Base baslik={`${il.ad} · ${y.yapi} & ${il.lezzet} | 81 ${t.siteAd}`} aciklama={y.tanitim} dil={dil} il={il.slug} koyu>
+  <header class="ust">
     <a href={ud("/?harita", dil)} class="geri kunye">{t.haritayaDon}</a>
     <nav class="kunye yol" aria-label={t.konum}>{t.atlas} / {y.bolge} / <b>{il.plaka} {buyuk(il.ad)}</b></nav>
     <div class="ust-sag">
@@ -32,66 +38,105 @@ const rota = [
   </header>
 
   <main id="icerik">
-    <section class="levha kap">
-      <div class="baslik-blok">
-        <p class="plaka-dev" aria-hidden="true">{il.plaka}</p>
-        <h1>{il.ad}</h1>
-        <p class="kunye konum">{koordinat(il.konum, dil)} &nbsp;·&nbsp; {y.bolge} {t.bolgesi}</p>
+    <!-- Sayfa boyunca kıvrılan gezi rotası: kaydırdıkça çizilir, işaretçi üstünde ilerler -->
+    <svg class="iz" aria-hidden="true"><path class="iz-yol" /><path class="iz-dolu" /><g class="iz-isaret"><circle r="15" /><circle r="5" /></g></svg>
+    <!-- 1. Kahraman: tam ekran gerçek fotoğraf -->
+    <section class="kahraman">
+      <div class="k-gorsel">
+        <img src={gorsel(il, "yapi")} srcset={`${gorsel(il, "yapi", true)} 640w, ${gorsel(il, "yapi")} 1280w`} sizes="100vw"
+             alt={`${y.yapi}, ${il.ad}`} transition:name="il-hero" fetchpriority="high" />
       </div>
-
-      <figure class="sekil">
-        <div class="sekil-cerceve">
-          <img class="kahraman-img" src={gorsel(il, "yapi")} srcset={`${gorsel(il, "yapi", true)} 640w, ${gorsel(il, "yapi")} 1280w`}
-               sizes="(max-width: 860px) 92vw, 58vw" alt={`${y.yapi}, ${il.ad}`} transition:name="il-hero" fetchpriority="high" />
-        </div>
-        <figcaption class="kunye">
-          <span><b>{t.sekil} 1</b> — {y.yapi}</span>
-          {ky && <a href={ky.sayfa} target="_blank" rel="noopener">{ky.yazar} · {ky.lisans}</a>}
-        </figcaption>
-        <div class="damga il-damga" aria-label={`${il.ad} ${t.damgalandi}`} hidden>
-          <span>Türkiye · № {il.plaka}</span>
-          <b>{buyuk(il.ad)}</b>
-          <span class="damga-tarih"></span>
-        </div>
-      </figure>
+      <div class="k-karartma" aria-hidden="true"></div>
+      <span class="plaka-dev" aria-hidden="true">{il.plaka}</span>
+      <div class="k-metin">
+        <p class="kunye k-ust">№ {il.plaka} &nbsp;·&nbsp; {y.bolge} {t.bolgesi} &nbsp;·&nbsp; {koordinat(il.konum, dil)}</p>
+        <h1 aria-label={il.ad} style={`--n:${il.ad.length}`}>{[...il.ad].map((h, i) => <span aria-hidden="true" style={`--i:${i}`}>{h}</span>)}</h1>
+        <p class="k-alt"><span>{y.yapi}</span><i>·</i><span>{il.lezzet}</span></p>
+      </div>
+      <p class="kunye k-kaynak">{t.sekil} 1 — {y.yapi}{ky && <> · <a href={ky.sayfa} target="_blank" rel="noopener">{ky.yazar}, {ky.lisans}</a></>}</p>
+      <p class="kunye k-kaydir" aria-hidden="true">{t.kaydir}</p>
+      <div class="damga il-damga" aria-label={`${il.ad} ${t.damgalandi}`} hidden>
+        <span>Türkiye · № {il.plaka}</span>
+        <b>{buyuk(il.ad)}</b>
+        <span class="damga-tarih"></span>
+      </div>
     </section>
 
-    <section class="metin kap">
-      <div class="yazi belir">
+    <!-- 2. Tanıtım: kelime kelime koyulaşan metin + künye -->
+    <section class="tanit kap">
+      <div class="tanit-metin">
         <p class="kunye">§ 1 &nbsp; {t.tanitim}</p>
-        <p class="giris"><span class="bas-harf">{ilkHarf}</span>{kalan.join("")}</p>
+        <p class="okunan">{kelimeler.map(k => <span class="kel">{k} </span>)}</p>
       </div>
-      <aside class="kunye-tablo belir" aria-label={t.kunye}>
+      <div class="polaroidler" aria-hidden="true">
+        {polaroidler.map((p, i) => (
+          <figure class="polaroid" style={`--i:${i}`}><img src={p.src} alt="" loading="lazy" /><figcaption>{p.yazi}</figcaption></figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- Künye: eş yükselti çizgili kart -->
+    <section class="kunye-blok kap" aria-label={t.kunye}>
+      <div class="topo">
+        <svg class="topo-cizgi" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => <ellipse cx={200 + Math.sin(i * 1.7 + il.konum[1]) * 30} cy={250 + Math.cos(i * 1.3 + il.konum[0]) * 24} rx={30 + i * 22} ry={22 + i * 17} transform={`rotate(${(il.konum[1] * 7) % 40 - 20 + i * 2} 200 260)`} />)}
+        </svg>
+        <p class="topo-plaka">{il.plaka}</p>
+        <p class="topo-ad">{il.ad}</p>
+        <p class="kunye topo-konum">{koordinat(il.konum, dil)}</p>
+      </div>
+      <div class="kunye-tablo">
         <p class="kunye">{t.kunye}</p>
         <dl>
-          <div><dt class="kunye">{t.plaka}</dt><dd>{il.plaka}</dd></div>
-          <div><dt class="kunye">{t.bolge}</dt><dd>{y.bolge}</dd></div>
-          <div><dt class="kunye">{t.konum}</dt><dd>{koordinat(il.konum, dil)}</dd></div>
-          <div><dt class="kunye">{t.simge}</dt><dd>{y.yapi}</dd></div>
-          <div><dt class="kunye">{t.sofra}</dt><dd>{il.lezzet}{y.lezzetAc && <small> — {y.lezzetAc}</small>}</dd></div>
+          <div><dt class="kunye"><span class="ikon">◎</span>{t.bolge}</dt><dd>{y.bolge}</dd></div>
+          <div><dt class="kunye"><span class="ikon">⌖</span>{t.konum}</dt><dd>{koordinat(il.konum, dil)}</dd></div>
+          <div><dt class="kunye"><span class="ikon">▲</span>{t.simge}</dt><dd>{y.yapi}</dd></div>
+          <div><dt class="kunye"><span class="ikon">◐</span>{t.sofra}</dt><dd>{il.lezzet}</dd></div>
+          <div><dt class="kunye"><span class="ikon">⌂</span>{t.kal}</dt><dd>{y.kal}</dd></div>
         </dl>
-        <figure class="mini-harita">
-          <Harita mini vurgu={il.slug} dil={dil} />
-        </figure>
-      </aside>
+        <figure class="mini-harita"><Harita mini vurgu={il.slug} dil={dil} /></figure>
+      </div>
     </section>
 
-    <section class="rota kap belir" aria-labelledby="rota-baslik">
-      <p class="kunye">§ 2 &nbsp; {t.rota}</p>
-      <div class="rota-ust">
-        <h2 id="rota-baslik">{t.rotaBaslik(il.ad)}</h2>
-        <p>{t.rotaNot}</p>
+    <!-- 3. Sofra: perde gibi açılan fotoğraf -->
+    <section class="sofra" aria-labelledby="sofra-baslik">
+      <figure class="sofra-foto">
+        <img src={gorsel(il, "lezzet")} srcset={`${gorsel(il, "lezzet", true)} 640w, ${gorsel(il, "lezzet")} 1280w`}
+             sizes="(max-width: 860px) 100vw, 58vw" alt={il.lezzet} loading="lazy" />
+        <figcaption class="kunye">{t.sekil} 2 — {il.lezzet}{kl && <> · <a href={kl.sayfa} target="_blank" rel="noopener">{kl.yazar}, {kl.lisans}</a></>}</figcaption>
+      </figure>
+      <div class="sofra-metin">
+        <p class="kunye">§ 2 &nbsp; {t.sofra}</p>
+        <h2 id="sofra-baslik">{il.lezzet}</h2>
+        {y.lezzetAc && <p class="lezzet-ac">{y.lezzetAc}</p>}
+        <p>{t.sofraMetin(il.ad)}</p>
+        <a class="sofra-git kunye" href={haritaLink(`${il.lezzet} ${ikiliTr(il.seyahat.ye)}`, il)} target="_blank" rel="noopener">{t.lokantalar}</a>
       </div>
-      <ol class="cizelge">
-        {rota.map((r, i) => (
-          <li style={`--i:${i}`}>
-            <span class="saat">{r.saat}</span>
-            <span class="kunye an">{r.ad}</span>
-            <span class="yer">{r.yer}</span>
-            <a class="kunye git" href={haritaLink(r.ara, il)} target="_blank" rel="noopener">{t.yolTarifi}</a>
+    </section>
+
+    <!-- 4. Bir günlük rota: kaydırdıkça çizilen zaman çizgisi -->
+    <section class="rota kap" aria-labelledby="rota-baslik">
+      <div class="rota-ust">
+        <p class="kunye">§ 3 &nbsp; {t.rota}</p>
+        <h2 id="rota-baslik">{t.rotaBaslik(il.ad)}</h2>
+        <p class="rota-not">{t.rotaNot}</p>
+      </div>
+      <div class="cizelge">
+        <span class="cizgi" aria-hidden="true"><i></i></span>
+        <ol class="duraklar">
+        {rota.map(r => (
+          <li class="durak">
+            <span class="nokta" aria-hidden="true"></span>
+            <div class="durak-metin">
+              <p class="saat">{r.saat} <span class="kunye">{r.ad}</span></p>
+              <p class="yer">{r.yer}</p>
+              <a class="kunye git" href={haritaLink(r.ara, il)} target="_blank" rel="noopener">{t.yolTarifi}</a>
+            </div>
+            {r.img && <img class="durak-img" src={r.img} alt="" loading="lazy" />}
           </li>
         ))}
-      </ol>
+        </ol>
+      </div>
       <div class="rota-kutular">
         <div class="kutu">
           <p class="kunye">{t.kal}</p>
@@ -108,164 +153,239 @@ const rota = [
       </div>
     </section>
 
-    <section class="sofra kap belir" aria-labelledby="sofra-baslik">
-      <p class="kunye">§ 3 &nbsp; {t.sofra}</p>
-      <div class="sofra-izgara">
-        <figure class="sofra-foto">
-          <img src={gorsel(il, "lezzet")} srcset={`${gorsel(il, "lezzet", true)} 640w, ${gorsel(il, "lezzet")} 1280w`}
-               sizes="(max-width: 860px) 92vw, 50vw" alt={il.lezzet} loading="lazy" />
-          <figcaption class="kunye">
-            <span><b>{t.sekil} 2</b> — {il.lezzet}</span>
-            {kl && <a href={kl.sayfa} target="_blank" rel="noopener">{kl.yazar} · {kl.lisans}</a>}
-          </figcaption>
-        </figure>
-        <div class="sofra-metin">
-          <h2 id="sofra-baslik">{il.lezzet}</h2>
-          {y.lezzetAc && <p class="lezzet-ac">{y.lezzetAc}</p>}
-          <p>{t.sofraMetin(il.ad)}</p>
-        </div>
+    <!-- 5. Aynı bölgedeki iller: fotoğraflı kartlar -->
+    <section class="bolge" aria-labelledby="komsu-baslik">
+      <div class="kap bolge-ust">
+        <p class="kunye">§ 4 &nbsp; {t.ayniBolge}</p>
+        <h2 id="komsu-baslik">{y.bolge}</h2>
       </div>
-    </section>
-
-    <section class="komsular kap belir" aria-labelledby="komsu-baslik">
-      <p class="kunye">§ 4 &nbsp; {t.ayniBolge}</p>
-      <h2 id="komsu-baslik" class="gizli">{t.digerIller(y.bolge)}</h2>
-      <ol>
-        {komsular.map(k => <li><a href={ud(`/il/${k.slug}/`, dil)}><span class="ad">{k.ad}</span><span class="nokta"></span><span class="plk">{k.plaka}</span></a></li>)}
+      <ol class="seritler">
+        {komsular.map(k => (
+          <li>
+            <a href={ud(`/il/${k.slug}/`, dil)} class="serit" data-slug={k.slug}>
+              <img src={gorsel(k, "yapi", true)} alt="" loading="lazy" />
+              <span class="serit-plaka">{k.plaka}</span>
+              <span class="serit-ad">{k.ad}</span>
+              <span class="serit-alt kunye">{yerel(k, dil).yapi}</span>
+            </a>
+          </li>
+        ))}
       </ol>
     </section>
 
-    <nav class="gezinti kap" aria-label={`${t.onceki} / ${t.sonraki}`}>
-      <a href={ud(`/il/${onceki.slug}/`, dil)} class="gez">
-        <span class="kunye">{t.onceki}</span>
-        <span class="gez-ad"><small>{onceki.plaka}</small> {onceki.ad}</span>
-      </a>
-      <a href={ud(`/il/${sonraki.slug}/`, dil)} class="gez sag">
+    <!-- 6. Sonraki levha -->
+    <nav class="sonraki-blok" aria-label={t.sonraki}>
+      <a href={ud(`/il/${sonraki.slug}/`, dil)} class="sonraki" data-slug={sonraki.slug}>
+        <img src={gorsel(sonraki, "yapi")} alt="" loading="lazy" />
         <span class="kunye">{t.sonraki}</span>
-        <span class="gez-ad"><small>{sonraki.plaka}</small> {sonraki.ad}</span>
+        <span class="sonraki-ad"><small>{sonraki.plaka}</small>{sonraki.ad}</span>
       </a>
+      <div class="kap alt kunye">
+        <a href={ud(`/il/${onceki.slug}/`, dil)}>{t.onceki} &nbsp;{onceki.plaka} {onceki.ad}</a>
+        <a href={u("/kaynakca/")}>{t.gorselKaynak}</a>
+      </div>
     </nav>
-
-    <footer class="kap alt kunye">
-      <a href={ud("/?harita", dil)}>81 · {t.haritayaDon.replace("← ", "")}</a>
-      <a href={u("/kaynakca/")}>{t.gorselKaynak}</a>
-    </footer>
   </main>
 </Base>
 
 <style>
-  .ust { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--murekkep); }
-  .geri { text-decoration: none; color: var(--murekkep); }
-  .geri:hover { color: var(--damga); }
+  /* ---------- Üst çubuk: fotoğrafın üstünde açık, sonra kâğıt ---------- */
+  .ust {
+    position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+    padding: 16px 3.2vw; color: var(--kagit); transition: background 0.35s, color 0.35s, border-color 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+  .ust.dolu { background: rgb(18 22 17 / 0.9); border-color: rgb(236 229 212 / 0.18); backdrop-filter: blur(8px); }
+  .ust a, .ust b, .ust .kunye { color: inherit; }
+  .geri { text-decoration: none; }
+  .geri:hover { color: var(--damga) !important; }
   .yol { margin: 0; text-align: center; }
   .ust-sag { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
-  .pasaport-sayac { margin: 0; text-align: right; }
+  .pasaport-sayac { margin: 0; }
 
-  /* ---------- Levha (başlık + şekil) ---------- */
-  .levha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: end; padding: 46px 0 30px; }
+  /* ---------- Koyu arazi teması: mürekkep ↔ kâğıt yer değiştirir ---------- */
+  :global(body.koyu):has(.kahraman) { background-color: #121611; }
+  main { position: relative; --koyu: #121611; --murekkep: var(--kagit); --cizgi: rgb(236 229 212 / 0.16); --soluk: #a3ab97; color: var(--kagit); }
+  main :global(.kunye) { color: #a3ab97; }
+  main :global(.dugme) { color: var(--koyu); }
+  main :global(.dugme:hover) { color: var(--kagit); }
+  main > section, main > nav { position: relative; z-index: 1; }
+
+  /* Gezi rotası çizgisi */
+  .iz { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+  .iz-yol { fill: none; stroke: rgb(236 229 212 / 0.22); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+  .iz-dolu { fill: none; stroke: var(--damga); stroke-width: 2.5; stroke-linecap: round; }
+  .iz-isaret circle:first-child { fill: #121611; stroke: var(--kagit); stroke-width: 2; }
+  .iz-isaret circle:last-child { fill: var(--damga); }
+
+  /* ---------- 1. Kahraman ---------- */
+  .kahraman { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #121611; color: var(--kagit); }
+  .k-gorsel { position: absolute; inset: -6% 0; }
+  .k-gorsel img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 9s var(--ease-cikis) both; }
+  @keyframes kenburns { from { transform: scale(1.14); } }
+  .k-karartma { position: absolute; inset: 0; background:
+      linear-gradient(180deg, rgb(18 22 17 / 0.55) 0%, rgb(18 22 17 / 0) 24%, rgb(18 22 17 / 0.1) 50%, rgb(18 22 17 / 0.9) 92%, #121611 100%); }
   .plaka-dev {
-    margin: 0 0 -0.12em; font: 900 clamp(7rem, 17vw, 15rem)/0.8 var(--f-baslik); font-stretch: 62%;
-    color: transparent; -webkit-text-stroke: 1.5px var(--murekkep); letter-spacing: -0.02em;
-    animation: yuksel 0.9s 0.1s var(--ease-cikis) both;
+    position: absolute; right: 2.4vw; top: 9vh; font: 900 clamp(9rem, 26vw, 24rem)/0.8 var(--f-baslik); font-stretch: 62%;
+    color: transparent; -webkit-text-stroke: 1.5px rgb(236 229 212 / 0.55); letter-spacing: -0.03em;
+    animation: belir-sag 1.4s 0.4s var(--ease-cikis) both;
   }
-  .baslik-blok h1 { font-size: clamp(3.4rem, 8.4vw, 7.6rem); font-stretch: 66%; margin: 0 0 16px; animation: yuksel 0.9s 0.2s var(--ease-cikis) both; overflow-wrap: anywhere; }
-  .konum { margin: 0; padding-top: 12px; border-top: 1px solid var(--murekkep); animation: yuksel 0.9s 0.3s var(--ease-cikis) both; }
+  @keyframes belir-sag { from { opacity: 0; transform: translateX(40px); } }
+  .k-metin { position: absolute; left: 3.6vw; right: 3.6vw; bottom: 9vh; }
+  .k-ust { color: rgb(236 229 212 / 0.8); margin: 0 0 14px; animation: yuksel 0.9s 0.3s var(--ease-cikis) both; }
+  .kahraman h1 {
+    font-size: min(calc(92.8vw / (var(--n) * 0.47)), 46vh); font-stretch: 62%; line-height: 0.8; margin: 0; color: var(--kagit);
+    letter-spacing: -0.01em;
+    display: flex; flex-wrap: wrap; overflow: hidden; padding-bottom: 0.04em;
+  }
+  .kahraman h1 span { display: inline-block; animation: harf 1s calc(0.35s + var(--i) * 0.045s) var(--ease-cikis) both; white-space: pre; }
+  @keyframes harf { from { transform: translateY(105%); } }
+  .k-alt { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; font: italic 400 clamp(1.1rem, 1.8vw, 1.5rem) var(--f-metin); animation: yuksel 0.9s 0.8s var(--ease-cikis) both; }
+  .k-alt i { color: var(--damga); font-style: normal; }
   @keyframes yuksel { from { opacity: 0; transform: translateY(18px); } }
+  .k-kaynak { position: absolute; left: 3.6vw; bottom: 24px; margin: 0; color: rgb(236 229 212 / 0.6); max-width: 60vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-kaynak a { color: inherit; }
+  .k-kaydir { position: absolute; right: 3.6vw; bottom: 24px; margin: 0; color: rgb(236 229 212 / 0.75); animation: kayd 2.2s ease-in-out infinite; }
+  @keyframes kayd { 50% { transform: translateY(5px); } }
+  .il-damga { position: absolute; right: 4vw; bottom: 15vh; z-index: 3; }
+  .il-damga.basiliyor { animation: bas 0.55s 1.3s var(--ease-damga) both; }
+  @keyframes bas { from { opacity: 0; transform: rotate(var(--r)) scale(2); } 60% { opacity: 1; } to { opacity: 0.94; transform: rotate(var(--r)) scale(1); } }
 
-  .sekil { position: relative; margin: 0; }
-  .sekil-cerceve { border: 1px solid var(--murekkep); padding: 8px; background: var(--kagit); }
-  .kahraman-img { width: 100%; aspect-ratio: 4 / 3; height: auto; max-height: 68vh; object-fit: cover; }
-  figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; }
-  figcaption a { text-decoration: none; text-align: right; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  figcaption a:hover { color: var(--damga); }
+  /* ---------- 2. Tanıtım ---------- */
+  .tanit { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 70px; padding: 120px 0 110px; align-items: start; }
+  .okunan { font: 400 clamp(1.6rem, 3vw, 2.6rem)/1.32 var(--f-metin); margin: 22px 0 0; letter-spacing: -0.01em; }
+  .polaroidler { position: relative; height: 560px; }
+  .polaroid {
+    position: absolute; width: 56%; margin: 0; padding: 10px 10px 34px; background: #f6f1e6; color: #16130e;
+    box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.7); transform: rotate(var(--r, 0deg));
+  }
+  .polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .polaroid figcaption { position: absolute; left: 12px; right: 12px; bottom: 9px; font: 500 0.7rem var(--f-veri); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .polaroid:nth-child(1) { left: 2%; top: 0; --r: -6deg; z-index: 2; }
+  .polaroid:nth-child(2) { right: 0; top: 70px; --r: 5deg; z-index: 3; }
+  .polaroid:nth-child(3) { left: 10%; top: 270px; --r: 3deg; width: 46%; z-index: 1; }
+  .polaroid:nth-child(4) { right: 6%; top: 330px; --r: -4deg; width: 44%; z-index: 4; }
 
-  /* Pasaport damgası: il ilk kez ziyaret edilince basılır */
-  .il-damga { position: absolute; right: -34px; bottom: 26px; z-index: 3; }
-  .il-damga.basiliyor { animation: bas 0.55s 0.75s var(--ease-damga) both; }
-  @keyframes bas { from { opacity: 0; transform: rotate(var(--r)) scale(1.9); } 60% { opacity: 1; } to { opacity: 0.94; transform: rotate(var(--r)) scale(1); } }
-
-  /* ---------- Metin + künye ---------- */
-  .metin { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; padding: 60px 0 70px; border-top: 1px solid var(--murekkep); }
-  .giris { font-size: clamp(1.3rem, 2vw, 1.62rem); line-height: 1.5; margin: 16px 0 0; max-width: 36em; }
-  .bas-harf { float: left; font: 900 5.2em/0.78 var(--f-baslik); font-stretch: 62%; margin: 0.06em 0.1em 0 0; color: var(--damga); }
+  /* Künye kartı: eş yükselti çizgileri */
+  .kunye-blok { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 70px; padding: 30px 0 130px; align-items: center; }
+  .topo { position: relative; aspect-ratio: 4 / 5; background: #e9e2cf; color: #16130e; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .topo-cizgi { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .topo-cizgi ellipse { fill: none; stroke: #b9ae92; stroke-width: 1.1; }
+  .topo > p { position: relative; margin: 0; }
+  .topo-plaka { font: 500 1rem var(--f-veri); background: #16130e; color: #e9e2cf; padding: 3px 10px; }
+  .topo-ad { font: 900 clamp(3rem, 7vw, 6rem)/0.85 var(--f-baslik); font-stretch: 62%; text-transform: uppercase; margin: 14px 0 10px !important; }
+  .topo-konum { color: #5d5546 !important; }
+  .ikon { display: inline-block; width: 22px; color: var(--damga); }
+  .kunye-tablo dl div { grid-template-columns: 130px 1fr !important; }
   .kunye-tablo dl { margin: 12px 0 18px; border-top: 2px solid var(--murekkep); }
   .kunye-tablo dl div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--cizgi); align-items: baseline; }
-  .kunye-tablo dt { margin: 0; } .kunye-tablo dd { margin: 0; }
-  .mini-harita { margin: 0; padding: 14px; background: var(--murekkep); }
+  .kunye-tablo dt, .kunye-tablo dd { margin: 0; }
+  .mini-harita { margin: 0; padding: 14px; border: 1px solid var(--cizgi); }
 
-  /* ---------- Bir günlük rota: atlas çizelgesi ---------- */
-  .rota { padding: 0 0 80px; }
-  .rota-ust { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--murekkep); }
-  .rota-ust h2 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); font-stretch: 66%; }
-  .rota-ust p { margin: 0; max-width: 28em; font-style: italic; color: var(--soluk); }
-  .cizelge { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid var(--murekkep); }
-  .cizelge li {
-    display: grid; grid-template-columns: 88px 150px 1fr auto; gap: 18px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--cizgi);
-  }
-  .saat { font: 500 1.05rem var(--f-veri); color: var(--damga); }
-  .yer { font: 700 clamp(1.3rem, 2.4vw, 1.9rem)/1.1 var(--f-baslik); font-stretch: 75%; text-transform: uppercase; }
-  .git { text-decoration: none; white-space: nowrap; }
+  /* ---------- 3. Sofra ---------- */
+  .sofra { display: grid; grid-template-columns: 58% 1fr; min-height: 92vh; background: #0b0e0a; color: var(--kagit); }
+  .sofra-foto { position: relative; margin: 0; overflow: hidden; }
+  .sofra-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sofra-foto figcaption { position: absolute; left: 18px; bottom: 14px; right: 18px; color: rgb(236 229 212 / 0.85); text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sofra-foto figcaption a { color: inherit; }
+  .sofra-metin { display: flex; flex-direction: column; justify-content: center; padding: 70px 5vw 70px 4vw; }
+  .sofra-metin .kunye { color: #9aa1b2; }
+  .sofra-metin h2 { font-size: clamp(3.2rem, 6.4vw, 6.4rem); font-stretch: 64%; color: var(--kagit); margin: 18px 0 18px; line-height: 0.86; }
+  .sofra-metin p { font-size: 1.15rem; max-width: 30em; margin: 0 0 14px; color: #c9ccd4; }
+  .lezzet-ac { font-style: italic; font-size: 1.35rem !important; color: var(--kagit) !important; }
+  .sofra-git { margin-top: 18px; color: var(--kagit); text-decoration: none; border-bottom: 1px solid var(--damga); align-self: flex-start; padding-bottom: 4px; }
+  .sofra-git:hover { color: var(--damga); }
+
+  /* ---------- 4. Rota ---------- */
+  .rota { padding: 120px 0 100px; }
+  .rota-ust { display: grid; grid-template-columns: 1fr auto; gap: 8px 30px; align-items: end; border-bottom: 2px solid var(--murekkep); padding-bottom: 20px; }
+  .rota-ust .kunye { grid-column: 1 / -1; }
+  .rota-ust h2 { font-size: clamp(3rem, 7vw, 6.4rem); font-stretch: 64%; }
+  .rota-not { margin: 0; max-width: 24em; font-style: italic; color: var(--soluk); text-align: right; }
+  .cizelge { position: relative; margin: 44px 0 0; padding: 0 0 0 56px; }
+  .duraklar { list-style: none; margin: 0; padding: 0; }
+  .cizgi { position: absolute; left: 15px; top: 10px; bottom: 30px; width: 2px; background: var(--cizgi); }
+  .cizgi i { position: absolute; inset: 0; background: var(--damga); transform-origin: top; transform: scaleY(var(--ilerleme, 1)); }
+  .durak { position: relative; display: grid; grid-template-columns: 1fr 230px; gap: 30px; align-items: center; padding: 22px 0 34px; }
+  .nokta { position: absolute; left: -49px; top: 30px; width: 18px; height: 18px; border-radius: 50%; background: var(--koyu); border: 2px solid var(--murekkep); transition: background 0.3s, transform 0.3s var(--ease-damga); }
+  .durak.gecildi .nokta { background: var(--damga); transform: scale(1.25); }
+  .saat { margin: 0; font: 500 1.15rem var(--f-veri); color: var(--damga); display: flex; gap: 14px; align-items: baseline; }
+  .saat .kunye { color: var(--soluk); }
+  .yer { margin: 6px 0 10px; font: 800 clamp(1.8rem, 3.8vw, 3.2rem)/0.95 var(--f-baslik); font-stretch: 68%; text-transform: uppercase; }
+  .git { text-decoration: none; border-bottom: 1px solid currentColor; }
   .git:hover { color: var(--damga); }
-  .rota.gorundu .cizelge li { animation: satir 0.6s calc(0.12s * var(--i) + 0.2s) var(--ease-cikis) both; }
-  @keyframes satir { from { opacity: 0; transform: translateX(-14px); } }
-  .rota-kutular { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 30px; border: 1px solid var(--murekkep); }
-  .kutu { padding: 22px 24px 24px; }
-  .kutu + .kutu { border-left: 1px solid var(--murekkep); }
-  .kutu-ad { font: 800 1.9rem/1 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; margin: 10px 0 8px; }
-  .kutu p:not(.kunye):not(.kutu-ad) { margin: 0 0 16px; color: var(--soluk); }
-  .lezzet-ac { font-style: italic; font-size: 1.25rem !important; color: var(--murekkep) !important; margin-bottom: 12px !important; }
+  .durak-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 0; padding: 8px 8px 26px; background: #f6f1e6; transform: rotate(1.5deg); box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45); }
+  .durak:nth-child(odd) .durak-img { transform: rotate(-1.8deg); }
+  .rota-kutular { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; border: 1.5px solid var(--murekkep); }
+  .kutu { padding: 26px 28px 28px; }
+  .kutu + .kutu { border-left: 1.5px solid var(--murekkep); }
+  .kutu-ad { font: 800 2.1rem/1 var(--f-baslik); font-stretch: 70%; text-transform: uppercase; margin: 10px 0 8px; }
+  .kutu p:not(.kunye):not(.kutu-ad) { margin: 0 0 18px; color: var(--soluk); }
 
-  /* ---------- Sofra ---------- */
-  .sofra { padding: 0 0 80px; }
-  .sofra-izgara { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--murekkep); }
-  .sofra-foto { margin: 0; }
-  .sofra-foto img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 1px solid var(--murekkep); padding: 8px; background: var(--kagit); }
-  .sofra-metin h2 { font-size: clamp(2.8rem, 6vw, 5.4rem); font-stretch: 66%; color: var(--damga); margin-bottom: 18px; }
-  .sofra-metin p { font-size: 1.15rem; max-width: 30em; margin: 0; }
+  /* ---------- 5. Bölge şeridi ---------- */
+  .bolge { padding: 20px 0 110px; }
+  .bolge-ust { border-bottom: 2px solid var(--murekkep); padding-bottom: 16px; margin-bottom: 30px; }
+  .bolge-ust h2 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-stretch: 66%; margin-top: 8px; }
+  .seritler { list-style: none; margin: 0; padding: 0 3.2vw 18px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .seritler li { flex: none; scroll-snap-align: start; }
+  .serit { position: relative; display: block; width: 260px; aspect-ratio: 3 / 4; overflow: hidden; text-decoration: none; color: var(--kagit); background: var(--gece); }
+  .serit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-cikis), filter 0.5s; filter: saturate(0.85); }
+  .serit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(7 10 18 / 0.85)); }
+  .serit:hover img { transform: scale(1.08); filter: saturate(1.1); }
+  .serit-plaka { position: absolute; top: 12px; left: 14px; z-index: 1; font: 500 0.85rem var(--f-veri); background: var(--kagit); color: var(--koyu); padding: 2px 7px; }
+  .serit-ad { position: absolute; left: 16px; right: 16px; bottom: 38px; z-index: 1; font: 800 2.2rem/0.9 var(--f-baslik); font-stretch: 66%; text-transform: uppercase; }
+  .serit-alt { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; color: rgb(236 229 212 / 0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .serit:hover .serit-ad { color: #ffd9cf; }
 
-  /* ---------- Bölge dizini ---------- */
-  .komsular { padding-bottom: 70px; }
-  .komsular ol { list-style: none; padding: 16px 0 0; margin: 12px 0 0; border-top: 1px solid var(--murekkep); columns: 3 220px; column-gap: 40px; }
-  .komsular a { display: flex; align-items: baseline; gap: 6px; text-decoration: none; padding: 3px 0; }
-  .komsular .nokta { flex: 1; border-bottom: 1px dotted var(--soluk); transform: translateY(-4px); }
-  .komsular .plk { font: 500 0.82rem var(--f-veri); color: var(--soluk); }
-  .komsular a:hover .ad, .komsular a:hover .plk { color: var(--damga); }
-
-  /* ---------- Önceki / sonraki ---------- */
-  .gezinti { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--murekkep); border-bottom: 1px solid var(--murekkep); }
-  .gez { display: grid; gap: 6px; padding: 26px 0; text-decoration: none; }
-  .gez.sag { text-align: right; border-left: 1px solid var(--murekkep); }
-  .gez-ad { font: 800 clamp(2rem, 4.4vw, 3.6rem)/0.95 var(--f-baslik); font-stretch: 66%; text-transform: uppercase; transition: color 0.15s; }
-  .gez-ad small { font: 500 0.9rem var(--f-veri); color: var(--soluk); vertical-align: 0.9em; }
-  .gez:hover .gez-ad { color: var(--damga); }
-  .alt { display: flex; justify-content: space-between; padding: 22px 0 36px; }
+  /* ---------- 6. Sonraki levha ---------- */
+  .sonraki { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 72vh; min-height: 420px; padding: 0 3.6vw 7vh; overflow: hidden; text-decoration: none; color: var(--kagit); background: var(--gece); }
+  .sonraki img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: transform 1.2s var(--ease-cikis), opacity 0.6s; }
+  .sonraki:hover img { transform: scale(1.06); opacity: 0.8; }
+  .sonraki > span { position: relative; }
+  .sonraki .kunye { color: rgb(236 229 212 / 0.85); }
+  .sonraki-ad { font: 900 clamp(4rem, 13vw, 12rem)/0.82 var(--f-baslik); font-stretch: 62%; text-transform: uppercase; margin-top: 10px; transition: color 0.3s; }
+  .sonraki-ad small { font: 500 1rem var(--f-veri); vertical-align: top; margin-right: 12px; color: rgb(236 229 212 / 0.75); }
+  .sonraki:hover .sonraki-ad { color: #ffd9cf; }
+  .alt { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 120px; }
   .alt a { text-decoration: none; } .alt a:hover { color: var(--damga); }
 
-  /* Kaydırınca belirme: içeriği okuma sırasıyla sunar */
-  .belir { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-cikis), transform 0.7s var(--ease-cikis); }
-  .belir.gorundu { opacity: 1; transform: none; }
-
   @media (max-width: 860px) {
-    .ust { grid-template-columns: 1fr auto; }
+    .ust { grid-template-columns: 1fr auto; padding: 14px 5vw; }
     .yol { display: none; }
-    .levha, .metin, .sofra-izgara { grid-template-columns: 1fr; gap: 28px; }
-    .levha { padding-top: 26px; }
-    .metin { padding: 40px 0 50px; }
-    .il-damga { right: 6px; bottom: 40px; width: 104px; height: 104px; }
-    .gezinti { grid-template-columns: 1fr; }
-    .cizelge li { grid-template-columns: 62px 1fr; gap: 4px 12px; }
-    .cizelge .yer { grid-column: 2; } .cizelge .git { grid-column: 2; }
-    .rota-kutular { grid-template-columns: 1fr; }
-    .kutu + .kutu { border-left: 0; border-top: 1px solid var(--murekkep); }
     .ust-sag .pasaport-sayac { display: none; }
-    .gez.sag { border-left: 0; border-top: 1px solid var(--murekkep); }
+    .plaka-dev { top: 12vh; right: -2vw; }
+    .k-metin { bottom: 13vh; }
+    .k-kaynak { max-width: 64vw; }
+    .il-damga { right: 5vw; bottom: auto; top: 13vh; width: 104px; height: 104px; }
+    .tanit { grid-template-columns: 1fr; gap: 44px; padding: 80px 0 70px; }
+    .polaroidler { height: 420px; }
+    .kunye-blok { grid-template-columns: 1fr; gap: 36px; padding-bottom: 80px; }
+    .kunye-tablo dl div { grid-template-columns: 110px 1fr !important; }
+    .kunye-tablo { position: static; }
+    .sofra { grid-template-columns: 1fr; }
+    .sofra-foto { height: 62vh; }
+    .sofra-metin { padding: 50px 6vw 60px; }
+    .rota { padding: 80px 0 70px; }
+    .rota-ust { grid-template-columns: 1fr; }
+    .rota-not { text-align: left; }
+    .cizelge { padding-left: 40px; }
+    .cizgi { left: 8px; }
+    .nokta { left: -40px; width: 16px; height: 16px; }
+    .durak { grid-template-columns: 1fr; gap: 16px; }
+    .durak-img { max-width: 260px; }
+    .rota-kutular { grid-template-columns: 1fr; }
+    .kutu + .kutu { border-left: 0; border-top: 1.5px solid var(--murekkep); }
+    .serit { width: 200px; }
+    .sonraki { height: 56vh; }
   }
-  @media (prefers-reduced-motion: reduce) { .belir { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .k-gorsel img, .kahraman h1 span, .plaka-dev, .k-ust, .k-alt { animation: none; }
+  }
 </style>
 
 <script>
   import { damgala } from "../scripts/pasaport";
+  import { ilSayfasiAnimasyon } from "../scripts/il-sayfa";
 
   document.addEventListener("astro:page-load", () => {
     const damga = document.querySelector<HTMLElement>(".il-damga");
@@ -276,10 +396,6 @@ const rota = [
     damga.hidden = false;
     if (yeni) damga.classList.add("basiliyor"); // ilk ziyarette damga basılır
     document.querySelectorAll("[data-pasaport-sayi]").forEach(el => (el.textContent = String(JSON.parse(localStorage.getItem("81-pasaport") || "[]").length)));
-
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("gorundu"); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll(".belir").forEach(o => io.observe(o));
+    ilSayfasiAnimasyon();
   });
 </script>

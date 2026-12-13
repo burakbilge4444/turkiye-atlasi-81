@@ -248,16 +248,36 @@ function bagla(kok: HTMLElement) {
   panel.addEventListener("keydown", e => { if (e.key === "Escape") { ac(false); dugme.focus(); } });
   form.addEventListener("submit", e => { e.preventDefault(); const s = girdi.value; girdi.value = ""; sor(s); });
 
-  // İlk ziyarette kedi kendini tanıtır
-  if (!sessionStorage.getItem("kedi-selam")) {
+  // Kendini tanıtma: balon tıklanana ya da panel açılana kadar kalır
+  const selamla = () => {
+    if (!panel.hidden || sessionStorage.getItem("kedi-selam")) return;
     sessionStorage.setItem("kedi-selam", "1");
-    setTimeout(() => { if (panel.hidden) { balon.hidden = false; setTimeout(() => (balon.hidden = true), 7000); } }, 3500);
-  }
+    balon.hidden = false;
+    kok.classList.add("selamla");
+    setTimeout(() => kok.classList.remove("selamla"), 4000);
+  };
+  kok.dataset.selamla = "1";
+  (kok as any).selamla = selamla;
+}
+
+/** Ana sayfada harita açıldığı an kedi gelir ve kendini tanıtır; diğer sayfalarda kısa bir beklemeden sonra. */
+function selamZamanla() {
+  const kok = document.querySelector<HTMLElement & { selamla?: () => void }>(".kedi");
+  if (!kok?.selamla) return;
+  const katman = document.querySelector(".harita-katman");
+  const dunya = document.documentElement.classList.contains("dunya-aktif");
+  if (katman && dunya) {
+    const bak = () => { if (katman.classList.contains("gorunur")) { gozcu.disconnect(); setTimeout(kok.selamla!, 700); } };
+    const gozcu = new MutationObserver(bak);
+    gozcu.observe(katman, { attributes: true, attributeFilter: ["class"] });
+    bak();
+    document.addEventListener("astro:before-swap", () => gozcu.disconnect(), { once: true });
+  } else setTimeout(kok.selamla, 2500);
 }
 
 export function kediyiBaslat() {
   // Yeni sayfada bağlam o sayfanın iline döner
-  const calistir = () => { sonIl = undefined; document.querySelectorAll<HTMLElement>(".kedi").forEach(bagla); };
+  const calistir = () => { sonIl = undefined; document.querySelectorAll<HTMLElement>(".kedi").forEach(bagla); selamZamanla(); };
   calistir();
   document.addEventListener("astro:page-load", calistir);
 }

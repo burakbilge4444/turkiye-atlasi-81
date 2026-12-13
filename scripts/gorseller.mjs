@@ -97,6 +97,19 @@ if (arg[0] === "--dosya") {
   process.exit(0);
 }
 
+// --ara <plaka> <tur> "sorgu1;sorgu2": yöresel adı bulunamayan görseller için genel aramalar (sırayla denenir)
+if (arg[0] === "--ara") {
+  const [, plaka, tur, sorgular] = arg;
+  const il = harita.iller.find(i => i.plaka === plaka);
+  let dosya = null;
+  for (const s of sorgular.split(";")) if ((dosya = await commonsAra(s.trim()))) break;
+  if (!dosya) { console.log(`✗ ${plaka} ${il.ad} ${tur}: yine yok`); process.exit(0); }
+  (kayit[plaka] ??= {})[tur] = await isle(il, tur, dosya);
+  kaydet();
+  console.log(`✓ ${plaka} ${il.ad} ${tur}: ${dosya}`);
+  process.exit(0);
+}
+
 const secili = arg.filter(a => !a.startsWith("--"));
 const hatalar = [];
 for (const il of harita.iller.filter(i => !secili.length || secili.includes(i.plaka))) {
