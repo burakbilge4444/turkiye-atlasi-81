@@ -8,7 +8,10 @@ const en = dil === "en";
 // 81 dilimli çark: her dilim bir il, plaka numarasıyla
 const R = 200, C = 210, N = iller.length;
 const nokta = (a: number, r: number) => [C + r * Math.cos(a), C + r * Math.sin(a)];
-const dilimler = iller.map((il, i) => {
+const SIRA = ["Marmara", "Ege", "Akdeniz", "İç Anadolu", "Karadeniz", "Doğu Anadolu", "Güneydoğu Anadolu"];
+const sirali = [...iller].sort((a, b) => SIRA.indexOf(a.bolge) - SIRA.indexOf(b.bolge) || a.plaka.localeCompare(b.plaka));
+const ampuller = Array.from({ length: 27 }, (_, i) => nokta(((i / 27) * 360 - 90) * Math.PI / 180, 207));
+const dilimler = sirali.map((il, i) => {
   const a0 = ((i / N) * 360 - 90) * Math.PI / 180, a1 = (((i + 1) / N) * 360 - 90) * Math.PI / 180, am = (a0 + a1) / 2;
   const [x0, y0] = nokta(a0, R), [x1, y1] = nokta(a1, R), [tx, ty] = nokta(am, R * 0.86);
   return { il, d: `M${C},${C} L${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`, tx, ty, rot: (am * 180) / Math.PI };
@@ -28,18 +31,24 @@ const dilimler = iller.map((il, i) => {
       <g class="cark-donen">
         {dilimler.map((s, i) => (
           <g class="dilim" data-slug={s.il.slug} data-ad={s.il.ad} data-plaka={s.il.plaka} data-bolge={yerel(s.il, dil).bolge}
-             data-img={gorsel(s.il, "yapi", true)} data-href={ud(`/il/${s.il.slug}/`, dil)}>
-            <path d={s.d} class:list={[i % 3 === 0 ? "d1" : i % 3 === 1 ? "d2" : "d3"]} />
+             data-b={s.il.bolge} data-img={gorsel(s.il, "yapi", true)} data-href={ud(`/il/${s.il.slug}/`, dil)}>
+            <path d={s.d} class:list={[i % 2 ? "d2" : "d1"]} />
             <text x={s.tx} y={s.ty} transform={`rotate(${s.rot + 90} ${s.tx} ${s.ty})`}>{s.il.plaka}</text>
           </g>
         ))}
         <circle cx="210" cy="210" r="200" class="cark-kenar" />
+        <circle cx="210" cy="210" r="150" class="cark-ic-cizgi" />
       </g>
-      <circle cx="210" cy="210" r="46" class="cark-gobek" />
-      <text x="210" y="222" class="cark-81">81</text>
-      <path d="M196 2 L224 2 L210 34 Z" class="cark-ok" />
+      <circle cx="210" cy="210" r="214" class="cark-cerceve" />
+      <g class="cark-ampuller">{ampuller.map(([x, y], i) => <circle cx={x} cy={y} r="3.6" class:list={[i % 2 ? "a2" : "a1"]} />)}</g>
+      <circle cx="210" cy="210" r="50" class="cark-gobek" />
+      <circle cx="210" cy="210" r="42" class="cark-gobek-ic" />
+      <text x="210" y="218" class="cark-81">81</text>
+      <text x="210" y="234" class="cark-il">İL</text>
+      <g class="cark-ok-g"><path d="M194 -6 L226 -6 L210 34 Z" class="cark-ok" /><circle cx="210" cy="4" r="4" fill="#ece5d4" /></g>
     </svg>
   </div>
+  <p class="cark-anlik kunye" aria-hidden="true">&nbsp;</p>
   <div class="cark-sonuc" aria-live="polite">
     <img alt="" width="96" height="72" />
     <div><p class="kunye cs-ust"></p><p class="cs-ad"></p></div>
@@ -69,15 +78,34 @@ const dilimler = iller.map((il, i) => {
   .cark-kapat { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 1.5px solid #16130e; background: none; font: 400 1.4rem/1 var(--f-veri); cursor: pointer; color: #16130e; }
   .cark-alan { width: min(360px, 78vw); margin: 0 auto; }
   .cark { width: 100%; height: auto; display: block; overflow: visible; }
-  .cark-donen { transform-origin: 210px 210px; transition: transform 4.4s cubic-bezier(.12,.68,.08,1); }
-  .dilim path { stroke: #16130e; stroke-width: 0.5; }
-  .dilim .d1 { fill: #f6f1e6; } .dilim .d2 { fill: #e1d8c3; } .dilim .d3 { fill: #d4c8ad; }
-  .dilim text { font: 600 8.5px var(--f-veri); fill: #16130e; text-anchor: middle; dominant-baseline: middle; }
-  .dilim.secili path { fill: #c13b26; } .dilim.secili text { fill: #fff; }
+  /* Çark: dilimler haritadaki bölge renklerinde, kenarda yanıp sönen ampuller, gölgeli göbek, titreyen ibre */
+  .cark { filter: drop-shadow(0 10px 18px rgb(22 19 14 / 0.35)); }
+  .cark-donen { transform-origin: 210px 210px; transition: transform 5.2s cubic-bezier(.1,.7,.06,1); }
+  .dilim { --b: #eee5d2; }
+  .dilim[data-b="Marmara"] { --b: #eadcbd; } .dilim[data-b="Ege"] { --b: #d4dab0; } .dilim[data-b="Akdeniz"] { --b: #f1c99a; }
+  .dilim[data-b="İç Anadolu"] { --b: #ecd58a; } .dilim[data-b="Karadeniz"] { --b: #b9d0aa; }
+  .dilim[data-b="Doğu Anadolu"] { --b: #dcc8b6; } .dilim[data-b="Güneydoğu Anadolu"] { --b: #e6b48a; }
+  .dilim path { fill: var(--b); stroke: #16130e; stroke-width: 0.45; transition: fill 0.3s; }
+  .dilim .d2 { filter: brightness(0.93); }
+  .dilim text { font: 700 8.5px var(--f-veri); fill: #16130e; text-anchor: middle; dominant-baseline: middle; }
+  .dilim.secili path { fill: #c13b26; filter: none; } .dilim.secili text { fill: #fff; }
   .cark-kenar { fill: none; stroke: #16130e; stroke-width: 3; }
+  .cark-ic-cizgi { fill: none; stroke: rgb(22 19 14 / 0.25); stroke-width: 1; stroke-dasharray: 2 4; }
+  .cark-cerceve { fill: none; stroke: #16130e; stroke-width: 14; }
+  .cark-ampuller circle { fill: #f7e3a0; }
+  .cark-ampuller .a1 { animation: ck-ampul 1.2s steps(1) infinite; }
+  .cark-ampuller .a2 { animation: ck-ampul 1.2s steps(1) infinite 0.6s; }
+  .cark-pencere.donuyor .cark-ampuller .a1, .cark-pencere.donuyor .cark-ampuller .a2 { animation-duration: 0.24s; }
+  @keyframes ck-ampul { 50% { fill: #c13b26; filter: drop-shadow(0 0 3px #ff6a4a); } }
   .cark-gobek { fill: #16130e; }
-  .cark-81 { font: 900 34px var(--f-baslik); font-stretch: 70%; fill: #ece5d4; text-anchor: middle; }
+  .cark-gobek-ic { fill: #c13b26; stroke: #ece5d4; stroke-width: 2; }
+  .cark-81 { font: 900 30px var(--f-baslik); font-stretch: 70%; fill: #ece5d4; text-anchor: middle; }
+  .cark-il { font: 700 9px var(--f-veri); letter-spacing: 0.2em; fill: #ece5d4; text-anchor: middle; }
+  .cark-ok-g { transform-origin: 210px 4px; }
+  .cark-pencere.donuyor .cark-ok-g { animation: ck-ibre 0.09s ease-in-out infinite alternate; }
+  @keyframes ck-ibre { from { transform: rotate(-9deg); } to { transform: rotate(4deg); } }
   .cark-ok { fill: #c13b26; stroke: #16130e; stroke-width: 2; stroke-linejoin: round; }
+  .cark-anlik { min-height: 1.4em; margin: 10px 0 0 !important; font-weight: 700; letter-spacing: 0.12em; color: #16130e !important; }
   .cark-sonuc { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 80px; margin: 12px 0 8px; opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.4s; }
   .cark-sonuc.gorunur { opacity: 1; transform: none; }
   .cark-sonuc img { width: 96px; height: 72px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 14px rgb(0 0 0 / 0.25); transform: rotate(-4deg); }
@@ -88,7 +116,7 @@ const dilimler = iller.map((il, i) => {
   .cark-cevir:disabled { opacity: 0.5; cursor: wait; }
   .cark-not { margin-top: 10px !important; }
   @media (max-width: 520px) { .gezdir-dugme { font-size: 0.66rem; padding: 5px 7px; } }
-  @media (prefers-reduced-motion: reduce) { .cark-donen { transition-duration: 0.01s; } }
+  @media (prefers-reduced-motion: reduce) { .cark-donen { transition-duration: 0.01s; } .cark-ampuller circle, .cark-ok-g { animation: none !important; } }
 </style>
 
 <script>
@@ -108,9 +136,22 @@ const dilimler = iller.map((il, i) => {
     const hedef = (((-aci - donus) % 360) + 360) % 360;
     donus += 360 * 6 + hedef;
     g.style.transform = `rotate(${donus}deg)`;
+    p.classList.add("donuyor");
+    const anlik = p.querySelector<HTMLElement>(".cark-anlik")!;
+    const izle = () => {
+      if (!p.classList.contains("donuyor")) return;
+      const m = new DOMMatrix(getComputedStyle(g).transform);
+      const a = ((360 - ((Math.atan2(m.b, m.a) * 180) / Math.PI)) % 360 + 360) % 360;
+      const k = dilimler[Math.floor(a / (360 / dilimler.length)) % dilimler.length].dataset;
+      anlik.textContent = `№ ${k.plaka} · ${k.ad}`;
+      requestAnimationFrame(izle);
+    };
+    requestAnimationFrame(izle);
     const d = dilimler[i].dataset;
     new Image().src = d.img!;
     g.addEventListener("transitionend", () => {
+      p.classList.remove("donuyor");
+      p.querySelector<HTMLElement>(".cark-anlik")!.innerHTML = "&nbsp;";
       dilimler[i].classList.add("secili");
       sonuc.querySelector("img")!.src = d.img!;
       sonuc.querySelector(".cs-ust")!.textContent = `№ ${d.plaka} · ${d.bolge}`;
