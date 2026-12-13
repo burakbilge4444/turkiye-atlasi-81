@@ -86,3 +86,16 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Radyo plağı: oluklu vinil + kırmızı etiket. Duruyorken sabit, yayın çalarken döner (data-durum="playing"). */
+.plak {
+  display: inline-block; flex: none; border-radius: 50%; position: relative;
+  background:
+    radial-gradient(circle, #f4ecd8 0 5%, #c13b26 5.5% 27%, #7a1d10 27.5% 29%, transparent 29.5%),
+    conic-gradient(from 30deg, rgb(255 255 255 / 0.22), transparent 12% 38%, rgb(255 255 255 / 0.16) 50%, transparent 62% 88%, rgb(255 255 255 / 0.22)),
+    repeating-radial-gradient(circle, #111 0 1.2px, #262626 1.4px 2.4px);
+  box-shadow: 0 0 0 1px #000, 0 2px 4px rgb(0 0 0 / 0.4);
+  animation: plak-don 1.8s linear infinite paused;
+}
+@keyframes plak-don { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .plak { animation: none !important; } }

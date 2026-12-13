@@ -40,7 +40,7 @@ const radyo = ilRadyosu(il.plaka);
       {radyo && (
         <button type="button" class="radyo-dugme" data-atlas-audio={radyo.yayin} data-atlas-name={radyo.ad} data-atlas-site={radyo.site}
           aria-label={dil === "tr" ? `${il.ad} radyosu: ${radyo.ad} dinle` : `Listen to ${il.ad} radio: ${radyo.ad}`}>
-          <span class="rd-canli" aria-hidden="true"></span><span class="rd-ad">{radyo.ad}</span>
+          <span class="plak rd-plak" aria-hidden="true"></span><span class="rd-ad">{radyo.ad}</span>
         </button>
       )}
       <BeniGezdir dil={dil} />
@@ -408,10 +408,8 @@ const radyo = ilRadyosu(il.plaka);
   }
   .radyo-dugme:hover, .radyo-dugme[aria-pressed="true"] { background: var(--damga); border-color: var(--damga); color: #fff; }
   .rd-ad { overflow: hidden; text-overflow: ellipsis; }
-  .rd-canli { position: relative; width: 14px; height: 14px; flex: none; }
-  .rd-canli::before { content: "📻"; position: absolute; inset: -3px 0 0; font-size: 13px; line-height: 1; }
-  .radyo-dugme[aria-pressed="true"] .rd-canli::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #7dff8a; box-shadow: 0 0 0 0 #7dff8a; animation: rd-nabiz 1.4s infinite; }
-  @keyframes rd-nabiz { 70% { box-shadow: 0 0 0 7px transparent; } }
+  .rd-plak { width: 20px; height: 20px; margin: -3px 0; }
+  .radyo-dugme[data-durum="playing"] .rd-plak { animation-play-state: running; }
 </style>
 
 <script>

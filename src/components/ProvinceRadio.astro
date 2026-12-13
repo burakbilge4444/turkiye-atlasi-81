@@ -20,7 +20,7 @@ const etiket = (tur: string) => tur === "yerel" ? (tr ? "Yerel" : "Local") : (tr
           <strong>{s.ad} <small>{etiket(s.tur)}</small></strong>
           <button type="button" data-atlas-audio={s.yayin} data-atlas-name={s.ad} data-atlas-site={s.site}
             aria-label={tr ? `${s.ad} canlı yayınını dinle` : `Listen live to ${s.ad}`}>
-            ▶ {tr ? "Canlı dinle" : "Listen live"}
+            <span class="plak pr-plak" aria-hidden="true"></span>{tr ? "Canlı dinle" : "Listen live"}
           </button>
           {s.site && <a href={s.site} target="_blank" rel="noopener noreferrer">{tr ? "Yayın sayfası ↗" : "Station page ↗"}</a>}
         </li>
@@ -49,4 +49,6 @@ const etiket = (tur: string) => tur === "yerel" ? (tr ? "Yerel" : "Local") : (tr
     min-height: 44px; padding: 0 16px; font: 600 0.75rem var(--f-veri); text-transform: uppercase; cursor: pointer;
     background: var(--damga); color: #fff; border: 0;
   }
+  .pr-plak { width: 18px; height: 18px; margin: -2px 6px -2px 0; vertical-align: middle; }
+  .province-radio button[data-durum="playing"] .pr-plak { animation-play-state: running; }
 </style>

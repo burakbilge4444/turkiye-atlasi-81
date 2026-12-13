@@ -34,9 +34,13 @@ function render() {
   if (!panel || !audio) return;
 
   panel.hidden = !selected;
+  panel.dataset.durum = status;
   const src = audio.getAttribute("src");
-  document.querySelectorAll<HTMLButtonElement>("button[data-atlas-audio]").forEach(b =>
-    b.setAttribute("aria-pressed", String(!!selected && b.dataset.atlasAudio === src)));
+  document.querySelectorAll<HTMLButtonElement>("button[data-atlas-audio]").forEach(b => {
+    const bu = !!selected && b.dataset.atlasAudio === src;
+    b.setAttribute("aria-pressed", String(bu));
+    b.dataset.durum = bu ? status : "";
+  });
   audio.hidden = !selected || status !== "playing";
   const text = document.documentElement.lang.startsWith("en") ? copy.en : copy.tr;
   const title = panel.querySelector<HTMLElement>("[data-atlas-title]")!;
